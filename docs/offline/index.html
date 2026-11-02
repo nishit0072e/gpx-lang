@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPX Language Reference & Offline Documentation</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-hover: #334155;
+            --border-color: #334155;
+            --primary-color: #38bdf8;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --code-bg: #090d16;
+            --accent: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #sidebar {
+            width: 320px;
+            background: var(--surface-color);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-header h1 {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary-color); }
+        .nav-list {
+            overflow-y: auto;
+            flex: 1;
+            padding: 12px;
+        }
+        .nav-section {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            padding: 8px 8px 4px;
+            letter-spacing: 0.05em;
+        }
+        .nav-item {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: var(--surface-hover);
+            color: var(--primary-color);
+        }
+        #main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px 60px;
+        }
+        .doc-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .doc-header h2 { font-size: 2rem; color: var(--text-color); margin-bottom: 8px; }
+        .doc-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .card p { color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+        pre {
+            background: var(--code-bg);
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            border: 1px solid #1e293b;
+            color: #38bdf8;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            background: #065f46;
+            color: #34d399;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h1>⚡ GPX Documentation</h1>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Offline Developer Portal v0.9.1</span>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search functions, structs, APIs..." oninput="handleSearch()">
+        </div>
+        <div class="nav-list" id="navList">
+            <!-- Nav Items injected via JS -->
+        </div>
+    </div>
+    <div id="main">
+        <div id="content">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        const catalog = {
+  "libraries": {
+    "<io.gpx>": {
+      "title": "Standard Input / Output Operations",
+      "description": "C-compatible stream file operations and high-level string reading and writing.",
+      "functions": [
+        {
+          "name": "read_file",
+          "sig": "fn read_file(path: string) -> string",
+          "desc": "Reads an entire file and returns its content as a UTF-8 string."
+        },
+        {
+          "name": "write_file",
+          "sig": "fn write_file(path: string, content: string) -> int",
+          "desc": "Writes string content to a file. Overwrites if file exists. Returns bytes written or error."
+        },
+        {
+          "name": "append_file",
+          "sig": "fn append_file(path: string, content: string) -> int",
+          "desc": "Appends string content to the end of a file."
+        },
+        {
+          "name": "file_exists",
+          "sig": "fn file_exists(path: string) -> int",
+          "desc": "Returns 1 if the file exists at path, 0 otherwise."
+        },
+        {
+          "name": "file_remove",
+          "sig": "fn file_remove(path: string) -> int",
+          "desc": "Deletes the file at the given path. Returns 0 on success, -1 on failure."
+        },
+        {
+          "name": "fopen",
+          "sig": "fn fopen(filename: string, mode: string) -> *void",
+          "desc": "Opens a file stream in specified mode ('r', 'w', 'a', 'rb', 'wb'). Returns stream pointer or null."
+        },
+        {
+          "name": "fclose",
+          "sig": "fn fclose(stream: *void) -> int",
+          "desc": "Closes an open file stream. Returns 0 on success."
+        },
+        {
+          "name": "fseek",
+          "sig": "fn fseek(stream: *void, offset: int, whence: int) -> int",
+          "desc": "Sets stream position offset relative to SEEK_SET (0), SEEK_CUR (1), or SEEK_END (2)."
+        },
+        {
+          "name": "ftell",
+          "sig": "fn ftell(stream: *void) -> int",
+          "desc": "Returns the current byte position within the stream."
+        }
+      ]
+    },
+    "<fs.gpx>": {
+      "title": "File System & OOP File Operations",
+      "description": "High-level file system metadata helpers and OOP File struct implementing IFile interface.",
+      "interfaces": [
+        {
+          "name": "IFile",
+          "desc": "Standard contract for file system entity access.",
+          "methods": [
+            "exists(self: *Self) -> int",
+            "size(self: *Self) -> int",
+            "read(self: *Self) -> string",
+            "write(self: *Self, content: string) -> int"
+          ]
+        }
+      ],
+      "structs": [
+        {
+          "name": "File",
+          "desc": "OOP File handle wrapper implementing IFile.",
+          "fields": [
+            "pub path: string"
+          ],
+          "methods": [
+            "exists(self: *File) -> int",
+            "size(self: *File) -> int",
+            "read(self: *File) -> string",
+            "write(self: *File, content: string) -> int",
+            "append(self: *File, content: string) -> int",
+            "delete(self: *File) -> int",
+            "copy_to(self: *File, dest: string) -> int"
+          ],
+          "constructor": "File_new(path: string) -> File"
+        }
+      ],
+      "functions": [
+        {
+          "name": "fs_exists",
+          "sig": "fn fs_exists(path: string) -> int",
+          "desc": "Returns 1 if file exists, 0 otherwise."
+        },
+        {
+          "name": "fs_file_size",
+          "sig": "fn fs_file_size(path: string) -> int",
+          "desc": "Returns file size in bytes, or -1 if unreadable."
+        },
+        {
+          "name": "fs_remove",
+          "sig": "fn fs_remove(path: string) -> int",
+          "desc": "Removes a file from the file system."
+        },
+        {
+          "name": "fs_copy",
+          "sig": "fn fs_copy(src: string, dest: string) -> int",
+          "desc": "Copies a file from src to dest path."
+        },
+        {
+          "name": "fs_read_text",
+          "sig": "fn fs_read_text(path: string) -> string",
+          "desc": "Reads complete UTF-8 file contents into a string."
+        },
+        {
+          "name": "fs_write_text",
+          "sig": "fn fs_write_text(path: string, content: string) -> int",
+          "desc": "Writes text string to file."
+        },
+        {
+          "name": "fs_is_empty",
+          "sig": "fn fs_is_empty(path: string) -> int",
+          "desc": "Returns 1 if file size is 0 bytes, 0 if non-empty, -1 if missing."
+        }
+      ]
+    },
+    "<datetime.gpx>": {
+      "title": "Date and Time Utilities",
+      "description": "Wall-clock date calculations, ISO-8601 formatting, leap-year checks, and timestamp manipulation.",
+      "structs": [
+        {
+          "name": "DateTime",
+          "desc": "Calendar date and 24-hour time representation.",
+          "fields": [
+            "pub year: int",
+            "pub month: int",
+            "pub day: int",
+            "pub hour: int",
+            "pub minute: int",
+            "pub second: int",
+            "pub timestamp: int"
+          ],
+          "methods": [
+            "is_leap_year(self: DateTime) -> bool",
+            "days_in_month(self: DateTime) -> int",
+            "diff_seconds(self: DateTime, other: DateTime) -> int",
+            "format(self: DateTime) -> string"
+          ],
+          "constructor": "DateTime::now() -> DateTime | DateTime::from_timestamp(ts: int) -> DateTime | DateTime_from_ymd(y, m, d, h, m, s) -> DateTime"
+        }
+      ]
+    },
+    "<json.gpx>": {
+      "title": "JSON Tree & Recursive Descent Parser",
+      "description": "Full JSON AST tree representation, parser, and string serializer supporting objects, arrays, and primitives.",
+      "structs": [
+        {
+          "name": "JsonNode",
+          "desc": "Node in a JSON syntax tree (JSON_NULL, JSON_BOOL, JSON_INT, JSON_STRING, JSON_ARRAY, JSON_OBJECT).",
+          "fields": [
+            "pub node_type: int",
+            "pub bool_val: bool",
+            "pub int_val: int",
+            "pub str_val: string"
+          ],
+          "methods": [
+            "add_property(self: *JsonNode, key: string, val: *JsonNode)",
+            "get_property(self: *JsonNode, key: string) -> *JsonNode",
+            "get_string(self: *JsonNode, key: string) -> string",
+            "get_int(self: *JsonNode, key: string) -> int",
+            "get_bool(self: *JsonNode, key: string) -> bool",
+            "add_element(self: *JsonNode, elem: *JsonNode)",
+            "to_string(self: *JsonNode) -> string"
+          ],
+          "constructor": "JsonNode::new_null() | JsonNode::new_bool(v) | JsonNode::new_int(v) | JsonNode::new_string(s) | JsonNode::new_array() | JsonNode::new_object()"
+        }
+      ],
+      "functions": [
+        {
+          "name": "json_parse",
+          "sig": "fn json_parse(json_str: string) -> *JsonNode",
+          "desc": "Parses a JSON string into a root JsonNode pointer. Returns null on syntax error."
+        }
+      ]
+    },
+    "<string.gpx>": {
+      "title": "String Manipulation & Slicing",
+      "description": "High-performance string length, substring, concatenation, casing, search, and character inspection.",
+      "functions": [
+        {
+          "name": "strlen",
+          "sig": "fn strlen(s: string) -> int",
+          "desc": "Returns the number of characters in the string."
+        },
+        {
+          "name": "substr",
+          "sig": "fn substr(s: string, start: int, len: int) -> string",
+          "desc": "Extracts substring of length len beginning at start index."
+        },
+        {
+          "name": "str_char_at",
+          "sig": "fn str_char_at(s: string, index: int) -> char",
+          "desc": "Returns character code at the specified 0-based index."
+        },
+        {
+          "name": "str_contains",
+          "sig": "fn str_contains(haystack: string, needle: string) -> bool",
+          "desc": "Returns true if needle is found inside haystack."
+        },
+        {
+          "name": "str_to_upper",
+          "sig": "fn str_to_upper(s: string) -> string",
+          "desc": "Converts string to uppercase."
+        },
+        {
+          "name": "str_to_lower",
+          "sig": "fn str_to_lower(s: string) -> string",
+          "desc": "Converts string to lowercase."
+        },
+        {
+          "name": "str_trim",
+          "sig": "fn str_trim(s: string) -> string",
+          "desc": "Trims leading and trailing whitespace."
+        }
+      ]
+    },
+    "<math.gpx>": {
+      "title": "Mathematical Functions & Constants",
+      "description": "Standard numerical methods, trigonometry, logarithmic operations, and constants.",
+      "functions": [
+        {
+          "name": "sqrt",
+          "sig": "fn sqrt(x: double) -> double",
+          "desc": "Computes square root."
+        },
+        {
+          "name": "pow",
+          "sig": "fn pow(base: double, exp: double) -> double",
+          "desc": "Computes base raised to the power of exp."
+        },
+        {
+          "name": "abs",
+          "sig": "fn abs(x: int) -> int",
+          "desc": "Computes integer absolute value."
+        },
+        {
+          "name": "sin",
+          "sig": "fn sin(rad: double) -> double",
+          "desc": "Computes sine of angle in radians."
+        },
+        {
+          "name": "cos",
+          "sig": "fn cos(rad: double) -> double",
+          "desc": "Computes cosine of angle in radians."
+        },
+        {
+          "name": "min",
+          "sig": "fn min(a: double, b: double) -> double",
+          "desc": "Returns the lesser of two values."
+        },
+        {
+          "name": "max",
+          "sig": "fn max(a: double, b: double) -> double",
+          "desc": "Returns the greater of two values."
+        }
+      ]
+    },
+    "<memory.gpx>": {
+      "title": "Dynamic Heap Memory Management",
+      "description": "Direct memory allocation, deallocation, copying, and block inspection.",
+      "functions": [
+        {
+          "name": "malloc",
+          "sig": "fn malloc(bytes: int) -> *void",
+          "desc": "Allocates bytes on heap memory and returns untyped pointer."
+        },
+        {
+          "name": "free",
+          "sig": "fn free(ptr: *void)",
+          "desc": "Deallocates heap memory block."
+        },
+        {
+          "name": "memcpy",
+          "sig": "fn memcpy(dest: *void, src: *void, count: int) -> *void",
+          "desc": "Copies count bytes from src to dest buffer."
+        },
+        {
+          "name": "memset",
+          "sig": "fn memset(dest: *void, value: int, count: int) -> *void",
+          "desc": "Fills count bytes of memory with value byte."
+        }
+      ]
+    },
+    "<path.gpx>": {
+      "title": "File Path Utilities",
+      "description": "Cross-platform path joining, basename, dirname, and extension extraction.",
+      "functions": [
+        {
+          "name": "path_join",
+          "sig": "fn path_join(dir: string, file: string) -> string",
+          "desc": "Joins two path segments with normalized separators."
+        },
+        {
+          "name": "path_basename",
+          "sig": "fn path_basename(path: string) -> string",
+          "desc": "Returns file name component of a path."
+        },
+        {
+          "name": "path_dirname",
+          "sig": "fn path_dirname(path: string) -> string",
+          "desc": "Returns directory path component."
+        },
+        {
+          "name": "path_extension",
+          "sig": "fn path_extension(path: string) -> string",
+          "desc": "Returns file extension including leading dot (e.g. '.gpx')."
+        }
+      ]
+    },
+    "<test.gpx>": {
+      "title": "Unit Testing & Assertions",
+      "description": "Lightweight built-in testing framework with colored status reports and counter summaries.",
+      "functions": [
+        {
+          "name": "test_assert",
+          "sig": "fn test_assert(cond: bool, test_name: string)",
+          "desc": "Asserts that cond is true. Prints [PASS] or [FAIL]."
+        },
+        {
+          "name": "test_assert_eq",
+          "sig": "fn test_assert_eq(actual: int, expected: int, test_name: string)",
+          "desc": "Asserts equality between two integers."
+        },
+        {
+          "name": "test_summary",
+          "sig": "fn test_summary()",
+          "desc": "Outputs total test summary tally."
+        }
+      ]
+    },
+    "<vega/bsp.gpx>": {
+      "title": "VEGA RISC-V Bare-Metal Hardware Abstraction",
+      "description": "Board Support Package for CDAC THEJAS32 / VEGA processors: UART, GPIO, timers, interrupts, and PWM.",
+      "functions": [
+        {
+          "name": "UART0_init",
+          "sig": "fn UART0_init(baudrate: int)",
+          "desc": "Initializes serial UART0 with the given baud rate."
+        },
+        {
+          "name": "GPIO_set_pin_mode",
+          "sig": "fn GPIO_set_pin_mode(pin: int, mode: int)",
+          "desc": "Sets GPIO direction (0: Input, 1: Output)."
+        },
+        {
+          "name": "GPIO_write_pin",
+          "sig": "fn GPIO_write_pin(pin: int, state: int)",
+          "desc": "Writes digital HIGH (1) or LOW (0) to GPIO pin."
+        },
+        {
+          "name": "GPIO_read_pin",
+          "sig": "fn GPIO_read_pin(pin: int) -> int",
+          "desc": "Reads current digital state of GPIO pin."
+        },
+        {
+          "name": "udelay",
+          "sig": "fn udelay(microseconds: int)",
+          "desc": "Hardware busy-wait delay using mcycle counter."
+        }
+      ]
+    }
+  },
+  "guides": {
+    "oop": {
+      "title": "Object-Oriented Programming (OOP) in GPX",
+      "content": "GPX provides modern, type-safe OOP capabilities:\n\n1. Access Modifiers:\n   - 'pub': Public access from external callers and modules.\n   - 'priv': Private access restricted exclusively to the struct's own methods.\n\n2. Interfaces & Contracts:\n   Define interfaces using 'interface Name { fn method(self: *Self) -> Ret; }'.\n   Implement with 'struct Type implements Name { ... }'. The compiler enforces\n   that all required methods and signatures are satisfied.\n\n3. Receiver Methods:\n   Declare receiver methods with 'fn (self: *Type) method_name()'.\n   Enables natural dot syntax: 'obj.method_name()'.\n\n4. Operator Overloading:\n   Overload +, -, *, /, %, ==, !=, <, <=, >, >= directly:\n   'fn (self: Vector) + (other: Vector) -> Vector'\n   Desugars automatically into fast direct function calls across all targets."
+    },
+    "tooling": {
+      "title": "Developer Tooling & Package Management",
+      "content": "GPX ships with a batteries-included developer suite:\n\n- 'gpx <file.gpx> --run': Instant VM execution without GCC.\n- 'gpx <file.gpx> -o app.exe': Compiles optimized native binary.\n- 'gpx pkg init / new': Initializes project layout with gpx.toml.\n- 'gpx pkg build / run / test': Automated package building and test discovery.\n- 'gpx fmt <file.gpx>': Canonical code formatting.\n- 'gpx lint <file.gpx>': Static code analysis and diagnostics.\n- 'gpx doc --serve': Starts local offline documentation server.\n- 'gpx doc <symbol>': Interactive terminal documentation search."
+    }
+  }
+};
+        let currentItem = "<io.gpx>";
+
+        function initNav() {
+            const nav = document.getElementById("navList");
+            let html = '<div class="nav-section">Standard Libraries</div>';
+            for (const lib of Object.keys(catalog.libraries)) {
+                html += '<div class="nav-item ' + (lib === currentItem ? 'active' : '') + '" onclick="renderLib('' + lib + '')">' + lib + '</div>';
+            }
+            html += '<div class="nav-section" style="margin-top: 15px;">Language Guides</div>';
+            for (const g of Object.keys(catalog.guides)) {
+                html += '<div class="nav-item" onclick="renderGuide('' + g + '')">' + catalog.guides[g].title + '</div>';
+            }
+            nav.innerHTML = html;
+        }
+
+        function renderLib(libName) {
+            currentItem = libName;
+            initNav();
+            const lib = catalog.libraries[libName];
+            let out = '<div class="doc-header"><h2><span style="color: var(--primary-color)">' + libName + '</span></h2><p>' + lib.description + '</p></div>';
+
+            if (lib.interfaces) {
+                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Interfaces</h3>';
+                for (const iface of lib.interfaces) {
+                    out += '<div class="card"><h3><span class="badge">INTERFACE</span>' + iface.name + '</h3><p>' + iface.desc + '</p><pre>interface ' + iface.name + ' {\n  ' + iface.methods.join('\n  ') + '\n}</pre></div>';
+                }
+            }
+            if (lib.structs) {
+                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Structs & OOP Types</h3>';
+                for (const st of lib.structs) {
+                    out += '<div class="card"><h3><span class="badge">STRUCT</span>' + st.name + '</h3><p>' + st.desc + '</p>';
+                    if (st.constructor) {
+                        out += '<p><strong>Constructor:</strong> <code>' + st.constructor + '</code></p>';
+                    }
+                    out += '<pre>struct ' + st.name + ' {\n  ' + st.fields.join('\n  ') + '\n}\n\n// Receiver Methods:\n' + st.methods.map(function(m){ return 'fn ' + m; }).join('\n') + '</pre></div>';
+                }
+            }
+            if (lib.functions) {
+                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Functions</h3>';
+                for (const fn of lib.functions) {
+                    out += '<div class="card"><h3>' + fn.name + '</h3><pre>' + fn.sig + '</pre><p style="margin-top: 10px;">' + fn.desc + '</p></div>';
+                }
+            }
+            document.getElementById("content").innerHTML = out;
+            document.getElementById("main").scrollTop = 0;
+        }
+
+        function renderGuide(gKey) {
+            currentItem = gKey;
+            initNav();
+            const g = catalog.guides[gKey];
+            let out = '<div class="doc-header"><h2>' + g.title + '</h2></div><div class="card"><pre style="white-space: pre-wrap; line-height: 1.6; color: var(--text-color); font-size: 0.95rem;">' + g.content + '</pre></div>';
+            document.getElementById("content").innerHTML = out;
+            document.getElementById("main").scrollTop = 0;
+        }
+
+        function handleSearch() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            if (!query) {
+                renderLib(currentItem.startsWith("<") ? currentItem : "<io.gpx>");
+                return;
+            }
+            let out = '<div class="doc-header"><h2>Search Results: "' + query + '"</h2></div>';
+            let count = 0;
+            for (const [libName, lib] of Object.entries(catalog.libraries)) {
+                for (const fn of (lib.functions || [])) {
+                    if (fn.name.toLowerCase().includes(query) || fn.desc.toLowerCase().includes(query)) {
+                        count++;
+                        out += '<div class="card"><h3><span class="badge">' + libName + '</span>' + fn.name + '</h3><pre>' + fn.sig + '</pre><p style="margin-top: 10px;">' + fn.desc + '</p></div>';
+                    }
+                }
+            }
+            if (count === 0) {
+                out += '<div class="card"><p>No matching APIs found for "' + query + '".</p></div>';
+            }
+            document.getElementById("content").innerHTML = out;
+        }
+
+        window.onload = function() {
+            initNav();
+            renderLib("<io.gpx>");
+        };
+    </script>
+</body>
+</html>

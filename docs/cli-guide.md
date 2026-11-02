@@ -19,8 +19,17 @@ python -m compiler.main <source_file.gpx> [options]
 
 ## 1. Quick Reference Table
 
-| Category | Flag | Description |
+| Category | Flag / Command | Description |
 | :--- | :--- | :--- |
+| **Package Manager** | `gpx pkg init / new` | Initializes project scaffolding with `gpx.toml`, `src/main.gpx`, `tests/` |
+| | `gpx pkg add / remove` | Manages project dependencies |
+| | `gpx pkg build / run / test` | Project-aware compilation, execution, and test discovery |
+| | `gpx pkg pack` | Packages project into a portable `.gpxpkg` distribution bundle |
+| **Tooling & Docs** | `gpx doc [symbol]` | Interactive terminal standard library reference search |
+| | `gpx doc --serve` | Launches local zero-dependency offline web server and browser portal |
+| | `gpx doc --build` | Exports self-contained offline documentation site (`docs/offline/`) |
+| | `gpx fmt <file>` | Canonical source code formatting (indentation, operator spacing) |
+| | `gpx lint <file>` | Static code diagnostics (unused variables, unreachable code, style) |
 | **Execution** | `--run` | Directly executes the program in the internal IR VM without creating any disk files |
 | | `--repl` | Launches the interactive GPX Read-Eval-Print Loop shell (see [repl-guide.md](repl-guide.md)) |
 | | `--tutorial` | Launches the interactive Story & Adventure Tutorial Mode (`gpx tutorial`) |
