@@ -28,3 +28,4 @@ fn read_file(path: string): string;
 fn write_file(path: string, content: string): int;
 fn append_file(path: string, content: string): int;
 fn file_exists(path: string): int;
+fn file_remove(path: string): int;

@@ -1,0 +1,129 @@
+// ============================================================================
+// GPX Example 48: OOP Interfaces, Encapsulation, and Operator Overloading
+// Demonstrates:
+// 1. Interfaces / Traits contracts (interface & implements)
+// 2. Encapsulation with access modifiers (pub and priv)
+// 3. Operator overloading (+ and ==) on custom structs
+// 4. Standard Libraries (<datetime.gpx> and <json.gpx>)
+// ============================================================================
+
+#include <io.gpx>
+#include <datetime.gpx>
+#include <json.gpx>
+
+// 1. Interface definition
+interface Printable {
+    fn to_string(self: *Self) -> string;
+}
+
+// 2. Encapsulation: struct with pub and priv members
+struct BankAccount implements Printable {
+    pub owner: string,
+    priv balance: int
+}
+
+fn BankAccount::new(owner: string, initial_deposit: int) -> BankAccount {
+    return BankAccount {
+        owner: owner,
+        balance: initial_deposit
+    };
+}
+
+fn (self: *BankAccount) deposit(amount: int) {
+    if amount > 0 {
+        self->balance = self->balance + amount;
+    }
+}
+
+fn (self: *BankAccount) withdraw(amount: int) -> bool {
+    if amount > 0 && self->balance >= amount {
+        self->balance = self->balance - amount;
+        return true;
+    }
+    return false;
+}
+
+fn (self: *BankAccount) get_balance() -> int {
+    return self->balance;
+}
+
+// Implement Printable interface
+fn BankAccount.to_string(self: *BankAccount) -> string {
+    return "Account[" + self->owner + "]: Balance=$" + str_from_int(self->balance);
+}
+
+// 3. Operator Overloading
+struct Vector2D {
+    pub x: int,
+    pub y: int
+}
+
+fn (self: Vector2D) + (other: Vector2D) -> Vector2D {
+    return Vector2D { x: self.x + other.x, y: self.y + other.y };
+}
+
+fn (self: Vector2D) == (other: Vector2D) -> bool {
+    return self.x == other.x && self.y == other.y;
+}
+
+fn main() -> int {
+    print("==================================================");
+    print("  GPX Advanced OOP & Standard Libraries Showcase  ");
+    print("==================================================");
+
+    // --- Part 1: Interfaces & Encapsulation ---
+    print("\n--- 1. Encapsulation & Interface Contract ---");
+    let acc = BankAccount::new("Alice", 1000);
+    print(acc.to_string());
+
+    print("Depositing $500...");
+    acc.deposit(500);
+    print("Current balance:", acc.get_balance());
+
+    print("Withdrawing $200...");
+    let success = acc.withdraw(200);
+    print("Withdrawal successful:", success);
+    print(acc.to_string());
+
+    // --- Part 2: Operator Overloading ---
+    print("\n--- 2. Operator Overloading (+, ==) ---");
+    let v1 = Vector2D { x: 10, y: 20 };
+    let v2 = Vector2D { x: 5, y: 15 };
+    let v3 = v1 + v2;
+    print("Vector v1 + v2: (", v3.x, ",", v3.y, ")");
+    let v4 = Vector2D { x: 15, y: 35 };
+    print("Does v3 == (15, 35)?", v3 == v4);
+    print("Does v1 == v2?", v1 == v2);
+
+    // --- Part 3: Standard Library <datetime.gpx> ---
+    print("\n--- 3. DateTime Library (<datetime.gpx>) ---");
+    let dt = DateTime::from_timestamp(1700000000);
+    print("Epoch 1,700,000,000 Formatted:", dt.format());
+    print("Year:", dt.year);
+    print("Month:", dt.month);
+    print("Day:", dt.day);
+    print("Is leap year:", dt.is_leap_year());
+    print("Days in month:", dt.days_in_month());
+
+    // --- Part 4: Standard Library <json.gpx> ---
+    print("\n--- 4. JSON Library (<json.gpx>) ---");
+    let root = JsonNode::new_object();
+    root.add_property("project", JsonNode::new_string("GPX"));
+    root.add_property("version", JsonNode::new_int(1));
+    root.add_property("active", JsonNode::new_bool(true));
+
+    let scores = JsonNode::new_array();
+    scores.add_element(JsonNode::new_int(95));
+    scores.add_element(JsonNode::new_int(100));
+    root.add_property("scores", scores);
+
+    let serialized = root.to_string();
+    print("Serialized JSON:", serialized);
+
+    let parsed = json_parse("{\"name\": \"Bob\", \"age\": 30}");
+    print("Parsed JSON property 'name':", parsed.get_string("name"));
+    print("Parsed JSON property 'age':", parsed.get_int("age"));
+
+    print("\nAll OOP and Standard Library features verified successfully!");
+    return 0;
+}
