@@ -6,19 +6,23 @@
     <title>GPX Language Reference & Offline Documentation</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --surface-color: #1e293b;
-            --surface-hover: #334155;
-            --border-color: #334155;
+            --bg-color: #0b0f19;
+            --surface-color: #151d2e;
+            --surface-hover: #1f2b42;
+            --surface-active: #25334d;
+            --border-color: #27354f;
             --primary-color: #38bdf8;
-            --text-color: #f8fafc;
+            --primary-hover: #0ea5e9;
+            --text-color: #f1f5f9;
             --text-muted: #94a3b8;
-            --code-bg: #090d16;
-            --accent: #10b981;
+            --code-bg: #070a12;
+            --accent-green: #10b981;
+            --accent-purple: #a855f7;
+            --accent-amber: #f59e0b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             background: var(--bg-color);
             color: var(--text-color);
             display: flex;
@@ -26,64 +30,88 @@
             overflow: hidden;
         }
         #sidebar {
-            width: 320px;
+            width: 330px;
+            min-width: 330px;
             background: var(--surface-color);
             border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
+            user-select: none;
         }
         .sidebar-header {
-            padding: 20px;
+            padding: 20px 24px;
             border-bottom: 1px solid var(--border-color);
+            background: rgba(11, 15, 25, 0.4);
         }
         .sidebar-header h1 {
             font-size: 1.25rem;
             color: var(--primary-color);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .sidebar-header .version-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
         }
         .search-box {
-            padding: 12px 20px;
+            padding: 14px 20px;
             border-bottom: 1px solid var(--border-color);
         }
         .search-box input {
             width: 100%;
-            padding: 8px 12px;
+            padding: 10px 14px;
             background: var(--code-bg);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 8px;
             color: var(--text-color);
             font-size: 0.9rem;
             outline: none;
+            transition: all 0.2s ease;
         }
-        .search-box input:focus { border-color: var(--primary-color); }
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
         .nav-list {
             overflow-y: auto;
             flex: 1;
-            padding: 12px;
+            padding: 14px 16px;
         }
         .nav-section {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            padding: 8px 8px 4px;
-            letter-spacing: 0.05em;
+            padding: 10px 10px 6px;
+            letter-spacing: 0.08em;
         }
         .nav-item {
-            display: block;
-            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 14px;
             border-radius: 6px;
             color: var(--text-color);
-            text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.15s ease;
+            margin-bottom: 2px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
-        .nav-item:hover, .nav-item.active {
+        .nav-item:hover {
             background: var(--surface-hover);
             color: var(--primary-color);
+        }
+        .nav-item.active {
+            background: var(--surface-active);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
         }
         #main {
             flex: 1;
@@ -91,69 +119,131 @@
             padding: 40px 60px;
         }
         .doc-header {
-            margin-bottom: 30px;
-            padding-bottom: 20px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
             border-bottom: 1px solid var(--border-color);
         }
-        .doc-header h2 { font-size: 2rem; color: var(--text-color); margin-bottom: 8px; }
-        .doc-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .doc-header h2 {
+            font-size: 2.2rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+        .doc-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .section-title {
+            margin: 30px 0 16px;
+            font-size: 1.25rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
         .card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
+            border-radius: 10px;
+            padding: 22px;
             margin-bottom: 20px;
+            position: relative;
+            transition: border-color 0.15s ease;
         }
-        .card h3 {
+        .card:hover {
+            border-color: #3b4d70;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .card-title {
             color: var(--primary-color);
             font-size: 1.1rem;
-            margin-bottom: 10px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 600;
         }
-        .card p { color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+        .card-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        .code-container {
+            position: relative;
+        }
         pre {
             background: var(--code-bg);
-            padding: 14px;
-            border-radius: 6px;
+            padding: 16px 20px;
+            border-radius: 8px;
             overflow-x: auto;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            border: 1px solid #1e293b;
-            color: #38bdf8;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            border: 1px solid #1a2333;
+            color: #7dd3fc;
         }
         .badge {
             display: inline-block;
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            border-radius: 4px;
-            background: #065f46;
-            color: #34d399;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            border-radius: 20px;
             font-weight: 600;
-            margin-right: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-lib { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .badge-interface { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .badge-struct { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-guide { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .copy-btn:hover {
+            color: var(--text-color);
+            border-color: var(--primary-color);
+        }
+        .copy-btn.copied {
+            color: var(--accent-green);
+            border-color: var(--accent-green);
         }
     </style>
 </head>
 <body>
     <div id="sidebar">
         <div class="sidebar-header">
-            <h1>⚡ GPX Documentation</h1>
-            <span style="font-size: 0.8rem; color: var(--text-muted);">Offline Developer Portal v0.9.1</span>
+            <h1>⚡ GPX Docs</h1>
+            <span class="version-tag">Official Offline Documentation Portal v0.9.1</span>
         </div>
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search functions, structs, APIs..." oninput="handleSearch()">
+            <input type="text" id="searchInput" placeholder="Search functions, structs, headers..." autocomplete="off">
         </div>
         <div class="nav-list" id="navList">
-            <!-- Nav Items injected via JS -->
+            <!-- Dynamically populated -->
         </div>
     </div>
     <div id="main">
         <div id="content">
-            <!-- Content injected via JS -->
+            <!-- Dynamically rendered -->
         </div>
     </div>
 
-    <script>
-        const catalog = {
+    <!-- Embedded Catalog Data -->
+    <script type="application/json" id="catalog-data">
+{
   "libraries": {
     "<io.gpx>": {
       "title": "Standard Input / Output Operations",
@@ -534,87 +624,252 @@
       "content": "GPX ships with a batteries-included developer suite:\n\n- 'gpx <file.gpx> --run': Instant VM execution without GCC.\n- 'gpx <file.gpx> -o app.exe': Compiles optimized native binary.\n- 'gpx pkg init / new': Initializes project layout with gpx.toml.\n- 'gpx pkg build / run / test': Automated package building and test discovery.\n- 'gpx fmt <file.gpx>': Canonical code formatting.\n- 'gpx lint <file.gpx>': Static code analysis and diagnostics.\n- 'gpx doc --serve': Starts local offline documentation server.\n- 'gpx doc <symbol>': Interactive terminal documentation search."
     }
   }
-};
-        let currentItem = "<io.gpx>";
+}
+    </script>
 
-        function initNav() {
+    <script>
+        const catalog = JSON.parse(document.getElementById("catalog-data").textContent);
+        let currentTarget = "<io.gpx>";
+        let currentType = "lib";
+
+        function escapeHtml(str) {
+            if (str === undefined || str === null) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function copyCode(btn, codeText) {
+            navigator.clipboard.writeText(codeText).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = "Copied!";
+                btn.classList.add("copied");
+                setTimeout(() => {
+                    btn.innerText = orig;
+                    btn.classList.remove("copied");
+                }, 1500);
+            });
+        }
+
+        function renderNav() {
             const nav = document.getElementById("navList");
             let html = '<div class="nav-section">Standard Libraries</div>';
+
             for (const lib of Object.keys(catalog.libraries)) {
-                html += '<div class="nav-item ' + (lib === currentItem ? 'active' : '') + '" onclick="renderLib('' + lib + '')">' + lib + '</div>';
+                const isActive = (currentType === "lib" && currentTarget === lib);
+                html += `
+                    <div class="nav-item ${isActive ? 'active' : ''}" data-type="lib" data-target="${escapeHtml(lib)}">
+                        <span>${escapeHtml(lib)}</span>
+                    </div>
+                `;
             }
-            html += '<div class="nav-section" style="margin-top: 15px;">Language Guides</div>';
+
+            html += '<div class="nav-section" style="margin-top: 20px;">Language Guides</div>';
             for (const g of Object.keys(catalog.guides)) {
-                html += '<div class="nav-item" onclick="renderGuide('' + g + '')">' + catalog.guides[g].title + '</div>';
+                const guide = catalog.guides[g];
+                const isActive = (currentType === "guide" && currentTarget === g);
+                html += `
+                    <div class="nav-item ${isActive ? 'active' : ''}" data-type="guide" data-target="${escapeHtml(g)}">
+                        <span>${escapeHtml(guide.title)}</span>
+                    </div>
+                `;
             }
+
             nav.innerHTML = html;
         }
 
-        function renderLib(libName) {
-            currentItem = libName;
-            initNav();
-            const lib = catalog.libraries[libName];
-            let out = '<div class="doc-header"><h2><span style="color: var(--primary-color)">' + libName + '</span></h2><p>' + lib.description + '</p></div>';
+        function renderLib(libKey) {
+            currentTarget = libKey;
+            currentType = "lib";
+            renderNav();
 
-            if (lib.interfaces) {
-                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Interfaces</h3>';
+            const lib = catalog.libraries[libKey];
+            if (!lib) return;
+
+            let out = `
+                <div class="doc-header">
+                    <h2><span style="color: var(--primary-color)">${escapeHtml(libKey)}</span></h2>
+                    <p>${escapeHtml(lib.description)}</p>
+                </div>
+            `;
+
+            // Interfaces
+            if (lib.interfaces && lib.interfaces.length > 0) {
+                out += `<div class="section-title">Interfaces</div>`;
                 for (const iface of lib.interfaces) {
-                    out += '<div class="card"><h3><span class="badge">INTERFACE</span>' + iface.name + '</h3><p>' + iface.desc + '</p><pre>interface ' + iface.name + ' {\n  ' + iface.methods.join('\n  ') + '\n}</pre></div>';
+                    const ifaceCode = `interface ${iface.name} {\n  ${iface.methods.join('\n  ')}\n}`;
+                    out += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">${escapeHtml(iface.name)}</span>
+                                <span class="badge badge-interface">Interface</span>
+                            </div>
+                            <div class="card-desc">${escapeHtml(iface.desc)}</div>
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this, ${JSON.stringify(ifaceCode)})">Copy</button>
+                                <pre>${escapeHtml(ifaceCode)}</pre>
+                            </div>
+                        </div>
+                    `;
                 }
             }
-            if (lib.structs) {
-                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Structs & OOP Types</h3>';
+
+            // Structs
+            if (lib.structs && lib.structs.length > 0) {
+                out += `<div class="section-title">Structs & OOP Types</div>`;
                 for (const st of lib.structs) {
-                    out += '<div class="card"><h3><span class="badge">STRUCT</span>' + st.name + '</h3><p>' + st.desc + '</p>';
-                    if (st.constructor) {
-                        out += '<p><strong>Constructor:</strong> <code>' + st.constructor + '</code></p>';
-                    }
-                    out += '<pre>struct ' + st.name + ' {\n  ' + st.fields.join('\n  ') + '\n}\n\n// Receiver Methods:\n' + st.methods.map(function(m){ return 'fn ' + m; }).join('\n') + '</pre></div>';
+                    const methodsStr = st.methods ? st.methods.map(m => 'fn ' + m).join('\n') : '';
+                    const stCode = `struct ${st.name} {\n  ${st.fields ? st.fields.join('\n  ') : ''}\n}\n\n// Receiver Methods:\n${methodsStr}`;
+                    out += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">struct ${escapeHtml(st.name)}</span>
+                                <span class="badge badge-struct">Struct</span>
+                            </div>
+                            <div class="card-desc">${escapeHtml(st.desc)}</div>
+                            ${st.constructor ? `<div style="margin-bottom: 12px; font-size: 0.9rem;"><strong>Constructor:</strong> <code style="color: #38bdf8;">${escapeHtml(st.constructor)}</code></div>` : ''}
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this, ${JSON.stringify(stCode)})">Copy</button>
+                                <pre>${escapeHtml(stCode)}</pre>
+                            </div>
+                        </div>
+                    `;
                 }
             }
-            if (lib.functions) {
-                out += '<h3 style="margin-bottom: 15px; color: var(--text-muted);">Functions</h3>';
+
+            // Functions
+            if (lib.functions && lib.functions.length > 0) {
+                out += `<div class="section-title">Functions</div>`;
                 for (const fn of lib.functions) {
-                    out += '<div class="card"><h3>' + fn.name + '</h3><pre>' + fn.sig + '</pre><p style="margin-top: 10px;">' + fn.desc + '</p></div>';
+                    out += `
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">${escapeHtml(fn.name)}</span>
+                                <span class="badge badge-lib">${escapeHtml(libKey)}</span>
+                            </div>
+                            <div class="card-desc">${escapeHtml(fn.desc)}</div>
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this, ${JSON.stringify(fn.sig)})">Copy</button>
+                                <pre>${escapeHtml(fn.sig)}</pre>
+                            </div>
+                        </div>
+                    `;
                 }
             }
+
             document.getElementById("content").innerHTML = out;
             document.getElementById("main").scrollTop = 0;
         }
 
         function renderGuide(gKey) {
-            currentItem = gKey;
-            initNav();
+            currentTarget = gKey;
+            currentType = "guide";
+            renderNav();
+
             const g = catalog.guides[gKey];
-            let out = '<div class="doc-header"><h2>' + g.title + '</h2></div><div class="card"><pre style="white-space: pre-wrap; line-height: 1.6; color: var(--text-color); font-size: 0.95rem;">' + g.content + '</pre></div>';
+            if (!g) return;
+
+            const out = `
+                <div class="doc-header">
+                    <h2>${escapeHtml(g.title)}</h2>
+                    <span class="badge badge-guide">Language Guide</span>
+                </div>
+                <div class="card">
+                    <pre style="white-space: pre-wrap; line-height: 1.7; color: var(--text-color); font-size: 0.95rem;">${escapeHtml(g.content)}</pre>
+                </div>
+            `;
             document.getElementById("content").innerHTML = out;
             document.getElementById("main").scrollTop = 0;
         }
 
-        function handleSearch() {
-            const query = document.getElementById("searchInput").value.toLowerCase().trim();
-            if (!query) {
-                renderLib(currentItem.startsWith("<") ? currentItem : "<io.gpx>");
+        function handleSearch(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                if (currentType === "lib") {
+                    renderLib(currentTarget);
+                } else {
+                    renderGuide(currentTarget);
+                }
                 return;
             }
-            let out = '<div class="doc-header"><h2>Search Results: "' + query + '"</h2></div>';
+
+            let out = `
+                <div class="doc-header">
+                    <h2>Search Results for <span style="color: var(--primary-color)">"${escapeHtml(query)}"</span></h2>
+                    <p>API matches across all standard libraries and guides</p>
+                </div>
+            `;
             let count = 0;
-            for (const [libName, lib] of Object.entries(catalog.libraries)) {
+
+            for (const [libKey, lib] of Object.entries(catalog.libraries)) {
                 for (const fn of (lib.functions || [])) {
-                    if (fn.name.toLowerCase().includes(query) || fn.desc.toLowerCase().includes(query)) {
+                    if (fn.name.toLowerCase().includes(q) || fn.desc.toLowerCase().includes(q)) {
                         count++;
-                        out += '<div class="card"><h3><span class="badge">' + libName + '</span>' + fn.name + '</h3><pre>' + fn.sig + '</pre><p style="margin-top: 10px;">' + fn.desc + '</p></div>';
+                        out += `
+                            <div class="card">
+                                <div class="card-header">
+                                    <span class="card-title">${escapeHtml(fn.name)}</span>
+                                    <span class="badge badge-lib">${escapeHtml(libKey)}</span>
+                                </div>
+                                <div class="card-desc">${escapeHtml(fn.desc)}</div>
+                                <div class="code-container">
+                                    <button class="copy-btn" onclick="copyCode(this, ${JSON.stringify(fn.sig)})">Copy</button>
+                                    <pre>${escapeHtml(fn.sig)}</pre>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                for (const st of (lib.structs || [])) {
+                    if (st.name.toLowerCase().includes(q) || (st.desc && st.desc.toLowerCase().includes(q))) {
+                        count++;
+                        out += `
+                            <div class="card">
+                                <div class="card-header">
+                                    <span class="card-title">struct ${escapeHtml(st.name)}</span>
+                                    <span class="badge badge-struct">${escapeHtml(libKey)}</span>
+                                </div>
+                                <div class="card-desc">${escapeHtml(st.desc)}</div>
+                            </div>
+                        `;
                     }
                 }
             }
+
             if (count === 0) {
-                out += '<div class="card"><p>No matching APIs found for "' + query + '".</p></div>';
+                out += `
+                    <div class="card">
+                        <div class="card-desc">No matching symbols or libraries found for "${escapeHtml(query)}".</div>
+                    </div>
+                `;
             }
+
             document.getElementById("content").innerHTML = out;
+            document.getElementById("main").scrollTop = 0;
         }
 
-        window.onload = function() {
-            initNav();
+        // Setup Event Listeners
+        document.getElementById("navList").addEventListener("click", (e) => {
+            const item = e.target.closest(".nav-item");
+            if (!item) return;
+            const type = item.getAttribute("data-type");
+            const target = item.getAttribute("data-target");
+            if (type === "lib") {
+                renderLib(target);
+            } else if (type === "guide") {
+                renderGuide(target);
+            }
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            handleSearch(e.target.value);
+        });
+
+        window.onload = () => {
+            renderNav();
             renderLib("<io.gpx>");
         };
     </script>
