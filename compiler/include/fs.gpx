@@ -1,0 +1,127 @@
+// ============================================================================
+// GPX Standard Library: File System Utilities (<fs.gpx>)
+// High-level file system operations, file metadata inspection, and OOP File wrapper.
+//
+// Usage:
+//   #include <fs.gpx>
+// ============================================================================
+
+#pragma once
+
+#include <io.gpx>
+#include <string.gpx>
+#include <path.gpx>
+
+// --- Core File System Functions ---
+
+// Returns 1 if file exists, 0 otherwise
+pub fn fs_exists(path: string) -> int {
+    return file_exists(path);
+}
+
+// Returns the file size in bytes, or -1 if the file cannot be opened
+pub fn fs_file_size(path: string) -> int {
+    if file_exists(path) == 0 {
+        return -1;
+    }
+    let f = fopen(path, "rb");
+    if f == null {
+        return -1;
+    }
+    fseek(f, 0, 2);
+    let sz = ftell(f);
+    fclose(f);
+    return sz;
+}
+
+// Removes/deletes a file. Returns 0 on success, -1 on failure
+pub fn fs_remove(path: string) -> int {
+    return file_remove(path);
+}
+
+// Copies file from src to dest. Returns 0 on success, -1 on failure
+pub fn fs_copy(src: string, dest: string) -> int {
+    if file_exists(src) == 0 {
+        return -1;
+    }
+    let content = read_file(src);
+    let written = write_file(dest, content);
+    if written > 0 || strlen(content) == 0 {
+        return 0;
+    }
+    return -1;
+}
+
+// Reads entire file content as a string
+pub fn fs_read_text(path: string) -> string {
+    return read_file(path);
+}
+
+// Writes string content to a file (overwrites)
+pub fn fs_write_text(path: string, content: string) -> int {
+    return write_file(path, content);
+}
+
+// Appends string content to a file
+pub fn fs_append_text(path: string, content: string) -> int {
+    return append_file(path, content);
+}
+
+// Returns 1 if file is empty (size == 0), 0 if non-empty, -1 if not found
+pub fn fs_is_empty(path: string) -> int {
+    let sz = fs_file_size(path);
+    if sz < 0 {
+        return -1;
+    }
+    if sz == 0 {
+        return 1;
+    }
+    return 0;
+}
+
+// --- OOP File Wrapper & Interface ---
+
+pub interface IFile {
+    fn exists(self: *Self) -> int;
+    fn size(self: *Self) -> int;
+    fn read(self: *Self) -> string;
+    fn write(self: *Self, content: string) -> int;
+}
+
+pub struct File implements IFile {
+    pub path: string;
+}
+
+pub fn (self: *File) exists() -> int {
+    return fs_exists(self.path);
+}
+
+pub fn (self: *File) size() -> int {
+    return fs_file_size(self.path);
+}
+
+pub fn (self: *File) read() -> string {
+    return fs_read_text(self.path);
+}
+
+pub fn (self: *File) write(content: string) -> int {
+    return fs_write_text(self.path, content);
+}
+
+pub fn (self: *File) append(content: string) -> int {
+    return fs_append_text(self.path, content);
+}
+
+pub fn (self: *File) delete() -> int {
+    return fs_remove(self.path);
+}
+
+pub fn (self: *File) copy_to(dest: string) -> int {
+    return fs_copy(self.path, dest);
+}
+
+pub fn File_new(path: string) -> File {
+    let f: File;
+    f.path = path;
+    return f;
+}

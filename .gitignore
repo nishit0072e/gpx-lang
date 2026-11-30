@@ -1,10 +1,10 @@
-# Python
+# Python bytecode & caches
 __pycache__/
 *.py[cod]
 *$py.class
 *.spec
 
-# Build & packaging artifacts
+# Build, packaging & temporary compilation artifacts
 *.exe
 *.o
 *.obj
@@ -16,24 +16,27 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+beacon.svg
 
-# Environment
+# Virtual environments
 .venv/
 env/
+venv/
 
-# Private proprietary compiler implementation
-compiler/
+# Local maintenance, backups & experimental prototypes (kept local)
 compiler_backup/
-tests/
 scripts/
-editors/vscode/gpx-lang/
-# OS files
+/gpxc/
+/docs/designs/
+
+# OS & editor clutter
 desktop.ini
 Thumbs.db
 .DS_Store
 
-# External Toolchain & Reference SDK
+# External vendor toolchains & firmware outputs
 vega-sdk/
+vega-sdk-gpx/
 vega-tools-windows/
 *.elf
 *.bin

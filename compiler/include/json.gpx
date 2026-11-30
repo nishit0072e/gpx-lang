@@ -1,0 +1,342 @@
+// ============================================================================
+// GPX Standard Library: JSON Parser & Serializer (<json.gpx>)
+// Pure GPX JSON encoding, parsing, and tree navigation.
+// ============================================================================
+
+#pragma once
+
+#include <string.gpx>
+#include <memory.gpx>
+
+const JSON_NULL: int   = 0;
+const JSON_BOOL: int   = 1;
+const JSON_INT: int    = 2;
+const JSON_STRING: int = 3;
+const JSON_ARRAY: int  = 4;
+const JSON_OBJECT: int = 5;
+
+struct JsonNode {
+    pub kind: int,
+    pub str_val: string,
+    pub int_val: int,
+    pub bool_val: bool,
+    pub key: string,
+    pub next: *JsonNode,
+    pub child: *JsonNode
+}
+
+fn JsonNode::new_null() -> *JsonNode {
+    let node: *JsonNode = malloc(sizeof(JsonNode));
+    node->kind = JSON_NULL;
+    node->str_val = "null";
+    node->int_val = 0;
+    node->bool_val = false;
+    node->key = "";
+    node->next = null;
+    node->child = null;
+    return node;
+}
+
+fn JsonNode::new_bool(v: bool) -> *JsonNode {
+    let node = JsonNode::new_null();
+    node->kind = JSON_BOOL;
+    node->bool_val = v;
+    if v {
+        node->str_val = "true";
+    } else {
+        node->str_val = "false";
+    }
+    return node;
+}
+
+fn JsonNode::new_int(v: int) -> *JsonNode {
+    let node = JsonNode::new_null();
+    node->kind = JSON_INT;
+    node->int_val = v;
+    node->str_val = str_from_int(v);
+    return node;
+}
+
+fn JsonNode::new_string(s: string) -> *JsonNode {
+    let node = JsonNode::new_null();
+    node->kind = JSON_STRING;
+    node->str_val = s;
+    return node;
+}
+
+fn JsonNode::new_array() -> *JsonNode {
+    let node = JsonNode::new_null();
+    node->kind = JSON_ARRAY;
+    return node;
+}
+
+fn JsonNode::new_object() -> *JsonNode {
+    let node = JsonNode::new_null();
+    node->kind = JSON_OBJECT;
+    return node;
+}
+
+fn (self: *JsonNode) add_property(key: string, val: *JsonNode) {
+    if self == null || val == null { return; }
+    val->key = key;
+    val->next = null;
+    if self->child == null {
+        self->child = val;
+    } else {
+        let cur = self->child;
+        while cur->next != null {
+            cur = cur->next;
+        }
+        cur->next = val;
+    }
+}
+
+fn (self: *JsonNode) get_property(key: string) -> *JsonNode {
+    if self == null { return null; }
+    let cur = self->child;
+    while cur != null {
+        if str_cmp(cur->key, key) == 0 {
+            return cur;
+        }
+        cur = cur->next;
+    }
+    return null;
+}
+
+fn (self: *JsonNode) get_string(key: string) -> string {
+    let prop = self.get_property(key);
+    if prop != null {
+        return prop->str_val;
+    }
+    return "";
+}
+
+fn (self: *JsonNode) get_int(key: string) -> int {
+    let prop = self.get_property(key);
+    if prop != null {
+        return prop->int_val;
+    }
+    return 0;
+}
+
+fn (self: *JsonNode) get_bool(key: string) -> bool {
+    let prop = self.get_property(key);
+    if prop != null {
+        return prop->bool_val;
+    }
+    return false;
+}
+
+fn (self: *JsonNode) add_element(elem: *JsonNode) {
+    if self == null || elem == null { return; }
+    elem->next = null;
+    if self->child == null {
+        self->child = elem;
+    } else {
+        let cur = self->child;
+        while cur->next != null {
+            cur = cur->next;
+        }
+        cur->next = elem;
+    }
+}
+
+fn (self: *JsonNode) to_string() -> string {
+    if self == null { return "null"; }
+    let k = self->kind;
+    if k == JSON_NULL {
+        return "null";
+    }
+    if k == JSON_BOOL {
+        if self->bool_val {
+            return "true";
+        }
+        return "false";
+    }
+    if k == JSON_INT {
+        return str_from_int(self->int_val);
+    }
+    if k == JSON_STRING {
+        return "\"" + self->str_val + "\"";
+    }
+    if k == JSON_ARRAY {
+        let res = "[";
+        let cur = self->child;
+        let first = true;
+        while cur != null {
+            if !first {
+                res = res + ", ";
+            }
+            res = res + cur.to_string();
+            first = false;
+            cur = cur->next;
+        }
+        return res + "]";
+    }
+    if k == JSON_OBJECT {
+        let res = "{";
+        let cur = self->child;
+        let first = true;
+        while cur != null {
+            if !first {
+                res = res + ", ";
+            }
+            res = res + "\"" + cur->key + "\": " + cur.to_string();
+            first = false;
+            cur = cur->next;
+        }
+        return res + "}";
+    }
+    return "";
+}
+
+// ----------------------------------------------------------------------------
+// Simple JSON Parser
+// ----------------------------------------------------------------------------
+
+struct JsonParser {
+    src: string,
+    pos: int,
+    len: int
+}
+
+fn (self: *JsonParser) skip_whitespace() {
+    while self->pos < self->len {
+        let ch = str_char_at(self->src, self->pos);
+        if ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' {
+            self->pos = self->pos + 1;
+        } else {
+            break;
+        }
+    }
+}
+
+fn (self: *JsonParser) parse_string() -> string {
+    self->pos = self->pos + 1; // skip opening quote
+    let start = self->pos;
+    while self->pos < self->len {
+        let ch = str_char_at(self->src, self->pos);
+        if ch == '"' {
+            let res = substr(self->src, start, self->pos - start);
+            self->pos = self->pos + 1; // skip closing quote
+            return res;
+        }
+        self->pos = self->pos + 1;
+    }
+    return substr(self->src, start, self->pos - start);
+}
+
+fn (self: *JsonParser) parse_number() -> int {
+    let start = self->pos;
+    let is_neg = false;
+    if str_char_at(self->src, self->pos) == '-' {
+        is_neg = true;
+        self->pos = self->pos + 1;
+    }
+    let val = 0;
+    while self->pos < self->len {
+        let ch = str_char_at(self->src, self->pos);
+        if ch >= '0' && ch <= '9' {
+            val = val * 10 + (ch as int - '0' as int);
+            self->pos = self->pos + 1;
+        } else {
+            break;
+        }
+    }
+    if is_neg {
+        return -val;
+    }
+    return val;
+}
+
+fn (self: *JsonParser) parse_value() -> *JsonNode {
+    self.skip_whitespace();
+    if self->pos >= self->len { return JsonNode::new_null(); }
+    let ch = str_char_at(self->src, self->pos);
+
+    if ch == '{' {
+        self->pos = self->pos + 1;
+        let obj = JsonNode::new_object();
+        while self->pos < self->len {
+            self.skip_whitespace();
+            if str_char_at(self->src, self->pos) == '}' {
+                self->pos = self->pos + 1;
+                break;
+            }
+            if str_char_at(self->src, self->pos) == ',' {
+                self->pos = self->pos + 1;
+                self.skip_whitespace();
+            }
+            if str_char_at(self->src, self->pos) == '}' {
+                self->pos = self->pos + 1;
+                break;
+            }
+            let key = self.parse_string();
+            self.skip_whitespace();
+            if str_char_at(self->src, self->pos) == ':' {
+                self->pos = self->pos + 1;
+            }
+            let val = self.parse_value();
+            obj.add_property(key, val);
+        }
+        return obj;
+    }
+
+    if ch == '[' {
+        self->pos = self->pos + 1;
+        let arr = JsonNode::new_array();
+        while self->pos < self->len {
+            self.skip_whitespace();
+            if str_char_at(self->src, self->pos) == ']' {
+                self->pos = self->pos + 1;
+                break;
+            }
+            if str_char_at(self->src, self->pos) == ',' {
+                self->pos = self->pos + 1;
+                self.skip_whitespace();
+            }
+            if str_char_at(self->src, self->pos) == ']' {
+                self->pos = self->pos + 1;
+                break;
+            }
+            let elem = self.parse_value();
+            arr.add_element(elem);
+        }
+        return arr;
+    }
+
+    if ch == '"' {
+        return JsonNode::new_string(self.parse_string());
+    }
+
+    if (ch >= '0' && ch <= '9') || ch == '-' {
+        return JsonNode::new_int(self.parse_number());
+    }
+
+    if ch == 't' {
+        self->pos = self->pos + 4; // 'true'
+        return JsonNode::new_bool(true);
+    }
+
+    if ch == 'f' {
+        self->pos = self->pos + 5; // 'false'
+        return JsonNode::new_bool(false);
+    }
+
+    if ch == 'n' {
+        self->pos = self->pos + 4; // 'null'
+        return JsonNode::new_null();
+    }
+
+    self->pos = self->pos + 1;
+    return JsonNode::new_null();
+}
+
+fn json_parse(json_str: string) -> *JsonNode {
+    let parser = JsonParser {
+        src: json_str,
+        pos: 0,
+        len: str_len(json_str)
+    };
+    return parser.parse_value();
+}

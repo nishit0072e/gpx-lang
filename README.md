@@ -1,240 +1,316 @@
-```text
-              ______________________      ______________________         ______                ______
-            ________________________     ________________________        ______              ______
-          ______              ______    ______             ______        ______            ______
-        ______                         _____               ______         ______        ______
-       _____                          _____               ______           ______    ______
-      _____          ____________    ________________________               ____________
-     _____         ______________   ______________________                 ____________
-    _____                 ______   _____                                ______    ______
-   _____                 ______   _____                              ______        ______
-   ______              ______    _____                            ______            ______
-   ________________________     _____                           ______              ______
-   ______________________      _____                          ______                ______
-```
 <p align="center">
   <img src="assets/gpx-logo.svg" alt="GPX Systems Programming Language" width="100%">
 </p>
 
-<h1 align="center">GPX - Guided Programming eXperience</h1>
+<h1 align="center">GPX — Guided Programming eXperience</h1>
 
 <p align="center">
-  <b>A High-Performance, Multi-Backend Compiler with Bare-Metal Speed &amp; Target-Agnostic IR</b><br>
-  <i>Engineered by <b><a href="https://github.com/nishit0072e">Nishit (@nishit0072e)</a></b></i>
+  <b>Open-Source, Multi-Backend Systems Language with Bare-Metal Speed, Transparent TAC IR &amp; Time-Travel Debugging</b><br>
+  <i>Created by <b><a href="https://github.com/nishit0072e">Nishit (@nishit0072e)</a></b></i>
 </p>
 
 <p align="center">
   <a href="https://github.com/nishit0072e/gpx-lang/releases"><img src="https://img.shields.io/github/v/release/nishit0072e/gpx-lang?color=7928ca&label=RELEASE&logo=github&style=for-the-badge" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-PROPRIETARY-0284c7.svg?style=for-the-badge" alt="License"></a>
-  <img src="https://img.shields.io/badge/PYTHON-V3.10%2B-2563eb.svg?logo=python&logoColor=white&style=for-the-badge" alt="Python">
-  <img src="https://img.shields.io/badge/CLI-NATIVE%20GPX-10b981.svg?style=for-the-badge" alt="CLI">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-10b981.svg?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/nishit0072e/gpx-lang/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nishit0072e/gpx-lang/ci.yml?branch=master&label=CI%20TESTS&logo=github&style=for-the-badge&color=059669" alt="CI Tests"></a>
+  <a href="https://github.com/nishit0072e/gpx-lang/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/nishit0072e/gpx-lang/docs.yml?branch=master&label=PDF%20SPEC&logo=latex&style=for-the-badge&color=06b6d4" alt="Docs PDF Status"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/nishit0072e/gpx-lang/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/nishit0072e/gpx-lang/docs.yml?branch=master&label=DOCS&style=for-the-badge&logo=github&color=06b6d4" alt="Docs Status"></a>
-  <img src="https://img.shields.io/badge/TESTS-208%20PASSING-059669.svg?style=for-the-badge" alt="Tests">
-  <img src="https://img.shields.io/badge/TARGETS-RV32I%20%7C%20WASM%20%7C%20X86%20%7C%20ARM-d97706.svg?style=for-the-badge" alt="Targets">
-  <img src="https://img.shields.io/badge/OPTIMIZER-TAC%20IR-db2777.svg?style=for-the-badge" alt="Optimizer">
-  <img src="https://img.shields.io/badge/CODE%20STYLE-PEP8-111827.svg?logo=python&style=for-the-badge" alt="Code Style">
+  <img src="https://img.shields.io/badge/PYTHON-3.10%2B-2563eb.svg?logo=python&logoColor=white&style=for-the-badge" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/TARGETS-C%20%7C%20RV32IM%20%7C%20WASM%20%7C%20IR%20VM-d97706.svg?style=for-the-badge" alt="Targets">
+  <img src="https://img.shields.io/badge/TEST%20SUITE-239%20CASES-0284c7.svg?style=for-the-badge" alt="239 Tests">
+  <img src="https://img.shields.io/badge/OPEN%20SOURCE-PRs%20WELCOME-db2777.svg?style=for-the-badge" alt="Open Source">
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#the-vision">Vision</a> •
-  <a href="#architecture-pipeline">Architecture</a> •
-  <a href="#installation--getting-started">Installation</a> •
-  <a href="#compiler-cli-usage">CLI Usage</a> •
-  <a href="#repository-structure">Project Structure</a> •
-  <a href="#documentation">Documentation</a> •
-  <a href="#ownership--intellectual-property">License</a>
+  <a href="https://github.com/nishit0072e/gpx-lang/releases/latest"><img src="https://img.shields.io/badge/⬇%20Download_Latest-0072ff?style=for-the-badge" alt="Download Latest"></a>
+  <a href="docs/TUTORIAL.md"><img src="https://img.shields.io/badge/📖_10_Min_Tutorial-7928ca?style=for-the-badge" alt="10 Min Tutorial"></a>
+  <a href="https://github.com/nishit0072e/gpx-lang/issues/new"><img src="https://img.shields.io/badge/🐛_Report_Issue-dc2626?style=for-the-badge" alt="Report Issue"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/🤝_Contribute-059669?style=for-the-badge" alt="Contribute"></a>
 </p>
 
+---
+
+## 🧭 Explore GPX
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚡ 60-Second Quickstart</h3>
+      <p>Write and execute your first GPX program in the built-in Virtual Machine or compile straight to a native binary.</p>
+      <a href="#-60-second-quickstart"><img src="https://img.shields.io/badge/Start_Coding_→-0284c7?style=for-the-badge" alt="Quickstart"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📘 10-Minute Interactive Tutorial</h3>
+      <p>Learn GPX variables, loops, OOP structs, operator overloading, standard libraries, and step debugging step-by-step.</p>
+      <a href="docs/TUTORIAL.md"><img src="https://img.shields.io/badge/Read_Tutorial_→-7928ca?style=for-the-badge" alt="Read Tutorial"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛠️ CLI, Tooling &amp; Package Manager</h3>
+      <p>Project scaffolding (<code>gpx new</code>), formatter (<code>gpx fmt</code>), static linter (<code>gpx lint</code>), and offline docs (<code>gpx doc --serve</code>).</p>
+      <a href="docs/cli-guide.md"><img src="https://img.shields.io/badge/CLI_Reference_→-059669?style=for-the-badge" alt="CLI Guide"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔬 Time-Travel Debugger &amp; REPL</h3>
+      <p>Inspect tokens, AST, TAC IR, heap memory, and live RISC-V RV32IM register maps before flashing hardware.</p>
+      <a href="docs/repl-guide.md"><img src="https://img.shields.io/badge/Debugger_Guide_→-d97706?style=for-the-badge" alt="REPL & Debugger"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧩 VS Code &amp; Antigravity Extension</h3>
+      <p>Syntax highlighting, code snippets, integrated LSP diagnostics, and native DAP step debugging out of the box.</p>
+      <a href="editors/vscode/README.md"><img src="https://img.shields.io/badge/Get_IDE_Plugin_→-2563eb?style=for-the-badge" alt="IDE Extension"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📚 Language Spec &amp; Benchmarks</h3>
+      <p>Full EBNF grammar, memory model, LaTeX specification PDF, and direct comparison against C, Rust, Go, and Zig.</p>
+      <a href="docs/language-spec.md"><img src="https://img.shields.io/badge/Explore_Specs_→-db2777?style=for-the-badge" alt="Language Spec"></a>
+    </td>
+  </tr>
+</table>
+
+---
+
+## ⚡ 60-Second Quickstart
+
+### 1. Create `hello.gpx`
+```gpx
+fn main() -> int {
+    print("Hello from GPX!");
+    return 0;
+}
+```
+
+### 2. Run It Immediately
+```bash
+# 1. Execute directly in the zero-setup IR Virtual Machine:
+gpx hello.gpx --run
+
+# 2. Or compile to a standalone native binary:
+gpx hello.gpx -o hello.exe
+./hello.exe
+
+# 3. Or scaffold a complete project package:
+gpx new my_app
+cd my_app && gpx pkg run
+
+# 4. Or launch the interactive REPL shell:
+gpx
+```
+
+> 📖 **New to GPX?** Follow the complete [10-Minute Beginner Tutorial](docs/TUTORIAL.md) or browse the [48+ runnable examples](examples/).
+
+---
 
 <a id="the-vision"></a>
 > ### 💡 The Founder's Keynote
 > *"Most people look at compilers and see cold, impenetrable black boxes. We looked at them and asked an audacious question: What if compiling code wasn't a chore, but an exhilarating journey of discovery? What if every developer could peek behind the curtain of modern silicon and feel the raw pulse of the machine?*
-> 
-> *GPX was not born out of a checklist. It was born out of an insatiable obsession with how code comes alive. It stands for the **Guided Programming eXperience** - because the future belongs to builders who dare to master the machine from first principles."*
-> 
-> - **Nishit (@nishit0072e)**, Creator & Lead Architect
+>
+> *GPX was not born out of a checklist. It was born out of an insatiable obsession with how code comes alive. It stands for the **Guided Programming eXperience** — because the future belongs to builders who dare to master the machine from first principles."*
+>
+> — **Nishit (@nishit0072e)**, Creator &amp; Lead Architect
 
 ---
 
 ## Overview
 
-**GPX (Guided Programming eXperience)** is a modern, statically-typed systems language engineered for those who crave bare-metal speed without losing cognitive clarity. 
+**GPX (Guided Programming eXperience)** is a statically-typed systems programming language designed for bare-metal performance without sacrificing clarity, tooling ergonomics, or educational transparency.
 
-Every transformation in GPX — from tokenization and AST parsing to target-agnostic Three-Address Code (TAC) and bare-metal RISC-V assembly — is designed to be introspectable, predictable, and blindingly fast.
+Every compiler phase — tokenization, AST parsing, semantic checking with searchable `error[EXXX]` codes and *"Did you mean...?"* suggestions, Three-Address Code (TAC) IR optimizations, and target emission (Native C99/C17, Bare-Metal RISC-V RV32IM, WebAssembly, and the built-in VM) — can be inspected directly from the CLI.
 
-### Core Highlights
-* 🧭 **The Guided Experience:** Full compiler transparency. Step through tokens (`--tokens`), inspect ASTs (`--ast`), trace intermediate representation (`--ir`), and observe compiler optimization passes (`--opt`) with single-flag simplicity.
-* ⚡ **Zero-Overhead Runtime:** No garbage collection pauses, no hidden runtimes, and instant cold startups (~1ms).
-* 🛡️ **Strict Static Safety:** Compile-time type checking, lexical block scoping, and explicit type annotations.
-* 🧠 **Middle-End Optimization Engine:** Constant folding, algebraic simplification identities ($x \times 0 \rightarrow 0, x + 0 \rightarrow x$), and dead-code elimination (DCE).
-* ⚙️ **Pluggable Backends:** Generates optimized C99 (leveraging GCC `-O2` optimizations) and bare-metal RISC-V RV32I assembly.
-* 📦 **Tiny Footprint:** Produces compact standalone binaries (~40 KB) without bloated runtimes.
+### Feature Highlights
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🧭 Transparent Compiler Pipeline</b>
+      <ul>
+        <li>Inspect every phase with single flags: <code>--tokens</code>, <code>--ast</code>, <code>--check</code>, <code>--ir</code>, <code>--opt</code>, <code>--inspect</code></li>
+        <li>Searchable diagnostic codes (<code>error[E001]</code>–<code>error[E044]</code>) with Levenshtein typo suggestions</li>
+        <li>Optimizer passes: constant folding, algebraic simplification, dead-code elimination</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <b>⚙️ Multi-Backend Code Generation</b>
+      <ul>
+        <li><b>Native Binaries:</b> Universal C emitter via GCC / Clang (<code>-O2</code>)</li>
+        <li><b>Embedded RISC-V:</b> Bare-metal RV32IM assembly + <code>--reg</code> &amp; <code>--mem</code> pre-flash simulator</li>
+        <li><b>WebAssembly:</b> Binary <code>.wasm</code> &amp; <code>.wat</code> emission with Node.js runner</li>
+        <li><b>Instant IR VM:</b> Sub-millisecond execution with <code>--run</code> and <code>--debug</code></li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🧰 All-in-One Developer Toolchain</b>
+      <ul>
+        <li><code>gpx new</code> / <code>gpx pkg</code>: Templates (<code>cli</code>, <code>lib</code>, <code>riscv</code>, <code>web</code>), dependencies, test runner &amp; bundling</li>
+        <li><code>gpx fmt</code> &amp; <code>gpx lint</code>: Canonical formatting and static analysis</li>
+        <li><code>gpx doc --serve</code>: Offline terminal search &amp; interactive HTML docs portal</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <b>📦 Rich Zero-Dependency Stdlib</b>
+      <ul>
+        <li><b>OOP &amp; Safety:</b> Interfaces, <code>pub</code>/<code>priv</code> encapsulation, operator overloading, generics</li>
+        <li><b>Core &amp; Data:</b> <code>&lt;io.gpx&gt;</code>, <code>&lt;fs.gpx&gt;</code>, <code>&lt;json.gpx&gt;</code>, <code>&lt;datetime.gpx&gt;</code>, <code>&lt;memory.gpx&gt;</code></li>
+        <li><b>DSA &amp; Creative:</b> <code>&lt;list.gpx&gt;</code>, <code>&lt;hashmap.gpx&gt;</code>, <code>&lt;graph.gpx&gt;</code>, <code>&lt;tree.gpx&gt;</code>, <code>&lt;draw.gpx&gt;</code>, <code>&lt;sound.gpx&gt;</code></li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Architecture Pipeline
 
-```
+```text
               GPX Source Code (*.gpx)
                       │
                       ▼
               ┌───────────────┐
-              │     Lexer     │  characters -> tokens
+              │ Preprocessor  │  #include, #pragma once, modules
               └───────┬───────┘
-                      │
                       ▼
               ┌───────────────┐
-              │    Parser     │  tokens -> AST
+              │ Lexer & Parser│  tokens -> AST + Monomorphizer
               └───────┬───────┘
-                      │
                       ▼
               ┌───────────────┐
-              │   Semantic    │  type checking, scopes, symbol table
-              │   Analysis    │
+              │   Semantic    │  types, interfaces, error[E001-E044]
+              │   Analysis    │  + "Did you mean?" suggestions
               └───────┬───────┘
-                      │
                       ▼
               ┌───────────────┐
-              │  Target-Free  │  3-address code intermediate representation
-              │      IR       │
+              │  Target-Free  │  Three-Address Code (TAC) IR
+              │   IR & Opt    │  constant folding, algebra, DCE
               └───────┬───────┘
                       │
-                      ▼
-              ┌───────────────┐
-              │ Optimization  │  constant folding, algebraic simplification, DCE
-              └───────┬───────┘
-                      │
-      ┌───────────────┼───────────────┬───────────────┬───────────────┐
-      ▼               ▼               ▼               ▼               ▼
-┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
-│  x86-64   │   │   ARM64   │   │  RISC-V   │   │WebAssembly│   │ C99 Emitter
-│  Backend  │   │  Backend  │   │  Backend  │   │  Backend  │   │(Universal)│
-└─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘
-      ▼               ▼               ▼               ▼               ▼
- Windows/Linux    Apple/Mobile     Embedded/      Web Browser/       Any C
-   Binaries         Binaries         FPGA           Cloudflare      Compiler
+      ┌───────────────┼───────────────┬───────────────┐
+      ▼               ▼               ▼               ▼
+┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
+│   IR VM   │   │ C Emitter │   │  RISC-V   │   │WebAssembly│
+│ & Debugger│   │(GCC/Clang)│   │  RV32IM   │   │ WASM/WAT  │
+└─────┬─────┘   └─────┬─────┘   └─────┬─────┘   └─────┬─────┘
+      ▼               ▼               ▼               ▼
+ --run / --step  Win / Linux /   Embedded /      Browser /
+ & DAP / REPL     macOS Native    VEGA MCU        Node.js
 ```
 
 ---
 
-## Installation & Getting Started
+## Installation &amp; Getting Started
 
-### Option 1: Standalone Binary (Recommended)
-Download the pre-compiled standalone binary directly from the [GitHub Releases](https://github.com/nishit0072e/gpx-lang/releases) page:
-* **Windows:** Download **`gpx.exe`**.
-* **Linux (x86-64):** Download **`gpx`** (run `chmod +x gpx`).
-
-Add the binary to your system `PATH` and verify:
+### Option 1: Install from GitHub Source (Full Open Source)
+Requires **Python 3.10+** (and GCC or Clang if compiling native executables):
 ```bash
+git clone https://github.com/nishit0072e/gpx-lang.git
+cd gpx-lang
+pip install -e .
 gpx --version
 gpx --help
 ```
 
-### Option 2: Universal Wheel Package
-For machines with Python 3.10+:
+### Option 2: Direct `pip install` from GitHub
 ```bash
-pip install https://github.com/nishit0072e/gpx-lang/releases/download/v0.9.0/gpx_compiler-0.9.0-py3-none-any.whl
+pip install git+https://github.com/nishit0072e/gpx-lang.git
 ```
+
+### Option 3: Standalone Pre-Built Binaries &amp; Wheel Releases
+Download pre-compiled binaries (`gpx.exe` for Windows, `gpx` for Linux x86-64, or `.whl`) directly from [GitHub Releases](https://github.com/nishit0072e/gpx-lang/releases).
 
 ---
 
 ## Compiler CLI Usage
 
 ```bash
-# 1. Run program directly in the VM (instant execution, zero binary created)
+# Run program immediately in the VM (zero toolchain required)
 gpx examples/13_beginner_friendly_syntax.gpx --run
 
-# 2. Compile to a Native Windows Executable (.exe)
+# Compile to a native executable (Windows .exe / Linux ELF)
 gpx examples/03_fibonacci.gpx -o fib.exe
-.\fib.exe
+./fib.exe
 
-# 3. Launch the Integrated Language Server (LSP) for VS Code / Editors
-gpx --lsp
+# Launch interactive Time-Travel Step Debugger & Memory Inspector
+gpx examples/07_pointers_and_recursion.gpx --debug
 
-# 4. Compile to Executable AND preserve intermediate C code
-gpx examples/03_fibonacci.gpx -o fib.exe --save-c
+# Simulate RISC-V RV32IM registers & pre-flash silicon memory budget
+gpx examples/12_systems_enums_and_math.gpx --reg
+gpx examples/12_systems_enums_and_math.gpx --mem
 
-# 5. End-to-end Pipeline Diagnostics & Stage Inspection
-gpx examples/03_fibonacci.gpx --inspect
-
-# 6. Emit Bare-Metal RISC-V RV32I Assembly
-gpx examples/03_fibonacci.gpx --target riscv --emit
-
-# 7. Compile to Standalone WebAssembly (.wasm) and Run via Node.js
-gpx examples/44_webassembly_demo.gpx --target wasm -o demo.wasm
+# Compile to standalone WebAssembly (.wasm) and execute via Node.js
 gpx examples/44_webassembly_demo.gpx --target wasm --run
 
-# 8. Type Check without Compiling
-gpx examples/03_fibonacci.gpx --check
+# Inspect compilation stages (Tokens, AST, TAC IR + Optimizer passes)
+gpx examples/01_arithmetic.gpx --inspect
 
-# 9. View Intermediate Representation (TAC) with Optimizations
-gpx examples/01_arithmetic.gpx --ir --opt
+# Tooling workflows: scaffold, format, lint, offline docs, and LSP/DAP
+gpx new my_project
+gpx fmt examples/
+gpx lint examples/
+gpx doc --serve
+gpx --lsp
 ```
 
 ---
 
 ## Repository Structure
 
-```
+```text
 gpx-lang/
-├── .github/
-│   └── workflows/docs.yml     # Automated LaTeX multi-pass PDF docs builder
+├── .github/workflows/
+│   ├── ci.yml                 # Automated cross-platform test suite (Ubuntu & Windows)
+│   └── docs.yml               # Automated LaTeX PDF specification builder
 ├── assets/
-│   └── gpx-logo.svg           # 3D text branding banner
+│   └── gpx-logo.svg           # Official GPX vector branding banner
+├── compiler/                  # Complete open-source compiler & tooling in Python
+│   ├── main.py                # CLI driver, subcommands (pkg, fmt, lint, doc, upgrade)
+│   ├── lexer.py & parser.py   # Tokenizer and recursive-descent parser
+│   ├── semantic.py            # Type checker, OOP validation & error[EXXX] diagnostics
+│   ├── ir.py & optimizer.py   # Target-agnostic TAC IR & optimization passes
+│   ├── ir_vm.py & debugger.py # In-memory VM & time-travel step debugger
+│   ├── repl.py & tutorial.py  # Persistent-history REPL & interactive adventure mode
+│   ├── lsp.py & dap.py        # Language Server Protocol & Debug Adapter Protocol
+│   ├── backends/              # Native C, RISC-V RV32IM, and WebAssembly (WASM/WAT)
+│   └── include/               # Bundled standard library headers for package installs
 ├── docs/
-│   ├── gpx-specification.tex  # Comprehensive formal language & architecture manual (LaTeX)
-│   ├── language-spec.md       # Formal EBNF grammar, types & memory model
-│   ├── cli-guide.md           # CLI commands, flags, and testing guide
-│   ├── repl-guide.md          # Interactive REPL, audio synthesizer, and DAP debugger
-│   └── language-comparison.md # Performance & architecture vs C, Rust, Go, Zig
-├── examples/
-│   ├── 01_arithmetic.gpx      # Arithmetic and variable expressions
-│   ├── 02_control_flow.gpx    # Conditionals (if/else) and while loops
-│   ├── 03_fibonacci.gpx       # Functions and recursion
-│   ├── 04_legacy_types.gpx    # Integer primitives (byte, short, int, long)
-│   ├── 05_floating_and_printf.gpx # Floats, doubles, and formatted printf
-│   ├── 06_structs_unions_loops.gpx # Structs, unions, and loop variants
-│   ├── 07_pointers_and_recursion.gpx # Pointers (&, *), indirect member access (->)
-│   ├── 08_fixed_size_arrays.gpx # Fixed-size arrays [T; N] and indexing
-│   ├── 09_strings_and_text.gpx  # String library header (<string.gpx>)
-│   ├── 10_dynamic_memory_and_structures.gpx # Dynamic memory (<memory.gpx>) and heap structs
-│   ├── 11_file_io_and_casts.gpx # File I/O (<io.gpx>) and explicit casting ('as')
-│   ├── 12_systems_enums_and_math.gpx # Bitwise ops, enums, switch, and math (<math.gpx>)
-│   ├── 13_beginner_friendly_syntax.gpx # Friendly scripting, repeat loops, 2D turtle graphics (<draw.gpx>)
-│   ├── 14_sound_synth_audio.gpx # 8-bit sound synthesis, square/sine waves, notes (<sound.gpx>)
-│   ├── 15_oop_methods_geometry.gpx # OOP struct receiver methods (Point.distance_to, etc.)
-│   ├── 16_dsa_vectors_lists.gpx # Dynamic array vector / list standard library (<list.gpx>)
-│   ├── 17_dsa_hashmap_lookup.gpx # Hash table dictionary standard library (<hashmap.gpx>)
-│   ├── 18_dsa_binary_search_tree.gpx # Binary search tree standard library (<tree.gpx>)
-│   ├── 19_dsa_graph_traversal.gpx # Graph adjacency list traversal (<graph.gpx>)
-│   ├── 41_module_math.gpx     # Reusable math module for multi-file imports
-│   ├── 42_module_geometry.gpx # Reusable geometry module with structs & receiver methods
-│   ├── 43_modules_main.gpx    # Multi-file module import system showcase (import ... as ...)
-│   ├── 44_webassembly_demo.gpx # WebAssembly WASM & WAT target showcase (runs in browser/Node.js)
-│   ├── 45_generics_showcase.gpx # Generics, parametric polymorphism & monomorphization showcase
-│   ├── 46_oop_constructors_and_composition.gpx # Advanced OOP (Type::new, embedded composition & forwarding)
-│   └── 47_standard_libraries_showcase.gpx      # Standard libraries showcase (<time>, <random>, <path>, <env>, <test>)
-├── include/                   # Standard library headers (io, string, memory, math, sound, time, random, path, env, test, etc.)
-├── editors/                   # Official IDE extensions (VSIX for VS Code / Antigravity)
-├── LICENSE                    # Proprietary copyright license
-└── README.md                  # Quickstart & documentation
+│   ├── TUTORIAL.md            # Hands-on 10-minute beginner tutorial
+│   ├── offline/index.html     # Standalone offline web documentation portal
+│   ├── gpx-specification.tex  # Formal LaTeX language & architecture manual
+│   ├── language-spec.md       # EBNF grammar, type system & memory model
+│   ├── cli-guide.md           # Full CLI flags & toolchain reference
+│   ├── repl-guide.md          # Interactive shell & debugger reference
+│   └── language-comparison.md # Architectural comparison vs C, Rust, Go & Zig
+├── editors/vscode/            # Official VS Code & Antigravity extension source + VSIX
+├── examples/                  # 48+ curated programs (syntax, DSA, OOP, audio, WASM)
+├── include/                   # Standard library headers (io, fs, json, datetime, math, etc.)
+├── tests/                     # 239 unit & integration tests across compiler subsystems
+├── CONTRIBUTING.md            # Development setup, style rules & PR guidelines
+├── LICENSE                    # MIT License
+├── pyproject.toml             # PEP 621 package configuration
+└── README.md                  # Project landing page
 ```
 
 ---
 
-* 📘 [`docs/gpx-specification.tex`](docs/gpx-specification.tex): Formal language specification and reference manual (automatically compiled to PDF by GitHub Actions).
-* 📖 [`docs/language-spec.md`](docs/language-spec.md): Complete EBNF grammar, types, scoping rules, and memory model.
-* 🛠️ [`docs/cli-guide.md`](docs/cli-guide.md): Complete CLI reference, testing, debugging (`--inspect`), and code generation guide.
-* 💻 [`docs/repl-guide.md`](docs/repl-guide.md): Interactive REPL guide, audio synthesizer commands, and Real-Time Memory Inspector (`--step`).
-* ⚖️ [`docs/language-comparison.md`](docs/language-comparison.md): Comprehensive analysis comparing GPX against C, Rust, Go, and Zig across speed, memory, and scaling.
+## Documentation &amp; Community
+
+* 📖 [**10-Minute Beginner Tutorial**](docs/TUTORIAL.md) — Start from zero and run real GPX programs right away.
+* 📘 [**Formal Language Manual (LaTeX / PDF)**](docs/gpx-specification.tex) — Complete academic and architectural reference.
+* 📐 [**EBNF Grammar &amp; Memory Model**](docs/language-spec.md) — Types, pointers, scoping, and ABI rules.
+* 🛠️ [**CLI &amp; Toolchain Guide**](docs/cli-guide.md) — Commands, flags, debugging, and backend emission.
+* 💻 [**REPL &amp; Step Debugger Guide**](docs/repl-guide.md) — Live session workflow, audio synth, and DAP.
+* ⚖️ [**Language Comparison**](docs/language-comparison.md) — How GPX compares to C, Rust, Go, and Zig.
+* 🤝 [**Contributing Guide**](CONTRIBUTING.md) — Run tests locally and open your first pull request!
 
 ---
 
-## Ownership & Intellectual Property
+## License
 
-**Copyright (c) 2026 Nishit. All rights reserved.**  
-All language design, specifications, architecture, and implementations are the proprietary intellectual property of the author. See [`LICENSE`](LICENSE) for terms.
+**MIT License** — Copyright (c) 2026 Nishit ([@nishit0072e](https://github.com/nishit0072e))
+
+This project is open source and licensed under the [MIT License](LICENSE). You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the Software.

@@ -6,7 +6,8 @@ Official extension package for **GPX (Guided Programming eXperience)** providing
 
 ## Package
 
-- **VSIX Package:** [`gpx-lang-0.6.0.vsix`](gpx-lang-0.6.0.vsix)
+- **VSIX Package:** [`gpx-lang-0.9.1.vsix`](gpx-lang-0.9.1.vsix)
+- **Source Code:** [`gpx-lang/`](gpx-lang/)
 
 ---
 
@@ -16,10 +17,10 @@ Official extension package for **GPX (Guided Programming eXperience)** providing
 
 ```bash
 # For VS Code:
-code --install-extension gpx-lang-0.6.0.vsix
+code --install-extension gpx-lang-0.9.1.vsix
 
 # For Antigravity IDE:
-antigravity-ide --install-extension gpx-lang-0.6.0.vsix
+antigravity-ide --install-extension gpx-lang-0.9.1.vsix
 ```
 
 ### Method 2: Graphical Interface (UI)
@@ -28,7 +29,7 @@ antigravity-ide --install-extension gpx-lang-0.6.0.vsix
 2. Press `Ctrl+Shift+X` (or click the **Extensions** icon on the sidebar).
 3. Click the `...` menu (Views and More Actions) in the top-right corner of the Extensions pane.
 4. Select **Install from VSIX...**.
-5. Select `gpx-lang-0.6.0.vsix` and click **Install**.
+5. Select `gpx-lang-0.9.1.vsix` and click **Install**.
 
 ---
 

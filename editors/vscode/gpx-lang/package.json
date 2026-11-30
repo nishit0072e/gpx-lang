@@ -1,0 +1,137 @@
+{
+  "name": "gpx-lang",
+  "displayName": "GPX Language & Debugger",
+  "description": "GPX language syntax highlighting, beginner-friendly syntax, 2D turtle graphics, snippets, and native Run & Debug support",
+  "version": "0.9.1",
+  "publisher": "gpx",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "activationEvents": [
+    "onLanguage:gpx",
+    "onDebugResolve:gpx",
+    "onDebug"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Debuggers"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gpx",
+        "extensions": [
+          ".gpx"
+        ],
+        "aliases": [
+          "GPX",
+          "gpx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gpx",
+        "path": "./syntaxes/gpx.tmLanguage.json",
+        "scopeName": "source.gpx"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "gpx",
+        "path": "./snippets/gpx.json"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "gpx"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "gpx",
+        "label": "GPX Debugger",
+        "languages": [
+          "gpx"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to the .gpx source file to debug",
+                "default": "${file}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Automatically stop at the beginning of program execution",
+                "default": true
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "GPX: Run & Debug Current File",
+            "type": "gpx",
+            "request": "launch",
+            "program": "${file}",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "GPX: Debug File",
+            "description": "Launch the GPX Visual Debugger on the active file",
+            "body": {
+              "type": "gpx",
+              "request": "launch",
+              "name": "GPX: Debug Current File",
+              "program": "^\"\\${file}\"",
+              "stopOnEntry": true
+            }
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "gpx.debug",
+        "title": "GPX: Run & Debug Current File",
+        "category": "GPX",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "gpx.run",
+        "title": "GPX: Run File",
+        "category": "GPX",
+        "icon": "$(play)"
+      },
+      {
+        "command": "gpx.terminalStep",
+        "title": "GPX: Launch Terminal Stepper (TUI)",
+        "category": "GPX",
+        "icon": "$(terminal)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "gpx.run",
+          "when": "resourceExtname == .gpx",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gpx.debug",
+          "when": "resourceExtname == .gpx",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  }
+}
