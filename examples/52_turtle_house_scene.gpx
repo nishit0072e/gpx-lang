@@ -1,0 +1,73 @@
+// ============================================================================
+// GPX Example 52: Turtle House Scene
+// A friendly beginner scene: sky, grass, sun, house, roof, door, windows,
+// chimney, and a tree. The roof and path are drawn with turtle commands;
+// rectangles and circles use the direct drawing helpers.
+//
+// Output:
+//   turtle_house.svg
+// ============================================================================
+
+#include <draw.gpx>
+
+fn main() -> int {
+    draw_init(600, 600);
+    draw_clear(135, 206, 250);
+
+    // SVG background
+    draw_set_pen(135, 206, 250, 1);
+    draw_rect(0, 0, 600, 600, 1);
+
+    // Grass
+    draw_set_pen(70, 160, 90, 1);
+    draw_rect(0, 420, 600, 180, 1);
+
+    // Sun
+    draw_set_pen(255, 210, 70, 2);
+    draw_circle(500, 110, 50, 1);
+
+    // House body
+    draw_set_pen(222, 184, 135, 2);
+    draw_rect(170, 280, 260, 180, 1);
+
+    // Chimney (behind the roof)
+    draw_set_pen(120, 80, 60, 1);
+    draw_rect(380, 180, 35, 70, 1);
+
+    // Roof, drawn with the turtle
+    draw_set_pen(160, 60, 50, 3);
+    draw_pen_up();
+    draw_goto(150.0, 280.0);
+    draw_pen_down();
+    draw_goto(300.0, 160.0);
+    draw_goto(450.0, 280.0);
+    draw_goto(150.0, 280.0);
+
+    // Door
+    draw_set_pen(110, 70, 40, 1);
+    draw_rect(270, 360, 60, 100, 1);
+
+    // Windows
+    draw_set_pen(90, 160, 220, 2);
+    draw_rect(200, 320, 45, 45, 1);
+    draw_rect(355, 320, 45, 45, 1);
+
+    // Tree trunk and leaves
+    draw_set_pen(120, 80, 40, 1);
+    draw_rect(90, 380, 30, 90, 1);
+    draw_set_pen(40, 140, 70, 2);
+    draw_circle(105, 350, 55, 1);
+    draw_circle(70, 390, 40, 1);
+    draw_circle(140, 390, 40, 1);
+
+    // Garden path, drawn with the turtle
+    draw_set_pen(190, 160, 120, 2);
+    draw_pen_up();
+    draw_goto(300.0, 600.0);
+    draw_pen_down();
+    draw_goto(300.0, 460.0);
+
+    draw_render_svg("turtle_house.svg");
+    print("Turtle house scene exported to turtle_house.svg");
+    return 0;
+}

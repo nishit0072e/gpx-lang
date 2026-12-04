@@ -1,0 +1,61 @@
+// ============================================================================
+// GPX Example 53: Turtle Starfield
+// A deterministic starfield plus a four-arm turtle spiral galaxy. The star
+// positions use simple arithmetic, so every run produces the same artwork.
+//
+// Output:
+//   turtle_starfield.svg
+// ============================================================================
+
+#include <draw.gpx>
+
+fn main() -> int {
+    draw_init(600, 600);
+    draw_clear(6, 8, 20);
+
+    draw_set_pen(6, 8, 20, 1);
+    draw_rect(0, 0, 600, 600, 1);
+
+    // Deterministic background stars
+    for i in 0..140 {
+        let x: int = 15 + (i * 137) % 570;
+        let y: int = 15 + (i * 89) % 570;
+        let brightness: int = 160 + (i * 13) % 96;
+        let size: int = 1 + (i % 3);
+
+        draw_set_pen(brightness, brightness, 255, 1);
+        draw_circle(x, y, size, 1);
+    }
+
+    // Four-arm spiral galaxy
+    let distance: double = 8.0;
+
+    for arm in 0..4 {
+        distance = 8.0;
+        draw_pen_up();
+        draw_goto(300.0, 300.0);
+        draw_right(0.0 - draw_get_angle());
+        draw_right((arm as double) * 90.0);
+        draw_pen_down();
+
+        for step in 0..90 {
+            let r: int = 100 + arm * 40 + (step * 3) % 100;
+            let g: int = 80 + arm * 30 + (step * 5) % 120;
+            let b: int = 220;
+
+            draw_set_pen(r, g, b, 2);
+            draw_forward(distance);
+            draw_right(5.0);
+
+            distance = distance + 0.08;
+        }
+    }
+
+    // Bright galactic core
+    draw_set_pen(255, 240, 180, 3);
+    draw_circle(300, 300, 12, 1);
+
+    draw_render_svg("turtle_starfield.svg");
+    print("Turtle starfield exported to turtle_starfield.svg");
+    return 0;
+}

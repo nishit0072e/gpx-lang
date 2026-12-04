@@ -1,0 +1,41 @@
+// ============================================================================
+// GPX Example 49: Rainbow Turtle Spiral
+// A compact turtle-graphics warm-up. The turtle walks a growing spiral while
+// the pen color cycles through a bright rainbow palette.
+//
+// Outputs:
+//   turtle_spiral.svg  vector artwork
+//   turtle_spiral.ppm  raster artwork
+// ============================================================================
+
+#include <draw.gpx>
+
+fn main() -> int {
+    draw_init(600, 600);
+    draw_clear(12, 14, 24);
+
+    // SVG files do not include the draw_clear background, so paint one.
+    draw_set_pen(12, 14, 24, 1);
+    draw_rect(0, 0, 600, 600, 1);
+
+    let colors_r: [int; 6] = [255, 255, 80, 60, 40, 180];
+    let colors_g: [int; 6] = [80, 180, 220, 200, 100, 50];
+    let colors_b: [int; 6] = [80, 0, 80, 100, 255, 255];
+
+    draw_goto(300.0, 300.0);
+
+    let distance: double = 4.0;
+
+    for step in 0..150 {
+        let idx: int = step % 6;
+        draw_set_pen(colors_r[idx], colors_g[idx], colors_b[idx], 2);
+        draw_forward(distance);
+        draw_right(8.0);
+        distance = distance + 0.12;
+    }
+
+    draw_render_svg("turtle_spiral.svg");
+    draw_render_ppm("turtle_spiral.ppm");
+    print("Rainbow spiral exported to turtle_spiral.svg and turtle_spiral.ppm");
+    return 0;
+}

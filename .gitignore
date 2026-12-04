@@ -17,6 +17,14 @@ __pycache__/
 dist/
 build/
 beacon.svg
+musical_spiral.svg
+
+# Node / Next.js build & cache artifacts
+docs-site/node_modules/
+docs-site/.next/
+docs-site/out/
+docs-site/tsconfig.tsbuildinfo
+docs-site/next-env.d.ts
 
 # Virtual environments
 .venv/
@@ -25,7 +33,7 @@ venv/
 
 # Local maintenance, backups & experimental prototypes (kept local)
 compiler_backup/
-scripts/
+/scripts/
 /gpxc/
 /docs/designs/
 

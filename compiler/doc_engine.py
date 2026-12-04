@@ -7,6 +7,9 @@ documentation hub and provides fast terminal symbol search (`gpx doc`).
 from __future__ import annotations
 import sys
 import json
+import os
+import shutil
+import subprocess
 import webbrowser
 import http.server
 import socketserver
@@ -1970,3 +1973,206 @@ __CATALOG_JSON__
             print("\n[OK] GPX Documentation Server stopped.")
         except Exception as e:
             print(f"[ERROR] Could not start server on port {port}: {e}", file=sys.stderr)
+
+    # ------------------------------------------------------------------
+    # React documentation site (prebuilt static export, no repeat builds)
+    # ------------------------------------------------------------------
+
+    @classmethod
+    def is_static_site(cls, directory: Path) -> bool:
+        """True when *directory* contains an exported Next.js site."""
+        return (
+            directory.is_dir()
+            and (directory / "index.html").is_file()
+            and (directory / "_next").is_dir()
+        )
+
+    @classmethod
+    def find_project_docs(cls, project_dir: Path) -> Optional[Path]:
+        """Locate a documentation bundle copied next to a user project."""
+        candidate = project_dir / "docs"
+        return candidate if cls.is_static_site(candidate) else None
+
+    @classmethod
+    def find_site_dir(cls, repo_root: Path) -> Optional[Path]:
+        """Locate the docs-site sources inside a GPX source checkout."""
+        site = repo_root / "docs-site"
+        return site if (site / "package.json").is_file() else None
+
+    @classmethod
+    def _newest_source_mtime(cls, site_dir: Path, repo_root: Path) -> float:
+        sources = [
+            site_dir / "src",
+            site_dir / "public",
+            site_dir / "scripts",
+            site_dir / "package.json",
+            site_dir / "package-lock.json",
+            site_dir / "next.config.js",
+            site_dir / "tailwind.config.ts",
+            site_dir / "tsconfig.json",
+            repo_root / "docs",
+            repo_root / "CONTRIBUTING.md",
+        ]
+        skip = {"node_modules", ".next", "out", ".git", "__pycache__"}
+        newest = 0.0
+        for base in sources:
+            if not base.exists():
+                continue
+            if base.is_file():
+                try:
+                    newest = max(newest, base.stat().st_mtime)
+                except OSError:
+                    pass
+                continue
+            for dirpath, dirnames, filenames in os.walk(base):
+                dirnames[:] = [d for d in dirnames if d not in skip]
+                for name in filenames:
+                    try:
+                        newest = max(newest, (Path(dirpath) / name).stat().st_mtime)
+                    except OSError:
+                        pass
+        return newest
+
+    @classmethod
+    def react_docs_stale(cls, site_dir: Path, repo_root: Path) -> bool:
+        index_file = site_dir / "out" / "index.html"
+        if not index_file.is_file():
+            return True
+        try:
+            built_at = index_file.stat().st_mtime
+        except OSError:
+            return True
+        return cls._newest_source_mtime(site_dir, repo_root) > built_at
+
+    @classmethod
+    def build_react_docs(cls, site_dir: Path, repo_root: Path) -> Optional[Path]:
+        """Build the React docs exactly once; reused until sources change."""
+        npm = shutil.which("npm") or shutil.which("npm.cmd")
+        if not npm:
+            print("[ERROR] npm was not found on PATH. Install Node.js to build the React docs.",
+                  file=sys.stderr)
+            return None
+
+        if not (site_dir / "node_modules").is_dir():
+            print("[docs] Installing documentation dependencies (one-time)...")
+            install = subprocess.run(
+                f'"{npm}" install --no-audit --no-fund',
+                shell=True,
+                cwd=str(site_dir),
+            )
+            if install.returncode != 0:
+                print("[ERROR] npm install failed. Run it manually inside docs-site/.",
+                      file=sys.stderr)
+                return None
+
+        print("[docs] Building React documentation (one-time)...")
+        result = subprocess.run(f'"{npm}" run build', shell=True, cwd=str(site_dir))
+        if result.returncode != 0:
+            print("[ERROR] Documentation build failed.", file=sys.stderr)
+            return None
+
+        out_dir = site_dir / "out"
+        if not cls.is_static_site(out_dir):
+            print("[ERROR] Build finished but docs-site/out was not found.", file=sys.stderr)
+            return None
+        print(f"[OK] Documentation built -> {out_dir}")
+        return out_dir
+
+    @classmethod
+    def ensure_react_docs(cls, site_dir: Path, repo_root: Path,
+                          force: bool = False) -> Optional[Path]:
+        out_dir = site_dir / "out"
+        if not force and cls.is_static_site(out_dir) and not cls.react_docs_stale(site_dir, repo_root):
+            return out_dir
+        return cls.build_react_docs(site_dir, repo_root)
+
+    @classmethod
+    def serve_directory(cls, directory: Path, port: int = 8080,
+                        open_browser: bool = True, attempts: int = 20) -> int:
+        """Serve a prebuilt static directory on a local HTTP port."""
+        directory = directory.resolve()
+
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=str(directory), **kwargs)
+
+            def log_message(self, format, *args):
+                pass
+
+        httpd = None
+        chosen_port = port
+        last_error: Optional[Exception] = None
+        for candidate in range(port, port + attempts):
+            try:
+                httpd = http.server.ThreadingHTTPServer(("127.0.0.1", candidate), QuietHandler)
+                chosen_port = candidate
+                break
+            except OSError as exc:
+                last_error = exc
+
+        if httpd is None:
+            print(f"[ERROR] Could not bind a docs server port in range "
+                  f"{port}-{port + attempts - 1}: {last_error}", file=sys.stderr)
+            return 1
+
+        url = f"http://127.0.0.1:{chosen_port}/"
+        print("=" * 68)
+        print(f"  GPX Offline Documentation running at: {url}")
+        print("  Serving prebuilt static files - no recompilation needed.")
+        print("  Press Ctrl+C to stop the server.")
+        print("=" * 68)
+
+        if open_browser:
+            try:
+                webbrowser.open(url)
+            except Exception:
+                pass
+
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\n[OK] GPX Documentation Server stopped.")
+        finally:
+            httpd.server_close()
+        return 0
+
+    @classmethod
+    def serve_react_docs(cls, repo_root: Path, project_dir: Optional[Path] = None,
+                         port: int = 8080, open_browser: bool = True,
+                         force: bool = False) -> int:
+        """Serve bundled project docs, else the repo's prebuilt React docs."""
+        project_dir = project_dir or Path.cwd()
+
+        bundled = cls.find_project_docs(project_dir)
+        if bundled is not None:
+            print(f"[docs] Using bundled offline documentation: {bundled}")
+            return cls.serve_directory(bundled, port=port, open_browser=open_browser)
+
+        site_dir = cls.find_site_dir(repo_root)
+        if site_dir is not None:
+            out_dir = cls.ensure_react_docs(site_dir, repo_root, force=force)
+            if out_dir is not None:
+                return cls.serve_directory(out_dir, port=port, open_browser=open_browser)
+            print("[docs] Falling back to the legacy documentation bundle...")
+
+        legacy_dir = repo_root / "docs" / "offline"
+        cls.serve(legacy_dir, port=port)
+        return 0
+
+    @classmethod
+    def build_docs_bundle(cls, repo_root: Path,
+                          output_dir: Optional[Path] = None) -> int:
+        """Explicitly build the React docs (or legacy fallback) and optionally copy."""
+        site_dir = cls.find_site_dir(repo_root)
+        if site_dir is not None:
+            out_dir = cls.build_react_docs(site_dir, repo_root)
+            if out_dir is None:
+                return 1
+            if output_dir is not None:
+                shutil.copytree(out_dir, output_dir, dirs_exist_ok=True)
+                print(f"[OK] Copied documentation bundle -> {output_dir.resolve()}")
+            return 0
+
+        legacy_dir = output_dir or (repo_root / "docs" / "offline")
+        cls.generate_html_bundle(legacy_dir)
+        return 0

@@ -1,0 +1,55 @@
+// ============================================================================
+// GPX Example 51: Turtle Mandala
+// Concentric, rotated 12-sided polygons radiate from the center. Each ring is
+// drawn with turtle commands; math.gpx computes the edge length and heading.
+//
+// Output:
+//   turtle_mandala.svg
+// ============================================================================
+
+#include <draw.gpx>
+#include <math.gpx>
+
+fn main() -> int {
+    draw_init(700, 700);
+    draw_clear(8, 10, 18);
+
+    draw_set_pen(8, 10, 18, 1);
+    draw_rect(0, 0, 700, 700, 1);
+
+    let sides: int = 8;
+    let turn: double = 360.0 / (sides as double);
+
+    for layer in 0..10 {
+        let radius: double = 70.0 + (layer as double) * 30.0;
+        let side: double = 2.0 * radius * sin(PI / (sides as double));
+        let start_deg: double = (layer as double) * 9.0;
+        let heading: double = start_deg + 180.0 / (sides as double) + 90.0;
+        let start_rad: double = start_deg * PI / 180.0;
+        let start_x: double = 350.0 + radius * cos(start_rad);
+        let start_y: double = 350.0 + radius * sin(start_rad);
+
+        let r: int = 100 + (layer * 17) % 156;
+        let g: int = 80 + (layer * 29) % 176;
+        let b: int = 160 + (layer * 7) % 96;
+
+        draw_set_pen(r, g, b, 2);
+        draw_pen_up();
+        draw_goto(start_x, start_y);
+        draw_right(0.0 - draw_get_angle());
+        draw_right(heading);
+        draw_pen_down();
+
+        repeat 8 {
+            draw_forward(side);
+            draw_right(turn);
+        }
+    }
+
+    draw_set_pen(255, 220, 90, 2);
+    draw_circle(350, 350, 40, 1);
+
+    draw_render_svg("turtle_mandala.svg");
+    print("Turtle mandala exported to turtle_mandala.svg");
+    return 0;
+}

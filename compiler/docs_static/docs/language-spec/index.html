@@ -1,0 +1,1133 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"/><link rel="stylesheet" href="/_next/static/css/b6924b53eaf815c8.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-a3c37fcbf859f6f9.js"/><script src="/_next/static/chunks/fd9d1056-148c069a99b40430.js" async=""></script><script src="/_next/static/chunks/117-d329aa2fbf8140f9.js" async=""></script><script src="/_next/static/chunks/main-app-c6f3b15e4d068447.js" async=""></script><script src="/_next/static/chunks/972-33c9121644c2fd61.js" async=""></script><script src="/_next/static/chunks/137-4182035b38e72492.js" async=""></script><script src="/_next/static/chunks/984-bf74515e0f165889.js" async=""></script><script src="/_next/static/chunks/62-f1283877d9375a3e.js" async=""></script><script src="/_next/static/chunks/app/docs/layout-c73c69472f8c5e4f.js" async=""></script><script src="/_next/static/chunks/app/docs/%5B...slug%5D/page-63862da3aec35eaf.js" async=""></script><meta name="theme-color" content="#08080d"/><title>Language Specification | GPX</title><meta name="description" content="Learn about Language Specification in GPX"/><link rel="author" href="https://github.com/nishit0072e"/><meta name="author" content="Nishit"/><meta name="keywords" content="GPX,programming language,systems programming,compiler,RISC-V,WebAssembly,TAC IR"/><meta name="creator" content="Nishit (@nishit0072e)"/><meta name="publisher" content="GPX Language"/><meta name="robots" content="index, follow"/><meta property="og:title" content="Language Specification"/><meta property="og:description" content="Learn about Language Specification in GPX"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="GPX — Guided Programming eXperience"/><meta name="twitter:description" content="Open-source, multi-backend systems language with bare-metal speed, transparent TAC IR, and time-travel debugging."/><link rel="shortcut icon" href="/icon.svg"/><link rel="icon" href="/icon.svg"/><script>(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.classList.toggle('light', theme === 'light');
+  } catch (e) {}
+})();</script><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body class="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] antialiased"><div class="min-h-screen bg-[var(--bg-main)]"><header class="fixed left-0 right-0 top-0 z-50 h-[72px] border-b transition-all duration-300 site-header border-transparent"><nav class="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8" aria-label="Main navigation"><div class="flex items-center gap-8"><a class="group flex flex-shrink-0 items-center gap-2.5 font-display text-lg font-bold tracking-tight" aria-label="GPX home" href="/"><svg class="h-8 w-8 text-[var(--accent)] transition-transform duration-300 group-hover:rotate-6" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2L4 14v4l12 12 12-12V14L16 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M16 14v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span class="text-[var(--text-main)] transition-colors group-hover:text-[var(--accent)]">GPX</span></a><div class="hidden items-center gap-6 md:flex"><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-muted)] hover:text-[var(--text-main)]" href="/docs/getting-started/">Docs</a><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-muted)] hover:text-[var(--text-main)]" href="/docs/tutorial/">Tutorial</a><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-main)]" href="/docs/language-spec/">Language<span class="absolute bottom-0 left-0 right-0 h-px bg-[var(--accent)]"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-muted)] hover:text-[var(--text-main)]" href="/docs/stdlib/">Standard Library</a><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-muted)] hover:text-[var(--text-main)]" href="/docs/cli-guide/">CLI</a><a class="relative py-2 text-[13px] font-medium transition-colors text-[var(--text-muted)] hover:text-[var(--text-main)]" href="/docs/comparison/">Compare</a></div></div><div class="flex items-center gap-2"><button class="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-[13px] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]" aria-label="Search documentation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="hidden sm:inline">Search</span><kbd class="hidden rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-subtle)] lg:inline">/</kbd></button><button class="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-2 text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]" aria-label="Switch to light mode"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun h-4 w-4"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a href="https://github.com/nishit0072e/gpx-lang" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-2 text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] lg:block" aria-label="GitHub repository"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-4 w-4"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><button class="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-2 text-[var(--text-main)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden" aria-label="Open menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></nav></header><div class="pt-[72px]"><div class="flex"><aside class="sticky top-[72px] hidden h-[calc(100vh-72px)] w-72 min-w-72 overflow-y-auto border-r border-[var(--border)] bg-[var(--bg-sidebar)] p-6 lg:block"><div class="mb-6 flex items-center justify-between"><h2 class="font-display font-semibold text-[var(--text-main)]">Documentation</h2><span class="badge badge-blue text-[10px]">v0.9.1</span></div><nav class="space-y-1" aria-label="Documentation sidebar"><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/getting-started/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Getting Started</span></a><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/tutorial/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Tutorial</span></a><div><button class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-main)]" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open h-4 w-4 flex-shrink-0 text-[var(--accent)]" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg><span class="flex-1 text-left">Language</span><span class="inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 text-[var(--text-subtle)]" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></button><div class="ml-4 overflow-hidden border-l border-[var(--border)] pl-2" style="height:auto;opacity:1"><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors bg-[rgba(245,197,66,0.1)] text-[var(--accent)]" aria-current="page" href="/docs/language-spec/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--accent)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Specification</span></a><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/comparison/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Comparison</span></a></div></div><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/stdlib/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Standard Library</span></a><div><button class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open h-4 w-4 flex-shrink-0 text-[var(--accent)]" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg><span class="flex-1 text-left">Tooling</span><span class="inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 text-[var(--text-subtle)]" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></button><div class="ml-4 overflow-hidden border-l border-[var(--border)] pl-2" style="height:auto;opacity:1"><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/cli-guide/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">CLI &amp; Toolchain</span></a><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/repl-guide/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">REPL &amp; Debugger</span></a></div></div><a class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-main)]" href="/docs/contributing/"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 flex-shrink-0 text-[var(--text-subtle)]" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="truncate">Contributing</span></a></nav><div class="mt-8 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4"><p class="text-xs leading-relaxed text-[var(--text-subtle)]">Fully offline. Run <code class="code-inline">gpx doc --serve</code> any time to open this reference locally.</p></div></aside><button class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-sm font-bold text-[#171005] shadow-[0_0_30px_rgba(245,197,66,0.35)] lg:hidden" aria-label="Open documentation menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>Docs</button><main class="min-w-0 flex-1"><div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-10"><article class="prose-custom"><header class="mb-8 border-b border-[var(--border)] pb-6"><h1 class="mb-4 font-display text-3xl font-bold text-[var(--text-main)] sm:text-4xl">Language Specification</h1></header><div class="flex gap-8 lg:gap-12"><div class="flex-1 min-w-0"><div class="prose-custom"><p><strong>Name:</strong> GPX (Guided Programming eXperience)<br>
+<strong>Version:</strong> 0.2-draft<br>
+<strong>Status:</strong> Working Specification<br>
+<strong>Architecture:</strong> Target-Agnostic Frontend &#x26; IR -> Pluggable Multi-Backend (x86-64, ARM64, RISC-V, WebAssembly, C/LLVM)</p>
+<hr>
+<h2>1. Overview &#x26; Design Goals</h2>
+<p><strong>GPX (Guided Programming eXperience)</strong> is a modern, statically-typed, imperative systems programming language designed to combine high-level syntactic clarity with low-level systems control. It follows a clean modular compiler architecture so that a single codebase can compile to native binaries across architectures, run in WebAssembly sandboxes, or target embedded silicon.</p>
+<h3>Core Goals</h3>
+<ul>
+<li><strong>Minimalist &#x26; Expressive:</strong> Elegant syntax with zero grammatical ambiguities, friendly to humans and tooling.</li>
+<li><strong>Portability by Design:</strong> The language semantics and intermediate representation (IR) are strictly target-independent.</li>
+<li><strong>Pluggable Multi-Backend Architecture:</strong> One single GPX frontend can emit:
+<ul>
+<li><strong>x86-64</strong> (Desktop, Cloud servers, Windows/Linux/macOS)</li>
+<li><strong>ARM64 / AArch64</strong> (Apple Silicon, Mobile, Raspberry Pi, Graviton)</li>
+<li><strong>RISC-V</strong> (Open-source silicon, RV32/RV64, SoC/FPGA)</li>
+<li><strong>WebAssembly (Wasm)</strong> (Web browsers, Cloudflare Workers, Node.js)</li>
+<li><strong>C / LLVM IR</strong> (Universal bootstrapping &#x26; maximum industry interoperability)</li>
+</ul>
+</li>
+<li><strong>Zero-Cost Abstractions:</strong> Strict static typing with predictable memory layouts and no hidden runtime overhead.</li>
+</ul>
+<hr>
+<h2>2. Lexical Structure</h2>
+<h3>2.1 Source Encoding &#x26; Whitespace</h3>
+<ul>
+<li>Source files are encoded in UTF-8.</li>
+<li>Whitespace consists of spaces, tabs, and newline characters. Whitespace separates tokens but is otherwise ignored, except inside string literals.</li>
+</ul>
+<h3>2.2 Comments</h3>
+<ul>
+<li><strong>Line Comments:</strong> Begin with <code>//</code> and extend to the end of the line.</li>
+<li><strong>Block Comments:</strong> Delimited by <code>/*</code> and <code>*/</code> (nesting is not permitted in v0.1).</li>
+</ul>
+<pre><code class="language-gpx">// This is a single line comment
+/* This is a 
+   multi-line comment */
+</code></pre>
+<h3>2.3 Keywords</h3>
+<p>The following identifiers are reserved keywords:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Keyword</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>let</code></td>
+<td align="left">Variable declaration</td>
+</tr>
+<tr>
+<td align="left"><code>fn</code></td>
+<td align="left">Function declaration</td>
+</tr>
+<tr>
+<td align="left"><code>return</code></td>
+<td align="left">Return statement</td>
+</tr>
+<tr>
+<td align="left"><code>if</code></td>
+<td align="left">Conditional branch</td>
+</tr>
+<tr>
+<td align="left"><code>else</code></td>
+<td align="left">Alternative branch</td>
+</tr>
+<tr>
+<td align="left"><code>while</code></td>
+<td align="left">While loop statement</td>
+</tr>
+<tr>
+<td align="left"><code>do</code></td>
+<td align="left">Do-while loop statement</td>
+</tr>
+<tr>
+<td align="left"><code>for</code></td>
+<td align="left">For loop / For-each statement</td>
+</tr>
+<tr>
+<td align="left"><code>in</code></td>
+<td align="left">Range iterator keyword</td>
+</tr>
+<tr>
+<td align="left"><code>struct</code></td>
+<td align="left">Structure composite type declaration</td>
+</tr>
+<tr>
+<td align="left"><code>union</code></td>
+<td align="left">Union shared-memory type declaration</td>
+</tr>
+<tr>
+<td align="left"><code>break</code></td>
+<td align="left">Loop termination statement</td>
+</tr>
+<tr>
+<td align="left"><code>continue</code></td>
+<td align="left">Loop cycle skip statement</td>
+</tr>
+<tr>
+<td align="left"><code>as</code></td>
+<td align="left">Explicit type casting operator</td>
+</tr>
+<tr>
+<td align="left"><code>true</code></td>
+<td align="left">Boolean true</td>
+</tr>
+<tr>
+<td align="left"><code>false</code></td>
+<td align="left">Boolean false</td>
+</tr>
+<tr>
+<td align="left"><code>null</code></td>
+<td align="left">Null pointer constant</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Identifiers</h3>
+<p>Identifiers name variables, functions, and types.</p>
+<ul>
+<li><strong>Pattern:</strong> <code>[a-zA-Z_][a-zA-Z0-9_]*</code></li>
+<li>Must not collide with reserved keywords.</li>
+</ul>
+<h3>2.5 Literals</h3>
+<ul>
+<li><strong>Integer Literals:</strong> Sequences of decimal digits <code>[0-9]+</code> (e.g., <code>0</code>, <code>42</code>, <code>1024</code>). Optional <code>l</code> or <code>L</code> suffix specifies a 64-bit <code>long</code>.</li>
+<li><strong>Floating-Point Literals:</strong> Real numbers in standard decimal or scientific notation:
+<ul>
+<li>Standard decimal fractions: <code>3.14</code>, <code>10.0</code>, <code>.5</code>, <code>.125</code> (leading dot supported).</li>
+<li>Scientific notation: <code>1.5e-3</code>, <code>2.0E+4</code>, <code>1e6</code>.</li>
+<li>Type suffixes: <code>f</code> or <code>F</code> designates a 32-bit single-precision <code>float</code> (e.g. <code>3.14f</code>, <code>5f</code>); <code>d</code>, <code>D</code>, or no suffix designates a 64-bit <code>double</code> (e.g. <code>2.71828</code>, <code>10.5d</code>).</li>
+</ul>
+</li>
+<li><strong>Boolean Literals:</strong> <code>true</code> and <code>false</code>.</li>
+<li><strong>Pointer Literal:</strong> <code>null</code> (represents a null pointer to any pointer type).</li>
+<li><strong>Character Literals:</strong> Enclosed in single quotes <code>'...'</code> (e.g., <code>'a'</code>, <code>'\n'</code>, <code>'\x41'</code>).</li>
+<li><strong>String Literals:</strong> Enclosed in double quotes <code>"..."</code> (e.g., <code>"Hello, GPX\n"</code>).</li>
+</ul>
+<h3>2.6 Escape Sequences</h3>
+<p>Both character and string literals support standard C/GPX escape sequences:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Escape Sequence</th>
+<th align="left">Description</th>
+<th align="left">Hex / ASCII</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>\n</code></td>
+<td align="left">Newline (Line Feed)</td>
+<td align="left"><code>0x0A</code></td>
+</tr>
+<tr>
+<td align="left"><code>\t</code></td>
+<td align="left">Horizontal Tab</td>
+<td align="left"><code>0x09</code></td>
+</tr>
+<tr>
+<td align="left"><code>\r</code></td>
+<td align="left">Carriage Return</td>
+<td align="left"><code>0x0D</code></td>
+</tr>
+<tr>
+<td align="left"><code>\a</code></td>
+<td align="left">Alert / Bell</td>
+<td align="left"><code>0x07</code></td>
+</tr>
+<tr>
+<td align="left"><code>\b</code></td>
+<td align="left">Backspace</td>
+<td align="left"><code>0x08</code></td>
+</tr>
+<tr>
+<td align="left"><code>\f</code></td>
+<td align="left">Form Feed</td>
+<td align="left"><code>0x0C</code></td>
+</tr>
+<tr>
+<td align="left"><code>\v</code></td>
+<td align="left">Vertical Tab</td>
+<td align="left"><code>0x0B</code></td>
+</tr>
+<tr>
+<td align="left"><code>\\</code></td>
+<td align="left">Literal Backslash</td>
+<td align="left"><code>0x5C</code></td>
+</tr>
+<tr>
+<td align="left"><code>\'</code></td>
+<td align="left">Literal Single Quote</td>
+<td align="left"><code>0x27</code></td>
+</tr>
+<tr>
+<td align="left"><code>\"</code></td>
+<td align="left">Literal Double Quote</td>
+<td align="left"><code>0x22</code></td>
+</tr>
+<tr>
+<td align="left"><code>\0</code></td>
+<td align="left">Null Character</td>
+<td align="left"><code>0x00</code></td>
+</tr>
+<tr>
+<td align="left"><code>\xHH</code></td>
+<td align="left">Hexadecimal byte (1 to 2 hex digits, e.g. <code>\x1b</code>, <code>\x41</code>)</td>
+<td align="left">Custom</td>
+</tr>
+<tr>
+<td align="left"><code>\ooo</code></td>
+<td align="left">Octal byte (1 to 3 octal digits, e.g. <code>\101</code>)</td>
+<td align="left">Custom</td>
+</tr>
+</tbody>
+</table>
+<h3>2.7 Operators &#x26; Delimiters</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Symbols</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Arithmetic</strong></td>
+<td align="left"><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Assignment</strong></td>
+<td align="left"><code>=</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Pointers &#x26; Memory</strong></td>
+<td align="left"><code>&#x26;</code> (address-of), <code>*</code> (dereference), <code>-></code> (indirect member access)</td>
+</tr>
+<tr>
+<td align="left"><strong>Relational</strong></td>
+<td align="left"><code>==</code>, <code>!=</code>, <code>&#x3C;</code>, <code>&#x3C;=</code>, <code>></code>, <code>>=</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Logical</strong></td>
+<td align="left"><code>&#x26;&#x26;</code>, `</td>
+</tr>
+<tr>
+<td align="left"><strong>Member &#x26; Range</strong></td>
+<td align="left"><code>.</code> (member access), <code>..</code> (range delimiter)</td>
+</tr>
+<tr>
+<td align="left"><strong>Punctuation</strong></td>
+<td align="left"><code>(</code>, <code>)</code>, <code>{</code>, <code>}</code>, <code>[</code>, <code>]</code>, <code>,</code>, <code>:</code>, <code>;</code>, <code>-></code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Type System</h2>
+<p>GPX is statically and strongly typed, using predictable legacy type nomenclature with zero runtime overhead.</p>
+<h3>3.1 Legacy Primitive Types</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Type</th>
+<th align="left">Size</th>
+<th align="left">Description &#x26; Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>bool</code></td>
+<td align="left">1 byte</td>
+<td align="left">Logical boolean (<code>true</code>, <code>false</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>byte</code></td>
+<td align="left">1 byte</td>
+<td align="left">8-bit signed integer (<code>-128</code> to <code>127</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>short</code></td>
+<td align="left">2 bytes</td>
+<td align="left">16-bit signed integer (<code>-32,768</code> to <code>32,767</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>int</code></td>
+<td align="left">4 bytes</td>
+<td align="left">32-bit signed integer (<code>-2,147,483,648</code> to <code>2,147,483,647</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>long</code></td>
+<td align="left">8 bytes</td>
+<td align="left">64-bit signed integer (<code>-9,223,372,036,854,775,808</code> to <code>9,223,372,036,854,775,807</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>char</code></td>
+<td align="left">1 byte</td>
+<td align="left">8-bit character literal (e.g. <code>'A'</code>, <code>'\n'</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>float</code></td>
+<td align="left">4 bytes</td>
+<td align="left">32-bit single-precision IEEE 754 floating point</td>
+</tr>
+<tr>
+<td align="left"><code>double</code></td>
+<td align="left">8 bytes</td>
+<td align="left">64-bit double-precision IEEE 754 floating point</td>
+</tr>
+<tr>
+<td align="left"><code>string</code></td>
+<td align="left">Pointer</td>
+<td align="left">Immutable string literal (<code>"..."</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>void</code></td>
+<td align="left">0 bytes</td>
+<td align="left">Unit / empty return type</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Type Conversions &#x26; Numeric Promotion</h3>
+<ul>
+<li><strong>Literal Range Checking:</strong> Integer constants are checked at compile time and can initialize any integer type (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>) provided the value fits within the target type's bounds.</li>
+<li><strong>Implicit Widening:</strong> Safe widening conversions are performed implicitly:
+$$\text{byte} \longrightarrow \text{short} \longrightarrow \text{int} \longrightarrow \text{long} \longrightarrow \text{float} \longrightarrow \text{double}$$</li>
+<li><strong>Arithmetic Promotion:</strong> Binary arithmetic (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) between mixed numeric types promotes both operands to the higher-ranking type (e.g., <code>int + double</code> yields <code>double</code>, <code>byte + short</code> yields <code>int</code>).</li>
+<li><strong>Integer-Only Operations:</strong> Modulo (<code>%</code>) is strictly permitted on integer types and rejected on floating-point operands.</li>
+</ul>
+<h3>3.3 Compound Types: Structures &#x26; Unions</h3>
+<ul>
+<li><strong>Structures (<code>struct Name { ... }</code>):</strong> User-defined composite record types consisting of named fields with heterogeneous types. Stored contiguously in memory with native struct layout semantics.
+<pre><code class="language-gpx">struct Point {
+    x: int;
+    y: int;
+}
+let p = Point { x: 10, y: 20 };
+p.x = 42;
+</code></pre>
+</li>
+<li><strong>Unions (<code>union Name { ... }</code>):</strong> Shared-memory types where all members share the same memory location, allowing different interpretations of the underlying binary data.
+<pre><code class="language-gpx">union Data {
+    i: int;
+    f: float;
+}
+let d: Data;
+d.i = 100;
+</code></pre>
+</li>
+</ul>
+<h3>3.4 Pointers &#x26; Memory Indirection</h3>
+<p>GPX features first-class typed pointers for zero-overhead systems programming, low-level hardware control, and high-performance algorithms:</p>
+<ul>
+<li><strong>Pointer Types (<code>*T</code>, <code>**T</code>):</strong> Declared by prefixing any type with <code>*</code> (e.g. <code>*int</code>, <code>*Point</code>, <code>**int</code>).</li>
+<li><strong>Address-Of Operator (<code>&#x26;</code>):</strong> Obtains the memory address of an lvalue (variable, struct field, or dereference).</li>
+<li><strong>Dereference Operator (<code>*</code>):</strong> Reads or writes the value stored at the referenced memory address.
+<pre><code class="language-gpx">let x: int = 42;
+let p: *int = &#x26;x;
+*p = 100; // Directly mutates x
+</code></pre>
+</li>
+<li><strong>Indirect Member Access (<code>-></code>):</strong> Accesses and assigns members on struct pointers without cumbersome <code>(*p).field</code> syntax:
+<pre><code class="language-gpx">let pt = Point { x: 1, y: 2 };
+let ptr = &#x26;pt;
+ptr->x = 50;
+</code></pre>
+</li>
+<li><strong>Null Literal (<code>null</code>):</strong> Represents an empty/zero memory reference. Can be compared against pointers using <code>==</code> and <code>!=</code>.</li>
+</ul>
+<h3>3.5 Functions, Pass-by-Reference &#x26; Recursion</h3>
+<ul>
+<li><strong>Pass-by-Reference:</strong> Passing pointers allows functions to mutate caller state efficiently without copying:
+<pre><code class="language-gpx">fn swap(a: *int, b: *int) {
+    let temp = *a;
+    *a = *b;
+    *b = temp;
+}
+</code></pre>
+</li>
+<li><strong>Direct Recursion:</strong> Functions can call themselves recursively (e.g., factorial, fibonacci). Each recursive invocation maintains its own activation record / stack frame.
+<pre><code class="language-gpx">fn factorial(n: int) -> int {
+    if n &#x3C;= 1 {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+</code></pre>
+</li>
+<li><strong>Mutual Recursion &#x26; Forward References:</strong> Functions can call other functions declared later in the file. The semantic analyzer and backend compilers use multi-pass symbol discovery and forward declarations:
+<pre><code class="language-gpx">fn is_even(n: int) -> bool {
+    if n == 0 { return true; }
+    return is_odd(n - 1);
+}
+fn is_odd(n: int) -> bool {
+    if n == 0 { return false; }
+    return is_even(n - 1);
+}
+</code></pre>
+</li>
+</ul>
+<h3>3.6 Fixed-Size Arrays &#x26; Indexing</h3>
+<p>GPX provides first-class fixed-size arrays with strict bounds checking and native contiguous layouts:</p>
+<ul>
+<li><strong>Array Type (<code>[T; N]</code>):</strong> Denotes a contiguous sequence of <code>N</code> elements of type <code>T</code> (e.g. <code>[int; 5]</code>, <code>[double; 10]</code>, <code>[*char; 4]</code>).</li>
+<li><strong>Array Literals (<code>[e1, e2, ...]</code>):</strong> Initializes an array with a comma-separated list of values:
+<pre><code class="language-gpx">let scores: [int; 5] = [88, 92, 79, 95, 84];
+</code></pre>
+</li>
+<li><strong>Repeat Initialization (<code>[val; count]</code>):</strong> Initializes all <code>count</code> elements with a given value:
+<pre><code class="language-gpx">let zeros: [int; 100] = [0; 100];
+</code></pre>
+</li>
+<li><strong>Default Initialization:</strong> Declaring an array without an explicit initializer zeroes all elements:
+<pre><code class="language-gpx">let buffer: [int; 16]; // All 16 elements are 0
+</code></pre>
+</li>
+<li><strong>Indexing Read (<code>arr[i]</code>):</strong> Reads an element by zero-based integer index. Compile-time integer constants are bounds-checked at compile time; runtime indices are checked dynamically in the VM.</li>
+<li><strong>Indexing Mutation (<code>arr[i] = val;</code>):</strong> Updates an element at a given index.</li>
+<li><strong>Element Pointers (<code>&#x26;arr[i]</code>):</strong> Returns a pointer <code>*T</code> to the specified array element, enabling pass-by-reference array mutation:
+<pre><code class="language-gpx">let p: *int = &#x26;scores[0];
+*p = 100; // Mutates scores[0]
+</code></pre>
+</li>
+</ul>
+<h3>3.7 First-Class Strings &#x26; String Library Header (<code>&#x3C;string.gpx></code>)</h3>
+<p>GPX provides modern, first-class strings with memory safety, immutability, and a dedicated standard library:</p>
+<ul>
+<li><strong>String Library Header (<code>&#x3C;string.gpx></code>):</strong> String operations are modularized into a separate standard library header. Including <code>&#x3C;string.gpx></code> enables all string manipulation functions:
+<pre><code class="language-gpx">#include &#x3C;string.gpx>
+</code></pre>
+</li>
+<li><strong>String Type (<code>string</code>):</strong> Represents an immutable sequence of characters. Can be initialized with string literals or assigned <code>null</code>:
+<pre><code class="language-gpx">let name: string = "GPX Language";
+let empty_ref: string = null;
+</code></pre>
+</li>
+<li><strong>String Concatenation (<code>+</code>):</strong> The binary operator <code>+</code> joins strings cleanly:
+<pre><code class="language-gpx">let greeting: string = "Hello, " + name + "!";
+</code></pre>
+</li>
+<li><strong>Character Indexing Read (<code>s[i]</code>):</strong> Reads a character from a string by zero-based integer index, returning type <code>char</code>:
+<pre><code class="language-gpx">let initial: char = name[0]; // 'G'
+</code></pre>
+</li>
+<li><strong>String Immutability:</strong> Characters cannot be mutated in place (<code>s[i] = 'c'</code> is rejected at compile time with a semantic error).</li>
+<li><strong>Lexicographical Comparisons:</strong> String equality and ordering (<code>==</code>, <code>!=</code>, <code>&#x3C;</code>, <code>&#x3C;=</code>, <code>></code>, <code>>=</code>) perform true lexicographical comparison (avoiding C-style pointer address comparison pitfalls):
+<pre><code class="language-gpx">if ("apple" &#x3C; "banana") {
+    print("lexicographical order preserved");
+}
+</code></pre>
+</li>
+<li><strong>Standard String Library Functions (<code>&#x3C;string.gpx></code>):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Built-in Function</th>
+<th align="left">Signature</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>strlen</code> / <code>str_len</code></td>
+<td align="left"><code>(string) -> int</code></td>
+<td align="left">Returns the number of characters in the string</td>
+</tr>
+<tr>
+<td align="left"><code>str_concat</code></td>
+<td align="left"><code>(string, string) -> string</code></td>
+<td align="left">Concatenates two strings into a new string</td>
+</tr>
+<tr>
+<td align="left"><code>substr</code></td>
+<td align="left"><code>(string, int, int) -> string</code></td>
+<td align="left">Extracts substring from <code>start</code> index with given <code>length</code></td>
+</tr>
+<tr>
+<td align="left"><code>str_char_at</code></td>
+<td align="left"><code>(string, int) -> char</code></td>
+<td align="left">Returns character at zero-based index</td>
+</tr>
+<tr>
+<td align="left"><code>str_contains</code></td>
+<td align="left"><code>(string, string) -> bool</code></td>
+<td align="left">Checks whether string contains a substring</td>
+</tr>
+<tr>
+<td align="left"><code>str_starts_with</code></td>
+<td align="left"><code>(string, string) -> bool</code></td>
+<td align="left">Checks whether string begins with prefix</td>
+</tr>
+<tr>
+<td align="left"><code>str_ends_with</code></td>
+<td align="left"><code>(string, string) -> bool</code></td>
+<td align="left">Checks whether string ends with suffix</td>
+</tr>
+<tr>
+<td align="left"><code>str_index_of</code></td>
+<td align="left"><code>(string, string) -> int</code></td>
+<td align="left">Returns zero-based index of substring, or -1 if not found</td>
+</tr>
+<tr>
+<td align="left"><code>int_to_str</code> / <code>str_from_int</code></td>
+<td align="left"><code>(int) -> string</code></td>
+<td align="left">Converts an integer into its string representation</td>
+</tr>
+<tr>
+<td align="left"><code>str_to_int</code></td>
+<td align="left"><code>(string) -> int</code></td>
+<td align="left">Parses an integer from a string</td>
+</tr>
+<tr>
+<td align="left"><code>str_to_upper</code></td>
+<td align="left"><code>(string) -> string</code></td>
+<td align="left">Converts all ASCII characters to uppercase</td>
+</tr>
+<tr>
+<td align="left"><code>str_to_lower</code></td>
+<td align="left"><code>(string) -> string</code></td>
+<td align="left">Converts all ASCII characters to lowercase</td>
+</tr>
+<tr>
+<td align="left"><code>str_trim</code></td>
+<td align="left"><code>(string) -> string</code></td>
+<td align="left">Trims leading and trailing whitespace</td>
+</tr>
+<tr>
+<td align="left"><code>str_cmp</code></td>
+<td align="left"><code>(string, string) -> int</code></td>
+<td align="left">Lexicographical compare: returns <code>&#x3C; 0</code>, <code>0</code>, or <code>> 0</code></td>
+</tr>
+<tr>
+<td align="left"><code>char_to_str</code></td>
+<td align="left"><code>(char) -> string</code></td>
+<td align="left">Converts a single <code>char</code> into a 1-character string</td>
+</tr>
+<tr>
+<td align="left"><code>str_repeat</code></td>
+<td align="left"><code>(string, int) -> string</code></td>
+<td align="left">Repeats a string <code>count</code> times</td>
+</tr>
+<tr>
+<td align="left"><code>str_replace</code></td>
+<td align="left"><code>(string, string, string) -> string</code></td>
+<td align="left">Replaces occurrences of search pattern with replacement</td>
+</tr>
+</tbody>
+</table>
+<h3>3.8 Dynamic Memory Management &#x26; Memory Library Header (<code>&#x3C;memory.gpx></code>)</h3>
+<p>GPX v0.6.0 introduces dynamic memory management with compile-time type introspection and safe heap emulation:</p>
+<ul>
+<li><strong>Compile-Time <code>sizeof</code> Operator:</strong> Introspects the byte size of any type or expression at compile time:
+<pre><code class="language-gpx">let s_int: int = sizeof(int);       // 4
+let s_node: int = sizeof(Node);     // Size of struct Node
+let s_ptr: int = sizeof(*void);     // 8 (64-bit target pointer)
+let s_arr: int = sizeof([int; 10]); // 40 (4 * 10)
+</code></pre>
+</li>
+<li><strong>Memory Library Header (<code>&#x3C;memory.gpx></code>):</strong> Dynamic allocation functions require including <code>&#x3C;memory.gpx></code>:
+<pre><code class="language-gpx">#include &#x3C;memory.gpx>
+</code></pre>
+</li>
+<li><strong>Standard Memory Functions (<code>&#x3C;memory.gpx></code>):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Function</th>
+<th align="left">Signature</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>malloc</code></td>
+<td align="left"><code>(int) -> *void</code></td>
+<td align="left">Allocates <code>size</code> uninitialized bytes on the heap</td>
+</tr>
+<tr>
+<td align="left"><code>calloc</code></td>
+<td align="left"><code>(int, int) -> *void</code></td>
+<td align="left">Allocates and zero-initializes memory for <code>num</code> items of <code>size</code> bytes</td>
+</tr>
+<tr>
+<td align="left"><code>realloc</code></td>
+<td align="left"><code>(*void, int) -> *void</code></td>
+<td align="left">Resizes an allocated heap memory block to <code>new_size</code> bytes</td>
+</tr>
+<tr>
+<td align="left"><code>free</code></td>
+<td align="left"><code>(*void) -> void</code></td>
+<td align="left">Deallocates heap memory previously allocated by <code>malloc</code>, <code>calloc</code>, or <code>realloc</code></td>
+</tr>
+<tr>
+<td align="left"><code>memcpy</code></td>
+<td align="left"><code>(*void, *void, int) -> *void</code></td>
+<td align="left">Copies <code>n</code> bytes from source memory area to destination</td>
+</tr>
+<tr>
+<td align="left"><code>memset</code></td>
+<td align="left"><code>(*void, int, int) -> *void</code></td>
+<td align="left">Fills <code>n</code> bytes of memory area with specified byte value</td>
+</tr>
+<tr>
+<td align="left"><code>memcmp</code></td>
+<td align="left"><code>(*void, *void, int) -> int</code></td>
+<td align="left">Compares first <code>n</code> bytes of two memory areas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Dynamic Array Operations:</strong> Pointers can be indexed directly (<code>ptr[i]</code>) for reading and writing dynamically allocated buffers:
+<pre><code class="language-gpx">let count: int = 10;
+let arr: *int = malloc(sizeof(int) * count);
+arr[0] = 42;
+let val: int = arr[0];
+free(arr);
+</code></pre>
+</li>
+<li><strong>Dynamic Data Structures:</strong> Recursive structs (such as linked lists and binary trees) allocate nodes dynamically on the heap:
+<pre><code class="language-gpx">struct Node {
+    val: int,
+    next: *Node
+}
+let head: *Node = malloc(sizeof(Node));
+head->val = 10;
+head->next = null;
+free(head);
+</code></pre>
+</li>
+<li><strong>Safety &#x26; Diagnostics:</strong> The GPX IR Virtual Machine tracks active heap allocations, preventing and detecting:
+<ul>
+<li>Double-free errors</li>
+<li>Use-after-free reads and writes</li>
+<li>Out-of-bounds pointer indexing past allocated block capacity</li>
+<li>Direct dereference or store through <code>*void</code> without concrete pointer type</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>4. Formal Grammar (EBNF)</h2>
+<pre><code class="language-ebnf">Program         ::= TopLevelItem* EOF ;
+
+TopLevelItem    ::= FunctionDecl | StructDecl | UnionDecl | VarDecl | Statement ;
+
+(* Declarations *)
+StructDecl      ::= "struct" IDENTIFIER "{" StructField* "}" ";"? ;
+UnionDecl       ::= "union" IDENTIFIER "{" StructField* "}" ";"? ;
+StructField     ::= IDENTIFIER ":" Type ( ";" | "," )? ;
+
+VarDecl         ::= "let" IDENTIFIER ( ":" Type )? ( "=" Expression )? ";" ;
+FunctionDecl    ::= "fn" IDENTIFIER "(" ParamList? ")" ( ( "->" | ":" ) Type )? Block ;
+ParamList       ::= Param ( "," Param )* ;
+Param           ::= IDENTIFIER ":" Type ;
+
+Type            ::= "*"? ( "int" | "long" | "byte" | "short" | "float" | "double" 
+                  | "bool" | "char" | "string" | "void" | IDENTIFIER | "[" Type ";" INTEGER "]" ) ;
+
+(* Statements *)
+Statement       ::= VarDecl
+                  | DerefAssignStmt
+                  | IndirectMemberAssignStmt
+                  | MemberAssignStmt
+                  | IndexAssignStmt
+                  | AssignStmt
+                  | ReturnStmt
+                  | IfStmt
+                  | WhileStmt
+                  | DoWhileStmt
+                  | ForStmt
+                  | ForEachStmt
+                  | ExprStmt
+                  | Block ;
+
+DerefAssignStmt ::= "*" Expression "=" Expression ";" ;
+IndirectMemberAssignStmt ::= IDENTIFIER "->" IDENTIFIER "=" Expression ";" ;
+MemberAssignStmt::= IDENTIFIER "." IDENTIFIER "=" Expression ";" ;
+IndexAssignStmt ::= Expression "[" Expression "]" "=" Expression ";" ;
+AssignStmt      ::= IDENTIFIER "=" Expression ";" ;
+ReturnStmt      ::= "return" Expression? ";" ;
+IfStmt          ::= "if" Expression Block ( "else" ( IfStmt | Block ) )? ;
+WhileStmt       ::= "while" ( "(" Expression ")" | Expression ) Block ;
+DoWhileStmt     ::= "do" Block "while" ( "(" Expression ")" | Expression ) ";" ;
+ForStmt         ::= "for" "(" ( VarDecl | AssignStmt | IndexAssignStmt )? ";" Expression? ";" ( MemberAssignStmt | IndexAssignStmt | AssignStmt | ExprStmt )? ")" Block ;
+ForEachStmt     ::= "for" IDENTIFIER "in" Expression ".." Expression Block ;
+ExprStmt        ::= Expression ";" ;
+Block           ::= "{" Statement* "}" ;
+
+(* Expressions &#x26; Precedence (Lowest to Highest) *)
+Expression      ::= LogicalOr ;
+LogicalOr       ::= LogicalAnd ( "||" LogicalAnd )* ;
+LogicalAnd      ::= Equality ( "&#x26;&#x26;" Equality )* ;
+Equality        ::= Relational ( ( "==" | "!=" ) Relational )* ;
+Relational      ::= Additive ( ( "&#x3C;" | "&#x3C;=" | ">" | ">=" ) Additive )* ;
+Additive        ::= Multiplicative ( ( "+" | "-" ) Multiplicative )* ;
+Multiplicative  ::= Unary ( ( "*" | "/" | "%" ) Unary )* ;
+Unary           ::= ( "-" | "!" | "&#x26;" | "*" ) Unary | Postfix ;
+Postfix         ::= Primary ( ( "." | "->" ) IDENTIFIER | "[" Expression "]" )* ;
+Primary         ::= INTEGER
+                  | FLOAT
+                  | CHAR
+                  | STRING
+                  | "true"
+                  | "false"
+                  | "null"
+                  | "sizeof" "(" ( Type | Expression ) ")"
+                  | ArrayLiteral
+                  | StructInitExpr
+                  | IDENTIFIER ( "(" ArgList? ")" )?
+                  | "(" Expression ")" ;
+
+ArrayLiteral    ::= "[" ( ( Expression ( "," Expression )* ","? ) | ( Expression ";" Expression ) )? "]" ;
+StructInitExpr  ::= IDENTIFIER "{" FieldInitList? "}" ;
+FieldInitList   ::= FieldInit ( ( "," | ";" ) FieldInit )* ( "," | ";" )? ;
+FieldInit       ::= IDENTIFIER ":" Expression ;
+ArgList         ::= Expression ( "," Expression )* ;
+</code></pre>
+<hr>
+<h2>5. Scoping &#x26; Semantic Rules</h2>
+<ol>
+<li><strong>Lexical Block Scoping:</strong> A block enclosed in <code>{ ... }</code> introduces a new scope. Variables declared within inner scopes shadow variables from enclosing scopes.</li>
+<li><strong>Declaration Before Use:</strong> Variables and functions must be declared before they are referenced.</li>
+<li><strong>Immutability &#x26; Types:</strong>
+<ul>
+<li>Type inference is allowed if an initializer expression is present (<code>let x = 10</code> infers <code>int</code>).</li>
+<li>If an explicit type is given, the initializer expression's type must match exactly.</li>
+</ul>
+</li>
+<li><strong>Function Signatures:</strong> Functions must return the exact type specified by <code>-> Type</code>. If <code>-> Type</code> is omitted, the return type defaults to <code>void</code>.</li>
+</ol>
+<hr>
+<h2>6. Architecture &#x26; Multi-Backend Code Generation</h2>
+<p>To ensure GPX can scale internationally and run everywhere (from web browsers to cloud servers and embedded silicon), compilation is split into three decoupled tiers:</p>
+<pre><code>[ GPX Source ]
+      │
+      ▼ (Frontend: Lexer, Parser, Semantic Analysis)
+[ Abstract Syntax Tree (AST) ]
+      │
+      ▼ (Lowering)
+[ Target-Agnostic 3-Address Code (TAC) IR ]
+      │
+      ▼ (Target-Independent Optimizations)
+[ Optimized IR ]
+      ├──────────────────────┬──────────────────────┬──────────────────────┬──────────────────────┐
+      ▼                      ▼                      ▼                      ▼                      ▼
+  [ x86-64 Backend ]    [ ARM64 Backend ]     [ RISC-V Backend ]     [ WebAssembly ]       [ C / LLVM IR ]
+  Windows, Linux,       Apple Silicon,        Embedded, FPGAs,       Browsers, Edge,       Cross-compiler &#x26;
+  Intel/AMD Servers     Mobile, Graviton      Custom Silicon         Sandboxes             Toolchain interop
+</code></pre>
+<h3>6.1 The Intermediate Representation (IR)</h3>
+<p>The GPX IR uses <strong>Three-Address Code (TAC)</strong>. Every complex expression is decomposed into simple instructions of the form:
+<code>result = operand1 operator operand2</code></p>
+<p>Example TAC instructions:</p>
+<ul>
+<li><code>t1 = 10</code></li>
+<li><code>t2 = 20</code></li>
+<li><code>t3 = t1 + t2</code></li>
+<li><code>br_if t3, label_true, label_false</code></li>
+<li><code>call func_name, [arg1, arg2]</code></li>
+<li><code>ret t3</code></li>
+</ul>
+<p>Because TAC does not know or care about CPU registers or instruction sets, all optimizations (constant folding, dead-code elimination, algebraic simplification) happen on this IR once, benefiting every single target architecture.</p>
+<h3>6.2 Target Backends &#x26; ABI Conventions</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Target</th>
+<th align="left">Primary Use Case</th>
+<th align="left">Register / Calling Convention</th>
+<th align="left">Binary Output Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>x86-64</strong></td>
+<td align="left">Desktops, Windows/Linux PCs, Cloud Servers</td>
+<td align="left">System V AMD64 (<code>rdi</code>, <code>rsi</code>, <code>rdx</code>, <code>rax</code>) / Microsoft x64 (<code>rcx</code>, <code>rdx</code>, <code>r8</code>, <code>r9</code>)</td>
+<td align="left">ELF, PE/COFF, Mach-O</td>
+</tr>
+<tr>
+<td align="left"><strong>ARM64 (AArch64)</strong></td>
+<td align="left">Apple Silicon (M1-M4), Smartphones, Raspberry Pi, AWS Graviton</td>
+<td align="left">AAPCS64 (<code>x0</code>-<code>x7</code> arguments/returns)</td>
+<td align="left">Mach-O, ELF</td>
+</tr>
+<tr>
+<td align="left"><strong>RISC-V (RV32/RV64)</strong></td>
+<td align="left">Custom microcontrollers, FPGA soft-cores, open-source SoC</td>
+<td align="left">RISC-V ABI (<code>a0</code>-<code>a7</code>, <code>t0</code>-<code>t6</code>, <code>s0</code>-<code>s11</code>)</td>
+<td align="left">Bare-metal ELF, Flat binary</td>
+</tr>
+<tr>
+<td align="left"><strong>WebAssembly (WASM)</strong></td>
+<td align="left">Native web browsers, cloud workers, microVMs</td>
+<td align="left">Stack-based bytecode (<code>i32</code>, <code>i64</code>, <code>f32</code>, <code>f64</code>)</td>
+<td align="left"><code>.wasm</code> binary module</td>
+</tr>
+<tr>
+<td align="left"><strong>C99 Transpilation</strong></td>
+<td align="left">Universal porting &#x26; zero-dependency bootstrapping</td>
+<td align="left">Maps directly to standard ANSI C99 code</td>
+<td align="left">Portable <code>.c</code> source</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Memory &#x26; Execution Model</h3>
+<ul>
+<li><strong>Word Size:</strong> Configurable per target (32-bit for RV32/WASM, 64-bit for x86-64/ARM64/RV64).</li>
+<li><strong>Stack Alignment:</strong> Enforced per target ABI (16-byte aligned on x86-64, ARM64, and RISC-V).</li>
+<li><strong>Data Sections:</strong>
+<ul>
+<li><code>.text</code>: Executable machine code instructions.</li>
+<li><code>.rodata</code>: Immutable string literals and constant tables.</li>
+<li><code>.data</code> / <code>.bss</code>: Global mutable variables and uninitialized memory.</li>
+<li>Stack / Heap: Local activation records and dynamic memory.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>7. Example Programs</h2>
+<h3>7.1 Arithmetic &#x26; Variables</h3>
+<pre><code class="language-gpx">let a: int = 10;
+let b: int = 20;
+let c: int = a + b * 2;
+</code></pre>
+<h3>7.2 Functions &#x26; Recursion (Fibonacci)</h3>
+<pre><code class="language-gpx">fn fib(n: int) -> int {
+    if n &#x3C;= 1 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn main() -> int {
+    let result: int = fib(10);
+    return result;
+}
+</code></pre>
+<h3>7.3 Iteration (While Loop)</h3>
+<pre><code class="language-gpx">fn main() -> int {
+    let count: int = 0;
+    let sum: int = 0;
+    while count &#x3C; 10 {
+        sum = sum + count;
+        count = count + 1;
+    }
+    return sum;
+}
+</code></pre>
+<h3>7.4 Floating-Point, Escape Sequences &#x26; Format Specifiers</h3>
+<p>GPX provides built-in <code>printf(fmt, ...)</code> for formatted output across all backends:</p>
+<pre><code class="language-gpx">fn main() -> int {
+    let pi: float = 3.14159f;
+    let e: double = 2.718281828459;
+    let flag: bool = true;
+    let letter: char = 'G';
+    let label: string = "Release";
+
+    printf("=== %s %c ===\n", label, letter);
+    printf("Pi (2 decimals): %.2f\n", pi);
+    printf("Euler's e (4 decimals): %.4f\n", e);
+    printf("Boolean flag: %b\n", flag);
+    printf("Hexadecimal: 0x%X, Octal: 0%o\n", 255, 64);
+    printf("Literal Percent: 100%%\n");
+    return 0;
+}
+</code></pre>
+<h4>Format Specifiers Reference</h4>
+<table>
+<thead>
+<tr>
+<th align="left">Specifier</th>
+<th align="left">Datatype</th>
+<th align="left">Example Input</th>
+<th align="left">Formatted Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>%d</code>, <code>%i</code></td>
+<td align="left">Signed Integer (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>)</td>
+<td align="left"><code>42</code>, <code>-10</code></td>
+<td align="left"><code>42</code>, <code>-10</code></td>
+</tr>
+<tr>
+<td align="left"><code>%u</code></td>
+<td align="left">Unsigned Integer</td>
+<td align="left"><code>42</code></td>
+<td align="left"><code>42</code></td>
+</tr>
+<tr>
+<td align="left"><code>%ld</code></td>
+<td align="left">64-bit Long Integer</td>
+<td align="left"><code>922337203685477580</code></td>
+<td align="left"><code>922337203685477580</code></td>
+</tr>
+<tr>
+<td align="left"><code>%f</code></td>
+<td align="left">Floating Point (<code>float</code>, <code>double</code>)</td>
+<td align="left"><code>3.14159</code></td>
+<td align="left"><code>3.141590</code></td>
+</tr>
+<tr>
+<td align="left"><code>%.Nf</code></td>
+<td align="left">Float with precision $N$</td>
+<td align="left"><code>3.14159</code> (with <code>%.2f</code>)</td>
+<td align="left"><code>3.14</code></td>
+</tr>
+<tr>
+<td align="left"><code>%lf</code></td>
+<td align="left">Double Precision Float</td>
+<td align="left"><code>2.71828</code></td>
+<td align="left"><code>2.718280</code></td>
+</tr>
+<tr>
+<td align="left"><code>%g</code>, <code>%G</code></td>
+<td align="left">Compact Floating Point</td>
+<td align="left"><code>20000.0</code></td>
+<td align="left"><code>20000</code></td>
+</tr>
+<tr>
+<td align="left"><code>%e</code>, <code>%E</code></td>
+<td align="left">Scientific Notation</td>
+<td align="left"><code>0.0015</code></td>
+<td align="left"><code>1.500000e-03</code></td>
+</tr>
+<tr>
+<td align="left"><code>%c</code></td>
+<td align="left">Character (<code>char</code>)</td>
+<td align="left"><code>'X'</code></td>
+<td align="left"><code>X</code></td>
+</tr>
+<tr>
+<td align="left"><code>%s</code></td>
+<td align="left">String (<code>string</code>)</td>
+<td align="left"><code>"Hello"</code></td>
+<td align="left"><code>Hello</code></td>
+</tr>
+<tr>
+<td align="left"><code>%b</code></td>
+<td align="left">Boolean (<code>bool</code>)</td>
+<td align="left"><code>true</code>, <code>false</code></td>
+<td align="left"><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>%x</code>, <code>%X</code></td>
+<td align="left">Hexadecimal (lower / upper)</td>
+<td align="left"><code>255</code></td>
+<td align="left"><code>ff</code>, <code>FF</code></td>
+</tr>
+<tr>
+<td align="left"><code>%o</code></td>
+<td align="left">Octal</td>
+<td align="left"><code>64</code></td>
+<td align="left"><code>100</code></td>
+</tr>
+<tr>
+<td align="left"><code>%%</code></td>
+<td align="left">Escaped Percent Symbol</td>
+<td align="left">N/A</td>
+<td align="left"><code>%</code></td>
+</tr>
+</tbody>
+</table>
+<h3>7.5 Structures, Unions &#x26; Advanced Loops</h3>
+<p>Demonstrating composite records, memory unions, and all loop constructs (<code>for</code>, <code>for..in</code>, <code>do-while</code>, <code>while</code>):</p>
+<pre><code class="language-gpx">struct Vector2D {
+    x: int;
+    y: int;
+}
+
+union ValueSlot {
+    as_int: int;
+    as_float: float;
+}
+
+fn main() -> int {
+    // Structures
+    let v = Vector2D { x: 10, y: 20 };
+    v.x = 42;
+    printf("Vector: (%d, %d)\n", v.x, v.y);
+
+    // Unions
+    let slot: ValueSlot;
+    slot.as_int = 100;
+    slot.as_float = 3.14159;
+    printf("Slot float: %.2f\n", slot.as_float);
+
+    // 1. C-Style For Loop
+    for (let i = 0; i &#x3C; 3; i = i + 1) {
+        printf("For loop i = %d\n", i);
+    }
+
+    // 2. Range For-Each Loop
+    for n in 1..4 {
+        printf("For-each n = %d\n", n);
+    }
+
+    // 3. Do-While Loop
+    let k = 0;
+    do {
+        k = k + 1;
+    } while (k &#x3C; 3);
+
+    // 4. While Loop
+    while (k > 0) {
+        k = k - 1;
+    }
+
+    return 0;
+}
+</code></pre>
+<hr>
+<h2>9. Systems Programming, Constants, Enums &#x26; Math Library (v0.8.0)</h2>
+<p>GPX v0.8.0 introduces first-class systems capabilities for low-level flag manipulation, scoped enums, multi-branch control flow, and hardware-accelerated mathematics.</p>
+<h3>9.1 Bitwise Operators</h3>
+<ul>
+<li>Binary bitwise: <code>&#x26;</code> (AND), <code>|</code> (OR), <code>^</code> (XOR), <code>&#x3C;&#x3C;</code> (left shift), <code>>></code> (right shift)</li>
+<li>Unary bitwise: <code>~</code> (one's complement bitwise NOT)</li>
+<li>Operands: Works natively on all integer primitives (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>) and <code>enum</code> types.</li>
+</ul>
+<h3>9.2 Compile-Time Constants (<code>const</code>)</h3>
+<pre><code class="language-gpx">const BUFFER_SIZE: int = 1024;
+const PI: double = 3.141592653589793;
+</code></pre>
+<p>Constants are evaluated at compile time and protected against runtime reassignment.</p>
+<h3>9.3 Enumerations (<code>enum</code>)</h3>
+<pre><code class="language-gpx">enum ProtocolState {
+    Init = 0,
+    Handshake,
+    Active = 10,
+    Terminated = 500
+}
+
+let s: int = ProtocolState::Active;
+</code></pre>
+<p>Enum variants can be accessed via scoped resolution (<code>Enum::Variant</code>) or direct identifier resolution.</p>
+<h3>9.4 Multi-Branch Control Flow (<code>switch</code>)</h3>
+<pre><code class="language-gpx">switch (code) {
+    case 100:
+        handle_init();
+        break;
+    case ProtocolState::Active:
+        handle_active();
+        break;
+    default:
+        handle_fallback();
+        break;
+}
+</code></pre>
+<h3>9.5 Standard Mathematics Library (<code>&#x3C;math.gpx></code>)</h3>
+<pre><code class="language-gpx">#include &#x3C;math.gpx>
+
+let hyp: double = sqrt(pow(a, 2.0) + pow(b, 2.0));
+let bounded: double = min(100.0, max(0.0, score));
+</code></pre>
+<p>Includes constants <code>PI</code>, <code>E</code>, and functions <code>sqrt</code>, <code>pow</code>, <code>abs</code>, <code>fabs</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>log</code>, <code>exp</code>, <code>min</code>, <code>max</code>.</p>
+<hr>
+<h2>10. Beginner-Friendly / Dual-Audience Syntax &#x26; 2D Turtle Graphics (v0.9.0)</h2>
+<p>GPX v0.9.0 introduces an accessible, beginner-friendly programming experience designed for young learners and educators while retaining bare-metal compilation power.</p>
+<h3>10.1 Automatic Semicolon Insertion (ASI) &#x26; Scripting</h3>
+<ul>
+<li>Semicolons are optional. Statements can be terminated by a clean newline.</li>
+<li>Scripting mode allows top-level statements and expressions without requiring a boilerplate <code>fn main() -> int { ... }</code>.</li>
+</ul>
+<h3>10.2 Logical Keywords &#x26; Parenthesis-Free Control Flow</h3>
+<ul>
+<li>English logical keywords <code>and</code>, <code>or</code>, and <code>not</code> are supported interchangeably with <code>&#x26;&#x26;</code>, <code>||</code>, and <code>!</code>.</li>
+<li>Parentheses around conditions in <code>if</code>, <code>while</code>, <code>when</code>, and <code>repeat</code> are optional:</li>
+</ul>
+<pre><code class="language-gpx">let temperature = 25
+let sunny = true
+
+if temperature > 20 and sunny {
+    print("Great day to play outside!")
+}
+</code></pre>
+<h3>10.3 Beginner <code>repeat</code> Loop &#x26; <code>when</code> Construct</h3>
+<ul>
+<li><code>repeat N { ... }</code> simplifies definite iteration without requiring loop counters:</li>
+</ul>
+<pre><code class="language-gpx">repeat 5 {
+    print("Hello from GPX!")
+}
+</code></pre>
+<ul>
+<li><code>when</code> offers a friendly alternative to <code>switch</code>:</li>
+</ul>
+<pre><code class="language-gpx">when command {
+    case "start":
+        print("Starting engine")
+        break
+    default:
+        print("Unknown command")
+}
+</code></pre>
+<h3>10.4 Variadic <code>print(...)</code></h3>
+<ul>
+<li>Space-separated output of any number of expressions across all types:</li>
+</ul>
+<pre><code class="language-gpx">print("Hero:", name, "Level:", 10, "Status:", true)
+</code></pre>
+<h3>10.5 2D Turtle &#x26; Canvas Graphics Module (<code>&#x3C;draw.gpx></code>)</h3>
+<pre><code class="language-gpx">#include &#x3C;draw.gpx>
+
+draw_init(400, 400)
+draw_clear(255, 255, 255)
+draw_set_pen(255, 140, 0, 2)
+draw_goto(200.0, 200.0)
+
+repeat 5 {
+    draw_forward(100.0)
+    draw_right(144.0)
+}
+
+draw_render_svg("star.svg")
+draw_render_ppm("star.ppm")
+</code></pre>
+<p>Functions include: <code>draw_init</code>, <code>draw_clear</code>, <code>draw_set_pen</code>, <code>draw_pen_up</code>, <code>draw_pen_down</code>, <code>draw_forward</code>, <code>draw_backward</code>, <code>draw_left</code>, <code>draw_right</code>, <code>draw_goto</code>, <code>draw_get_x</code>, <code>draw_get_y</code>, <code>draw_get_angle</code>, <code>draw_line</code>, <code>draw_rect</code>, <code>draw_circle</code>, <code>draw_render_ppm</code>, <code>draw_render_svg</code>.</p>
+<h3>10.6 Language Server Protocol (<code>--lsp</code>)</h3>
+<p>The compiler provides a standard JSON-RPC 2.0 language server via:</p>
+<pre><code class="language-bash">gpx --lsp
+</code></pre>
+<p>Providing real-time diagnostics, autocompletion, and hover documentation to editors.</p>
+</div></div><aside class="hidden xl:block w-64 min-w-64 sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto pr-4 border-l border-[var(--border)]"><nav class="space-y-1" aria-label="Table of contents"><p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)] mb-3 px-2">On this page</p><ul class="space-y-1"><li class="pl-2"><a href="#1-overview-design-goals" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">1. Overview &amp; Design Goals</a></li><li class="pl-4"><a href="#core-goals" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">Core Goals</a></li><li class="pl-2"><a href="#2-lexical-structure" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2. Lexical Structure</a></li><li class="pl-4"><a href="#21-source-encoding-whitespace" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.1 Source Encoding &amp; Whitespace</a></li><li class="pl-4"><a href="#22-comments" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.2 Comments</a></li><li class="pl-4"><a href="#23-keywords" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.3 Keywords</a></li><li class="pl-4"><a href="#24-identifiers" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.4 Identifiers</a></li><li class="pl-4"><a href="#25-literals" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.5 Literals</a></li><li class="pl-4"><a href="#26-escape-sequences" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.6 Escape Sequences</a></li><li class="pl-4"><a href="#27-operators-delimiters" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">2.7 Operators &amp; Delimiters</a></li><li class="pl-2"><a href="#3-type-system" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3. Type System</a></li><li class="pl-4"><a href="#31-legacy-primitive-types" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.1 Legacy Primitive Types</a></li><li class="pl-4"><a href="#32-type-conversions-numeric-promotion" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.2 Type Conversions &amp; Numeric Promotion</a></li><li class="pl-4"><a href="#33-compound-types-structures-unions" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.3 Compound Types: Structures &amp; Unions</a></li><li class="pl-4"><a href="#34-pointers-memory-indirection" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.4 Pointers &amp; Memory Indirection</a></li><li class="pl-4"><a href="#35-functions-pass-by-reference-recursion" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.5 Functions, Pass-by-Reference &amp; Recursion</a></li><li class="pl-4"><a href="#36-fixed-size-arrays-indexing" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.6 Fixed-Size Arrays &amp; Indexing</a></li><li class="pl-4"><a href="#37-first-class-strings-string-library-header-stringgpx" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.7 First-Class Strings &amp; String Library Header (`&lt;string.gpx&gt;`)</a></li><li class="pl-4"><a href="#38-dynamic-memory-management-memory-library-header-memorygpx" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">3.8 Dynamic Memory Management &amp; Memory Library Header (`&lt;memory.gpx&gt;`)</a></li><li class="pl-2"><a href="#4-formal-grammar-ebnf" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">4. Formal Grammar (EBNF)</a></li><li class="pl-2"><a href="#5-scoping-semantic-rules" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">5. Scoping &amp; Semantic Rules</a></li><li class="pl-2"><a href="#6-architecture-multi-backend-code-generation" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">6. Architecture &amp; Multi-Backend Code Generation</a></li><li class="pl-4"><a href="#61-the-intermediate-representation-ir" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">6.1 The Intermediate Representation (IR)</a></li><li class="pl-4"><a href="#62-target-backends-abi-conventions" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">6.2 Target Backends &amp; ABI Conventions</a></li><li class="pl-4"><a href="#63-memory-execution-model" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">6.3 Memory &amp; Execution Model</a></li><li class="pl-2"><a href="#7-example-programs" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7. Example Programs</a></li><li class="pl-4"><a href="#71-arithmetic-variables" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7.1 Arithmetic &amp; Variables</a></li><li class="pl-4"><a href="#72-functions-recursion-fibonacci" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7.2 Functions &amp; Recursion (Fibonacci)</a></li><li class="pl-4"><a href="#73-iteration-while-loop" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7.3 Iteration (While Loop)</a></li><li class="pl-4"><a href="#74-floating-point-escape-sequences-format-specifiers" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7.4 Floating-Point, Escape Sequences &amp; Format Specifiers</a></li><li class="pl-4"><a href="#75-structures-unions-advanced-loops" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">7.5 Structures, Unions &amp; Advanced Loops</a></li><li class="pl-2"><a href="#9-systems-programming-constants-enums-math-library-v080" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9. Systems Programming, Constants, Enums &amp; Math Library (v0.8.0)</a></li><li class="pl-4"><a href="#91-bitwise-operators" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9.1 Bitwise Operators</a></li><li class="pl-4"><a href="#92-compile-time-constants-const" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9.2 Compile-Time Constants (`const`)</a></li><li class="pl-4"><a href="#93-enumerations-enum" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9.3 Enumerations (`enum`)</a></li><li class="pl-4"><a href="#94-multi-branch-control-flow-switch" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9.4 Multi-Branch Control Flow (`switch`)</a></li><li class="pl-4"><a href="#95-standard-mathematics-library-mathgpx" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">9.5 Standard Mathematics Library (`&lt;math.gpx&gt;`)</a></li><li class="pl-2"><a href="#10-beginner-friendly-dual-audience-syntax-2d-turtle-graphics-v090" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10. Beginner-Friendly / Dual-Audience Syntax &amp; 2D Turtle Graphics (v0.9.0)</a></li><li class="pl-4"><a href="#101-automatic-semicolon-insertion-asi-scripting" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.1 Automatic Semicolon Insertion (ASI) &amp; Scripting</a></li><li class="pl-4"><a href="#102-logical-keywords-parenthesis-free-control-flow" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.2 Logical Keywords &amp; Parenthesis-Free Control Flow</a></li><li class="pl-4"><a href="#103-beginner-repeat-loop-when-construct" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.3 Beginner `repeat` Loop &amp; `when` Construct</a></li><li class="pl-4"><a href="#104-variadic-print" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.4 Variadic `print(...)`</a></li><li class="pl-4"><a href="#105-2d-turtle-canvas-graphics-module-drawgpx" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.5 2D Turtle &amp; Canvas Graphics Module (`&lt;draw.gpx&gt;`)</a></li><li class="pl-4"><a href="#106-language-server-protocol-lsp" class="block py-1 px-2 rounded text-sm transition-colors border-l-2 text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-hover)] border-transparent hover:border-[var(--accent)]">10.6 Language Server Protocol (`--lsp`)</a></li></ul></nav></aside></div><nav class="mt-12 flex items-center justify-between border-t border-[var(--border)] pt-8" aria-label="Documentation navigation"><a class="group flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]" href="/docs/tutorial/"><svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg><span>Previous</span><span class="text-[var(--text-muted)]">Tutorial</span></a><a class="group flex items-center gap-2 text-right text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]" href="/docs/stdlib/"><span>Next</span><span class="text-[var(--text-muted)]">Standard Library</span><svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></nav></article></div></main></div></div></div><script src="/_next/static/chunks/webpack-a3c37fcbf859f6f9.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/css/b6924b53eaf815c8.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"2:I[2846,[],\"\"]\n5:I[4707,[],\"\"]\n7:I[6423,[],\"\"]\n8:I[6822,[\"972\",\"static/chunks/972-33c9121644c2fd61.js\",\"137\",\"static/chunks/137-4182035b38e72492.js\",\"984\",\"static/chunks/984-bf74515e0f165889.js\",\"62\",\"static/chunks/62-f1283877d9375a3e.js\",\"998\",\"static/chunks/app/docs/layout-c73c69472f8c5e4f.js\"],\"default\",1]\na:I[1060,[],\"\"]\n6:[\"slug\",\"language-spec\",\"c\"]\nb:[]\n"])</script><script>self.__next_f.push([1,"0:[\"$\",\"$L2\",null,{\"buildId\":\"iy3Apf6XyvomOYx_ETgtw\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"docs\",\"language-spec\",\"\"],\"initialTree\":[\"\",{\"children\":[\"docs\",{\"children\":[[\"slug\",\"language-spec\",\"c\"],{\"children\":[\"__PAGE__?{\\\"slug\\\":[\\\"language-spec\\\"]}\",{}]}]}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"docs\",{\"children\":[[\"slug\",\"language-spec\",\"c\"],{\"children\":[\"__PAGE__\",{},[[\"$L3\",\"$L4\",null],null],null]},[null,[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"docs\",\"children\",\"$6\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[[null,[\"$\",\"$L8\",null,{\"children\":[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"docs\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}],\"params\":{}}]],null],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/b6924b53eaf815c8.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"suppressHydrationWarning\":true,\"children\":[[\"$\",\"head\",null,{\"children\":[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"(() =\u003e {\\n  try {\\n    const saved = localStorage.getItem('theme');\\n    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;\\n    const theme = saved || (prefersDark ? 'dark' : 'light');\\n    document.documentElement.classList.toggle('light', theme === 'light');\\n  } catch (e) {}\\n})();\"}}]}],[\"$\",\"body\",null,{\"className\":\"min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] antialiased\",\"children\":[\"$\",\"$L5\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L7\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],\"notFoundStyles\":[]}]}]]}]],null],null],\"couldBeIntercepted\":false,\"initialHead\":[null,\"$L9\"],\"globalErrorComponent\":\"$a\",\"missingSlots\":\"$Wb\"}]\n"])</script><script>self.__next_f.push([1,"c:I[7859,[\"972\",\"static/chunks/972-33c9121644c2fd61.js\",\"137\",\"static/chunks/137-4182035b38e72492.js\",\"687\",\"static/chunks/app/docs/%5B...slug%5D/page-63862da3aec35eaf.js\"],\"DocContent\"]\ne:I[2972,[\"972\",\"static/chunks/972-33c9121644c2fd61.js\",\"137\",\"static/chunks/137-4182035b38e72492.js\",\"687\",\"static/chunks/app/docs/%5B...slug%5D/page-63862da3aec35eaf.js\"],\"\"]\nd:Tb381,"])</script><script>self.__next_f.push([1,"\u003cp\u003e\u003cstrong\u003eName:\u003c/strong\u003e GPX (Guided Programming eXperience)\u003cbr\u003e\n\u003cstrong\u003eVersion:\u003c/strong\u003e 0.2-draft\u003cbr\u003e\n\u003cstrong\u003eStatus:\u003c/strong\u003e Working Specification\u003cbr\u003e\n\u003cstrong\u003eArchitecture:\u003c/strong\u003e Target-Agnostic Frontend \u0026#x26; IR -\u003e Pluggable Multi-Backend (x86-64, ARM64, RISC-V, WebAssembly, C/LLVM)\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003e1. Overview \u0026#x26; Design Goals\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eGPX (Guided Programming eXperience)\u003c/strong\u003e is a modern, statically-typed, imperative systems programming language designed to combine high-level syntactic clarity with low-level systems control. It follows a clean modular compiler architecture so that a single codebase can compile to native binaries across architectures, run in WebAssembly sandboxes, or target embedded silicon.\u003c/p\u003e\n\u003ch3\u003eCore Goals\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eMinimalist \u0026#x26; Expressive:\u003c/strong\u003e Elegant syntax with zero grammatical ambiguities, friendly to humans and tooling.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePortability by Design:\u003c/strong\u003e The language semantics and intermediate representation (IR) are strictly target-independent.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePluggable Multi-Backend Architecture:\u003c/strong\u003e One single GPX frontend can emit:\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003ex86-64\u003c/strong\u003e (Desktop, Cloud servers, Windows/Linux/macOS)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eARM64 / AArch64\u003c/strong\u003e (Apple Silicon, Mobile, Raspberry Pi, Graviton)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRISC-V\u003c/strong\u003e (Open-source silicon, RV32/RV64, SoC/FPGA)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eWebAssembly (Wasm)\u003c/strong\u003e (Web browsers, Cloudflare Workers, Node.js)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eC / LLVM IR\u003c/strong\u003e (Universal bootstrapping \u0026#x26; maximum industry interoperability)\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eZero-Cost Abstractions:\u003c/strong\u003e Strict static typing with predictable memory layouts and no hidden runtime overhead.\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003e2. Lexical Structure\u003c/h2\u003e\n\u003ch3\u003e2.1 Source Encoding \u0026#x26; Whitespace\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003eSource files are encoded in UTF-8.\u003c/li\u003e\n\u003cli\u003eWhitespace consists of spaces, tabs, and newline characters. Whitespace separates tokens but is otherwise ignored, except inside string literals.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e2.2 Comments\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eLine Comments:\u003c/strong\u003e Begin with \u003ccode\u003e//\u003c/code\u003e and extend to the end of the line.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBlock Comments:\u003c/strong\u003e Delimited by \u003ccode\u003e/*\u003c/code\u003e and \u003ccode\u003e*/\u003c/code\u003e (nesting is not permitted in v0.1).\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003e// This is a single line comment\r\n/* This is a \r\n   multi-line comment */\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e2.3 Keywords\u003c/h3\u003e\n\u003cp\u003eThe following identifiers are reserved keywords:\u003c/p\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eKeyword\u003c/th\u003e\n\u003cth align=\"left\"\u003eDescription\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003elet\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eVariable declaration\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003efn\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eFunction declaration\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ereturn\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eReturn statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eif\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConditional branch\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eelse\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eAlternative branch\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ewhile\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eWhile loop statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003edo\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eDo-while loop statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003efor\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eFor loop / For-each statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ein\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eRange iterator keyword\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estruct\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eStructure composite type declaration\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eunion\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eUnion shared-memory type declaration\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ebreak\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLoop termination statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003econtinue\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLoop cycle skip statement\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eas\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eExplicit type casting operator\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003etrue\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eBoolean true\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003efalse\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eBoolean false\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003enull\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eNull pointer constant\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e2.4 Identifiers\u003c/h3\u003e\n\u003cp\u003eIdentifiers name variables, functions, and types.\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003ePattern:\u003c/strong\u003e \u003ccode\u003e[a-zA-Z_][a-zA-Z0-9_]*\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003eMust not collide with reserved keywords.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e2.5 Literals\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eInteger Literals:\u003c/strong\u003e Sequences of decimal digits \u003ccode\u003e[0-9]+\u003c/code\u003e (e.g., \u003ccode\u003e0\u003c/code\u003e, \u003ccode\u003e42\u003c/code\u003e, \u003ccode\u003e1024\u003c/code\u003e). Optional \u003ccode\u003el\u003c/code\u003e or \u003ccode\u003eL\u003c/code\u003e suffix specifies a 64-bit \u003ccode\u003elong\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eFloating-Point Literals:\u003c/strong\u003e Real numbers in standard decimal or scientific notation:\n\u003cul\u003e\n\u003cli\u003eStandard decimal fractions: \u003ccode\u003e3.14\u003c/code\u003e, \u003ccode\u003e10.0\u003c/code\u003e, \u003ccode\u003e.5\u003c/code\u003e, \u003ccode\u003e.125\u003c/code\u003e (leading dot supported).\u003c/li\u003e\n\u003cli\u003eScientific notation: \u003ccode\u003e1.5e-3\u003c/code\u003e, \u003ccode\u003e2.0E+4\u003c/code\u003e, \u003ccode\u003e1e6\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003eType suffixes: \u003ccode\u003ef\u003c/code\u003e or \u003ccode\u003eF\u003c/code\u003e designates a 32-bit single-precision \u003ccode\u003efloat\u003c/code\u003e (e.g. \u003ccode\u003e3.14f\u003c/code\u003e, \u003ccode\u003e5f\u003c/code\u003e); \u003ccode\u003ed\u003c/code\u003e, \u003ccode\u003eD\u003c/code\u003e, or no suffix designates a 64-bit \u003ccode\u003edouble\u003c/code\u003e (e.g. \u003ccode\u003e2.71828\u003c/code\u003e, \u003ccode\u003e10.5d\u003c/code\u003e).\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBoolean Literals:\u003c/strong\u003e \u003ccode\u003etrue\u003c/code\u003e and \u003ccode\u003efalse\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePointer Literal:\u003c/strong\u003e \u003ccode\u003enull\u003c/code\u003e (represents a null pointer to any pointer type).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCharacter Literals:\u003c/strong\u003e Enclosed in single quotes \u003ccode\u003e'...'\u003c/code\u003e (e.g., \u003ccode\u003e'a'\u003c/code\u003e, \u003ccode\u003e'\\n'\u003c/code\u003e, \u003ccode\u003e'\\x41'\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eString Literals:\u003c/strong\u003e Enclosed in double quotes \u003ccode\u003e\"...\"\u003c/code\u003e (e.g., \u003ccode\u003e\"Hello, GPX\\n\"\u003c/code\u003e).\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e2.6 Escape Sequences\u003c/h3\u003e\n\u003cp\u003eBoth character and string literals support standard C/GPX escape sequences:\u003c/p\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eEscape Sequence\u003c/th\u003e\n\u003cth align=\"left\"\u003eDescription\u003c/th\u003e\n\u003cth align=\"left\"\u003eHex / ASCII\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\n\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eNewline (Line Feed)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x0A\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\t\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eHorizontal Tab\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x09\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\r\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCarriage Return\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x0D\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\a\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eAlert / Bell\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x07\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\b\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eBackspace\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x08\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\f\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eForm Feed\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x0C\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\v\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eVertical Tab\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x0B\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\\\\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLiteral Backslash\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x5C\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\'\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLiteral Single Quote\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x27\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\\"\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLiteral Double Quote\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x22\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\0\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eNull Character\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0x00\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\xHH\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eHexadecimal byte (1 to 2 hex digits, e.g. \u003ccode\u003e\\x1b\u003c/code\u003e, \u003ccode\u003e\\x41\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCustom\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\\ooo\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eOctal byte (1 to 3 octal digits, e.g. \u003ccode\u003e\\101\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCustom\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e2.7 Operators \u0026#x26; Delimiters\u003c/h3\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eCategory\u003c/th\u003e\n\u003cth align=\"left\"\u003eSymbols\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eArithmetic\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e+\u003c/code\u003e, \u003ccode\u003e-\u003c/code\u003e, \u003ccode\u003e*\u003c/code\u003e, \u003ccode\u003e/\u003c/code\u003e, \u003ccode\u003e%\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eAssignment\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e=\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003ePointers \u0026#x26; Memory\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\u0026#x26;\u003c/code\u003e (address-of), \u003ccode\u003e*\u003c/code\u003e (dereference), \u003ccode\u003e-\u003e\u003c/code\u003e (indirect member access)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eRelational\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e==\u003c/code\u003e, \u003ccode\u003e!=\u003c/code\u003e, \u003ccode\u003e\u0026#x3C;\u003c/code\u003e, \u003ccode\u003e\u0026#x3C;=\u003c/code\u003e, \u003ccode\u003e\u003e\u003c/code\u003e, \u003ccode\u003e\u003e=\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eLogical\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\u0026#x26;\u0026#x26;\u003c/code\u003e, `\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eMember \u0026#x26; Range\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e.\u003c/code\u003e (member access), \u003ccode\u003e..\u003c/code\u003e (range delimiter)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003ePunctuation\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(\u003c/code\u003e, \u003ccode\u003e)\u003c/code\u003e, \u003ccode\u003e{\u003c/code\u003e, \u003ccode\u003e}\u003c/code\u003e, \u003ccode\u003e[\u003c/code\u003e, \u003ccode\u003e]\u003c/code\u003e, \u003ccode\u003e,\u003c/code\u003e, \u003ccode\u003e:\u003c/code\u003e, \u003ccode\u003e;\u003c/code\u003e, \u003ccode\u003e-\u003e\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003chr\u003e\n\u003ch2\u003e3. Type System\u003c/h2\u003e\n\u003cp\u003eGPX is statically and strongly typed, using predictable legacy type nomenclature with zero runtime overhead.\u003c/p\u003e\n\u003ch3\u003e3.1 Legacy Primitive Types\u003c/h3\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eType\u003c/th\u003e\n\u003cth align=\"left\"\u003eSize\u003c/th\u003e\n\u003cth align=\"left\"\u003eDescription \u0026#x26; Range\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ebool\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e1 byte\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLogical boolean (\u003ccode\u003etrue\u003c/code\u003e, \u003ccode\u003efalse\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ebyte\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e1 byte\u003c/td\u003e\n\u003ctd align=\"left\"\u003e8-bit signed integer (\u003ccode\u003e-128\u003c/code\u003e to \u003ccode\u003e127\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eshort\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e2 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003e16-bit signed integer (\u003ccode\u003e-32,768\u003c/code\u003e to \u003ccode\u003e32,767\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eint\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e4 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003e32-bit signed integer (\u003ccode\u003e-2,147,483,648\u003c/code\u003e to \u003ccode\u003e2,147,483,647\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003elong\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e8 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003e64-bit signed integer (\u003ccode\u003e-9,223,372,036,854,775,808\u003c/code\u003e to \u003ccode\u003e9,223,372,036,854,775,807\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003echar\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e1 byte\u003c/td\u003e\n\u003ctd align=\"left\"\u003e8-bit character literal (e.g. \u003ccode\u003e'A'\u003c/code\u003e, \u003ccode\u003e'\\n'\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003efloat\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e4 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003e32-bit single-precision IEEE 754 floating point\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003edouble\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e8 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003e64-bit double-precision IEEE 754 floating point\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estring\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003ePointer\u003c/td\u003e\n\u003ctd align=\"left\"\u003eImmutable string literal (\u003ccode\u003e\"...\"\u003c/code\u003e)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003evoid\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e0 bytes\u003c/td\u003e\n\u003ctd align=\"left\"\u003eUnit / empty return type\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e3.2 Type Conversions \u0026#x26; Numeric Promotion\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eLiteral Range Checking:\u003c/strong\u003e Integer constants are checked at compile time and can initialize any integer type (\u003ccode\u003ebyte\u003c/code\u003e, \u003ccode\u003eshort\u003c/code\u003e, \u003ccode\u003eint\u003c/code\u003e, \u003ccode\u003elong\u003c/code\u003e, \u003ccode\u003echar\u003c/code\u003e) provided the value fits within the target type's bounds.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eImplicit Widening:\u003c/strong\u003e Safe widening conversions are performed implicitly:\r\n$$\\text{byte} \\longrightarrow \\text{short} \\longrightarrow \\text{int} \\longrightarrow \\text{long} \\longrightarrow \\text{float} \\longrightarrow \\text{double}$$\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eArithmetic Promotion:\u003c/strong\u003e Binary arithmetic (\u003ccode\u003e+\u003c/code\u003e, \u003ccode\u003e-\u003c/code\u003e, \u003ccode\u003e*\u003c/code\u003e, \u003ccode\u003e/\u003c/code\u003e) between mixed numeric types promotes both operands to the higher-ranking type (e.g., \u003ccode\u003eint + double\u003c/code\u003e yields \u003ccode\u003edouble\u003c/code\u003e, \u003ccode\u003ebyte + short\u003c/code\u003e yields \u003ccode\u003eint\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eInteger-Only Operations:\u003c/strong\u003e Modulo (\u003ccode\u003e%\u003c/code\u003e) is strictly permitted on integer types and rejected on floating-point operands.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e3.3 Compound Types: Structures \u0026#x26; Unions\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eStructures (\u003ccode\u003estruct Name { ... }\u003c/code\u003e):\u003c/strong\u003e User-defined composite record types consisting of named fields with heterogeneous types. Stored contiguously in memory with native struct layout semantics.\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003estruct Point {\r\n    x: int;\r\n    y: int;\r\n}\r\nlet p = Point { x: 10, y: 20 };\r\np.x = 42;\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eUnions (\u003ccode\u003eunion Name { ... }\u003c/code\u003e):\u003c/strong\u003e Shared-memory types where all members share the same memory location, allowing different interpretations of the underlying binary data.\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003eunion Data {\r\n    i: int;\r\n    f: float;\r\n}\r\nlet d: Data;\r\nd.i = 100;\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e3.4 Pointers \u0026#x26; Memory Indirection\u003c/h3\u003e\n\u003cp\u003eGPX features first-class typed pointers for zero-overhead systems programming, low-level hardware control, and high-performance algorithms:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003ePointer Types (\u003ccode\u003e*T\u003c/code\u003e, \u003ccode\u003e**T\u003c/code\u003e):\u003c/strong\u003e Declared by prefixing any type with \u003ccode\u003e*\u003c/code\u003e (e.g. \u003ccode\u003e*int\u003c/code\u003e, \u003ccode\u003e*Point\u003c/code\u003e, \u003ccode\u003e**int\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eAddress-Of Operator (\u003ccode\u003e\u0026#x26;\u003c/code\u003e):\u003c/strong\u003e Obtains the memory address of an lvalue (variable, struct field, or dereference).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDereference Operator (\u003ccode\u003e*\u003c/code\u003e):\u003c/strong\u003e Reads or writes the value stored at the referenced memory address.\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet x: int = 42;\r\nlet p: *int = \u0026#x26;x;\r\n*p = 100; // Directly mutates x\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eIndirect Member Access (\u003ccode\u003e-\u003e\u003c/code\u003e):\u003c/strong\u003e Accesses and assigns members on struct pointers without cumbersome \u003ccode\u003e(*p).field\u003c/code\u003e syntax:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet pt = Point { x: 1, y: 2 };\r\nlet ptr = \u0026#x26;pt;\r\nptr-\u003ex = 50;\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNull Literal (\u003ccode\u003enull\u003c/code\u003e):\u003c/strong\u003e Represents an empty/zero memory reference. Can be compared against pointers using \u003ccode\u003e==\u003c/code\u003e and \u003ccode\u003e!=\u003c/code\u003e.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e3.5 Functions, Pass-by-Reference \u0026#x26; Recursion\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003ePass-by-Reference:\u003c/strong\u003e Passing pointers allows functions to mutate caller state efficiently without copying:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn swap(a: *int, b: *int) {\r\n    let temp = *a;\r\n    *a = *b;\r\n    *b = temp;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDirect Recursion:\u003c/strong\u003e Functions can call themselves recursively (e.g., factorial, fibonacci). Each recursive invocation maintains its own activation record / stack frame.\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn factorial(n: int) -\u003e int {\r\n    if n \u0026#x3C;= 1 {\r\n        return 1;\r\n    }\r\n    return n * factorial(n - 1);\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eMutual Recursion \u0026#x26; Forward References:\u003c/strong\u003e Functions can call other functions declared later in the file. The semantic analyzer and backend compilers use multi-pass symbol discovery and forward declarations:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn is_even(n: int) -\u003e bool {\r\n    if n == 0 { return true; }\r\n    return is_odd(n - 1);\r\n}\r\nfn is_odd(n: int) -\u003e bool {\r\n    if n == 0 { return false; }\r\n    return is_even(n - 1);\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e3.6 Fixed-Size Arrays \u0026#x26; Indexing\u003c/h3\u003e\n\u003cp\u003eGPX provides first-class fixed-size arrays with strict bounds checking and native contiguous layouts:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eArray Type (\u003ccode\u003e[T; N]\u003c/code\u003e):\u003c/strong\u003e Denotes a contiguous sequence of \u003ccode\u003eN\u003c/code\u003e elements of type \u003ccode\u003eT\u003c/code\u003e (e.g. \u003ccode\u003e[int; 5]\u003c/code\u003e, \u003ccode\u003e[double; 10]\u003c/code\u003e, \u003ccode\u003e[*char; 4]\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eArray Literals (\u003ccode\u003e[e1, e2, ...]\u003c/code\u003e):\u003c/strong\u003e Initializes an array with a comma-separated list of values:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet scores: [int; 5] = [88, 92, 79, 95, 84];\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRepeat Initialization (\u003ccode\u003e[val; count]\u003c/code\u003e):\u003c/strong\u003e Initializes all \u003ccode\u003ecount\u003c/code\u003e elements with a given value:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet zeros: [int; 100] = [0; 100];\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDefault Initialization:\u003c/strong\u003e Declaring an array without an explicit initializer zeroes all elements:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet buffer: [int; 16]; // All 16 elements are 0\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eIndexing Read (\u003ccode\u003earr[i]\u003c/code\u003e):\u003c/strong\u003e Reads an element by zero-based integer index. Compile-time integer constants are bounds-checked at compile time; runtime indices are checked dynamically in the VM.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eIndexing Mutation (\u003ccode\u003earr[i] = val;\u003c/code\u003e):\u003c/strong\u003e Updates an element at a given index.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eElement Pointers (\u003ccode\u003e\u0026#x26;arr[i]\u003c/code\u003e):\u003c/strong\u003e Returns a pointer \u003ccode\u003e*T\u003c/code\u003e to the specified array element, enabling pass-by-reference array mutation:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet p: *int = \u0026#x26;scores[0];\r\n*p = 100; // Mutates scores[0]\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e3.7 First-Class Strings \u0026#x26; String Library Header (\u003ccode\u003e\u0026#x3C;string.gpx\u003e\u003c/code\u003e)\u003c/h3\u003e\n\u003cp\u003eGPX provides modern, first-class strings with memory safety, immutability, and a dedicated standard library:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eString Library Header (\u003ccode\u003e\u0026#x3C;string.gpx\u003e\u003c/code\u003e):\u003c/strong\u003e String operations are modularized into a separate standard library header. Including \u003ccode\u003e\u0026#x3C;string.gpx\u003e\u003c/code\u003e enables all string manipulation functions:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003e#include \u0026#x3C;string.gpx\u003e\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eString Type (\u003ccode\u003estring\u003c/code\u003e):\u003c/strong\u003e Represents an immutable sequence of characters. Can be initialized with string literals or assigned \u003ccode\u003enull\u003c/code\u003e:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet name: string = \"GPX Language\";\r\nlet empty_ref: string = null;\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eString Concatenation (\u003ccode\u003e+\u003c/code\u003e):\u003c/strong\u003e The binary operator \u003ccode\u003e+\u003c/code\u003e joins strings cleanly:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet greeting: string = \"Hello, \" + name + \"!\";\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCharacter Indexing Read (\u003ccode\u003es[i]\u003c/code\u003e):\u003c/strong\u003e Reads a character from a string by zero-based integer index, returning type \u003ccode\u003echar\u003c/code\u003e:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet initial: char = name[0]; // 'G'\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eString Immutability:\u003c/strong\u003e Characters cannot be mutated in place (\u003ccode\u003es[i] = 'c'\u003c/code\u003e is rejected at compile time with a semantic error).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eLexicographical Comparisons:\u003c/strong\u003e String equality and ordering (\u003ccode\u003e==\u003c/code\u003e, \u003ccode\u003e!=\u003c/code\u003e, \u003ccode\u003e\u0026#x3C;\u003c/code\u003e, \u003ccode\u003e\u0026#x3C;=\u003c/code\u003e, \u003ccode\u003e\u003e\u003c/code\u003e, \u003ccode\u003e\u003e=\u003c/code\u003e) perform true lexicographical comparison (avoiding C-style pointer address comparison pitfalls):\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003eif (\"apple\" \u0026#x3C; \"banana\") {\r\n    print(\"lexicographical order preserved\");\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStandard String Library Functions (\u003ccode\u003e\u0026#x3C;string.gpx\u003e\u003c/code\u003e):\u003c/strong\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eBuilt-in Function\u003c/th\u003e\n\u003cth align=\"left\"\u003eSignature\u003c/th\u003e\n\u003cth align=\"left\"\u003eDescription\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estrlen\u003c/code\u003e / \u003ccode\u003estr_len\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string) -\u003e int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eReturns the number of characters in the string\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_concat\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConcatenates two strings into a new string\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003esubstr\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, int, int) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eExtracts substring from \u003ccode\u003estart\u003c/code\u003e index with given \u003ccode\u003elength\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_char_at\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, int) -\u003e char\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eReturns character at zero-based index\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_contains\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e bool\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eChecks whether string contains a substring\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_starts_with\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e bool\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eChecks whether string begins with prefix\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_ends_with\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e bool\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eChecks whether string ends with suffix\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_index_of\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eReturns zero-based index of substring, or -1 if not found\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eint_to_str\u003c/code\u003e / \u003ccode\u003estr_from_int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(int) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConverts an integer into its string representation\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_to_int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string) -\u003e int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eParses an integer from a string\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_to_upper\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConverts all ASCII characters to uppercase\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_to_lower\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConverts all ASCII characters to lowercase\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_trim\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eTrims leading and trailing whitespace\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_cmp\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string) -\u003e int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eLexicographical compare: returns \u003ccode\u003e\u0026#x3C; 0\u003c/code\u003e, \u003ccode\u003e0\u003c/code\u003e, or \u003ccode\u003e\u003e 0\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003echar_to_str\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(char) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eConverts a single \u003ccode\u003echar\u003c/code\u003e into a 1-character string\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_repeat\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, int) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eRepeats a string \u003ccode\u003ecount\u003c/code\u003e times\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003estr_replace\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(string, string, string) -\u003e string\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eReplaces occurrences of search pattern with replacement\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e3.8 Dynamic Memory Management \u0026#x26; Memory Library Header (\u003ccode\u003e\u0026#x3C;memory.gpx\u003e\u003c/code\u003e)\u003c/h3\u003e\n\u003cp\u003eGPX v0.6.0 introduces dynamic memory management with compile-time type introspection and safe heap emulation:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eCompile-Time \u003ccode\u003esizeof\u003c/code\u003e Operator:\u003c/strong\u003e Introspects the byte size of any type or expression at compile time:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet s_int: int = sizeof(int);       // 4\r\nlet s_node: int = sizeof(Node);     // Size of struct Node\r\nlet s_ptr: int = sizeof(*void);     // 8 (64-bit target pointer)\r\nlet s_arr: int = sizeof([int; 10]); // 40 (4 * 10)\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eMemory Library Header (\u003ccode\u003e\u0026#x3C;memory.gpx\u003e\u003c/code\u003e):\u003c/strong\u003e Dynamic allocation functions require including \u003ccode\u003e\u0026#x3C;memory.gpx\u003e\u003c/code\u003e:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003e#include \u0026#x3C;memory.gpx\u003e\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStandard Memory Functions (\u003ccode\u003e\u0026#x3C;memory.gpx\u003e\u003c/code\u003e):\u003c/strong\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eFunction\u003c/th\u003e\n\u003cth align=\"left\"\u003eSignature\u003c/th\u003e\n\u003cth align=\"left\"\u003eDescription\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003emalloc\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(int) -\u003e *void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eAllocates \u003ccode\u003esize\u003c/code\u003e uninitialized bytes on the heap\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ecalloc\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(int, int) -\u003e *void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eAllocates and zero-initializes memory for \u003ccode\u003enum\u003c/code\u003e items of \u003ccode\u003esize\u003c/code\u003e bytes\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003erealloc\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(*void, int) -\u003e *void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eResizes an allocated heap memory block to \u003ccode\u003enew_size\u003c/code\u003e bytes\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003efree\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(*void) -\u003e void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eDeallocates heap memory previously allocated by \u003ccode\u003emalloc\u003c/code\u003e, \u003ccode\u003ecalloc\u003c/code\u003e, or \u003ccode\u003erealloc\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ememcpy\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(*void, *void, int) -\u003e *void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCopies \u003ccode\u003en\u003c/code\u003e bytes from source memory area to destination\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ememset\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(*void, int, int) -\u003e *void\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eFills \u003ccode\u003en\u003c/code\u003e bytes of memory area with specified byte value\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003ememcmp\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e(*void, *void, int) -\u003e int\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCompares first \u003ccode\u003en\u003c/code\u003e bytes of two memory areas\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eDynamic Array Operations:\u003c/strong\u003e Pointers can be indexed directly (\u003ccode\u003eptr[i]\u003c/code\u003e) for reading and writing dynamically allocated buffers:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet count: int = 10;\r\nlet arr: *int = malloc(sizeof(int) * count);\r\narr[0] = 42;\r\nlet val: int = arr[0];\r\nfree(arr);\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDynamic Data Structures:\u003c/strong\u003e Recursive structs (such as linked lists and binary trees) allocate nodes dynamically on the heap:\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003estruct Node {\r\n    val: int,\r\n    next: *Node\r\n}\r\nlet head: *Node = malloc(sizeof(Node));\r\nhead-\u003eval = 10;\r\nhead-\u003enext = null;\r\nfree(head);\n\u003c/code\u003e\u003c/pre\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSafety \u0026#x26; Diagnostics:\u003c/strong\u003e The GPX IR Virtual Machine tracks active heap allocations, preventing and detecting:\n\u003cul\u003e\n\u003cli\u003eDouble-free errors\u003c/li\u003e\n\u003cli\u003eUse-after-free reads and writes\u003c/li\u003e\n\u003cli\u003eOut-of-bounds pointer indexing past allocated block capacity\u003c/li\u003e\n\u003cli\u003eDirect dereference or store through \u003ccode\u003e*void\u003c/code\u003e without concrete pointer type\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003e4. Formal Grammar (EBNF)\u003c/h2\u003e\n\u003cpre\u003e\u003ccode class=\"language-ebnf\"\u003eProgram         ::= TopLevelItem* EOF ;\r\n\r\nTopLevelItem    ::= FunctionDecl | StructDecl | UnionDecl | VarDecl | Statement ;\r\n\r\n(* Declarations *)\r\nStructDecl      ::= \"struct\" IDENTIFIER \"{\" StructField* \"}\" \";\"? ;\r\nUnionDecl       ::= \"union\" IDENTIFIER \"{\" StructField* \"}\" \";\"? ;\r\nStructField     ::= IDENTIFIER \":\" Type ( \";\" | \",\" )? ;\r\n\r\nVarDecl         ::= \"let\" IDENTIFIER ( \":\" Type )? ( \"=\" Expression )? \";\" ;\r\nFunctionDecl    ::= \"fn\" IDENTIFIER \"(\" ParamList? \")\" ( ( \"-\u003e\" | \":\" ) Type )? Block ;\r\nParamList       ::= Param ( \",\" Param )* ;\r\nParam           ::= IDENTIFIER \":\" Type ;\r\n\r\nType            ::= \"*\"? ( \"int\" | \"long\" | \"byte\" | \"short\" | \"float\" | \"double\" \r\n                  | \"bool\" | \"char\" | \"string\" | \"void\" | IDENTIFIER | \"[\" Type \";\" INTEGER \"]\" ) ;\r\n\r\n(* Statements *)\r\nStatement       ::= VarDecl\r\n                  | DerefAssignStmt\r\n                  | IndirectMemberAssignStmt\r\n                  | MemberAssignStmt\r\n                  | IndexAssignStmt\r\n                  | AssignStmt\r\n                  | ReturnStmt\r\n                  | IfStmt\r\n                  | WhileStmt\r\n                  | DoWhileStmt\r\n                  | ForStmt\r\n                  | ForEachStmt\r\n                  | ExprStmt\r\n                  | Block ;\r\n\r\nDerefAssignStmt ::= \"*\" Expression \"=\" Expression \";\" ;\r\nIndirectMemberAssignStmt ::= IDENTIFIER \"-\u003e\" IDENTIFIER \"=\" Expression \";\" ;\r\nMemberAssignStmt::= IDENTIFIER \".\" IDENTIFIER \"=\" Expression \";\" ;\r\nIndexAssignStmt ::= Expression \"[\" Expression \"]\" \"=\" Expression \";\" ;\r\nAssignStmt      ::= IDENTIFIER \"=\" Expression \";\" ;\r\nReturnStmt      ::= \"return\" Expression? \";\" ;\r\nIfStmt          ::= \"if\" Expression Block ( \"else\" ( IfStmt | Block ) )? ;\r\nWhileStmt       ::= \"while\" ( \"(\" Expression \")\" | Expression ) Block ;\r\nDoWhileStmt     ::= \"do\" Block \"while\" ( \"(\" Expression \")\" | Expression ) \";\" ;\r\nForStmt         ::= \"for\" \"(\" ( VarDecl | AssignStmt | IndexAssignStmt )? \";\" Expression? \";\" ( MemberAssignStmt | IndexAssignStmt | AssignStmt | ExprStmt )? \")\" Block ;\r\nForEachStmt     ::= \"for\" IDENTIFIER \"in\" Expression \"..\" Expression Block ;\r\nExprStmt        ::= Expression \";\" ;\r\nBlock           ::= \"{\" Statement* \"}\" ;\r\n\r\n(* Expressions \u0026#x26; Precedence (Lowest to Highest) *)\r\nExpression      ::= LogicalOr ;\r\nLogicalOr       ::= LogicalAnd ( \"||\" LogicalAnd )* ;\r\nLogicalAnd      ::= Equality ( \"\u0026#x26;\u0026#x26;\" Equality )* ;\r\nEquality        ::= Relational ( ( \"==\" | \"!=\" ) Relational )* ;\r\nRelational      ::= Additive ( ( \"\u0026#x3C;\" | \"\u0026#x3C;=\" | \"\u003e\" | \"\u003e=\" ) Additive )* ;\r\nAdditive        ::= Multiplicative ( ( \"+\" | \"-\" ) Multiplicative )* ;\r\nMultiplicative  ::= Unary ( ( \"*\" | \"/\" | \"%\" ) Unary )* ;\r\nUnary           ::= ( \"-\" | \"!\" | \"\u0026#x26;\" | \"*\" ) Unary | Postfix ;\r\nPostfix         ::= Primary ( ( \".\" | \"-\u003e\" ) IDENTIFIER | \"[\" Expression \"]\" )* ;\r\nPrimary         ::= INTEGER\r\n                  | FLOAT\r\n                  | CHAR\r\n                  | STRING\r\n                  | \"true\"\r\n                  | \"false\"\r\n                  | \"null\"\r\n                  | \"sizeof\" \"(\" ( Type | Expression ) \")\"\r\n                  | ArrayLiteral\r\n                  | StructInitExpr\r\n                  | IDENTIFIER ( \"(\" ArgList? \")\" )?\r\n                  | \"(\" Expression \")\" ;\r\n\r\nArrayLiteral    ::= \"[\" ( ( Expression ( \",\" Expression )* \",\"? ) | ( Expression \";\" Expression ) )? \"]\" ;\r\nStructInitExpr  ::= IDENTIFIER \"{\" FieldInitList? \"}\" ;\r\nFieldInitList   ::= FieldInit ( ( \",\" | \";\" ) FieldInit )* ( \",\" | \";\" )? ;\r\nFieldInit       ::= IDENTIFIER \":\" Expression ;\r\nArgList         ::= Expression ( \",\" Expression )* ;\n\u003c/code\u003e\u003c/pre\u003e\n\u003chr\u003e\n\u003ch2\u003e5. Scoping \u0026#x26; Semantic Rules\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003eLexical Block Scoping:\u003c/strong\u003e A block enclosed in \u003ccode\u003e{ ... }\u003c/code\u003e introduces a new scope. Variables declared within inner scopes shadow variables from enclosing scopes.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDeclaration Before Use:\u003c/strong\u003e Variables and functions must be declared before they are referenced.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eImmutability \u0026#x26; Types:\u003c/strong\u003e\n\u003cul\u003e\n\u003cli\u003eType inference is allowed if an initializer expression is present (\u003ccode\u003elet x = 10\u003c/code\u003e infers \u003ccode\u003eint\u003c/code\u003e).\u003c/li\u003e\n\u003cli\u003eIf an explicit type is given, the initializer expression's type must match exactly.\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eFunction Signatures:\u003c/strong\u003e Functions must return the exact type specified by \u003ccode\u003e-\u003e Type\u003c/code\u003e. If \u003ccode\u003e-\u003e Type\u003c/code\u003e is omitted, the return type defaults to \u003ccode\u003evoid\u003c/code\u003e.\u003c/li\u003e\n\u003c/ol\u003e\n\u003chr\u003e\n\u003ch2\u003e6. Architecture \u0026#x26; Multi-Backend Code Generation\u003c/h2\u003e\n\u003cp\u003eTo ensure GPX can scale internationally and run everywhere (from web browsers to cloud servers and embedded silicon), compilation is split into three decoupled tiers:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e[ GPX Source ]\r\n      │\r\n      ▼ (Frontend: Lexer, Parser, Semantic Analysis)\r\n[ Abstract Syntax Tree (AST) ]\r\n      │\r\n      ▼ (Lowering)\r\n[ Target-Agnostic 3-Address Code (TAC) IR ]\r\n      │\r\n      ▼ (Target-Independent Optimizations)\r\n[ Optimized IR ]\r\n      ├──────────────────────┬──────────────────────┬──────────────────────┬──────────────────────┐\r\n      ▼                      ▼                      ▼                      ▼                      ▼\r\n  [ x86-64 Backend ]    [ ARM64 Backend ]     [ RISC-V Backend ]     [ WebAssembly ]       [ C / LLVM IR ]\r\n  Windows, Linux,       Apple Silicon,        Embedded, FPGAs,       Browsers, Edge,       Cross-compiler \u0026#x26;\r\n  Intel/AMD Servers     Mobile, Graviton      Custom Silicon         Sandboxes             Toolchain interop\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e6.1 The Intermediate Representation (IR)\u003c/h3\u003e\n\u003cp\u003eThe GPX IR uses \u003cstrong\u003eThree-Address Code (TAC)\u003c/strong\u003e. Every complex expression is decomposed into simple instructions of the form:\r\n\u003ccode\u003eresult = operand1 operator operand2\u003c/code\u003e\u003c/p\u003e\n\u003cp\u003eExample TAC instructions:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003et1 = 10\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003et2 = 20\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003et3 = t1 + t2\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ebr_if t3, label_true, label_false\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ecall func_name, [arg1, arg2]\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003eret t3\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eBecause TAC does not know or care about CPU registers or instruction sets, all optimizations (constant folding, dead-code elimination, algebraic simplification) happen on this IR once, benefiting every single target architecture.\u003c/p\u003e\n\u003ch3\u003e6.2 Target Backends \u0026#x26; ABI Conventions\u003c/h3\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eTarget\u003c/th\u003e\n\u003cth align=\"left\"\u003ePrimary Use Case\u003c/th\u003e\n\u003cth align=\"left\"\u003eRegister / Calling Convention\u003c/th\u003e\n\u003cth align=\"left\"\u003eBinary Output Format\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003ex86-64\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eDesktops, Windows/Linux PCs, Cloud Servers\u003c/td\u003e\n\u003ctd align=\"left\"\u003eSystem V AMD64 (\u003ccode\u003erdi\u003c/code\u003e, \u003ccode\u003ersi\u003c/code\u003e, \u003ccode\u003erdx\u003c/code\u003e, \u003ccode\u003erax\u003c/code\u003e) / Microsoft x64 (\u003ccode\u003ercx\u003c/code\u003e, \u003ccode\u003erdx\u003c/code\u003e, \u003ccode\u003er8\u003c/code\u003e, \u003ccode\u003er9\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003eELF, PE/COFF, Mach-O\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eARM64 (AArch64)\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eApple Silicon (M1-M4), Smartphones, Raspberry Pi, AWS Graviton\u003c/td\u003e\n\u003ctd align=\"left\"\u003eAAPCS64 (\u003ccode\u003ex0\u003c/code\u003e-\u003ccode\u003ex7\u003c/code\u003e arguments/returns)\u003c/td\u003e\n\u003ctd align=\"left\"\u003eMach-O, ELF\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eRISC-V (RV32/RV64)\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCustom microcontrollers, FPGA soft-cores, open-source SoC\u003c/td\u003e\n\u003ctd align=\"left\"\u003eRISC-V ABI (\u003ccode\u003ea0\u003c/code\u003e-\u003ccode\u003ea7\u003c/code\u003e, \u003ccode\u003et0\u003c/code\u003e-\u003ccode\u003et6\u003c/code\u003e, \u003ccode\u003es0\u003c/code\u003e-\u003ccode\u003es11\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003eBare-metal ELF, Flat binary\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eWebAssembly (WASM)\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eNative web browsers, cloud workers, microVMs\u003c/td\u003e\n\u003ctd align=\"left\"\u003eStack-based bytecode (\u003ccode\u003ei32\u003c/code\u003e, \u003ccode\u003ei64\u003c/code\u003e, \u003ccode\u003ef32\u003c/code\u003e, \u003ccode\u003ef64\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e.wasm\u003c/code\u003e binary module\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003cstrong\u003eC99 Transpilation\u003c/strong\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eUniversal porting \u0026#x26; zero-dependency bootstrapping\u003c/td\u003e\n\u003ctd align=\"left\"\u003eMaps directly to standard ANSI C99 code\u003c/td\u003e\n\u003ctd align=\"left\"\u003ePortable \u003ccode\u003e.c\u003c/code\u003e source\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e6.3 Memory \u0026#x26; Execution Model\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eWord Size:\u003c/strong\u003e Configurable per target (32-bit for RV32/WASM, 64-bit for x86-64/ARM64/RV64).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStack Alignment:\u003c/strong\u003e Enforced per target ABI (16-byte aligned on x86-64, ARM64, and RISC-V).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eData Sections:\u003c/strong\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003e.text\u003c/code\u003e: Executable machine code instructions.\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003e.rodata\u003c/code\u003e: Immutable string literals and constant tables.\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003e.data\u003c/code\u003e / \u003ccode\u003e.bss\u003c/code\u003e: Global mutable variables and uninitialized memory.\u003c/li\u003e\n\u003cli\u003eStack / Heap: Local activation records and dynamic memory.\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003e7. Example Programs\u003c/h2\u003e\n\u003ch3\u003e7.1 Arithmetic \u0026#x26; Variables\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet a: int = 10;\r\nlet b: int = 20;\r\nlet c: int = a + b * 2;\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e7.2 Functions \u0026#x26; Recursion (Fibonacci)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn fib(n: int) -\u003e int {\r\n    if n \u0026#x3C;= 1 {\r\n        return n;\r\n    }\r\n    return fib(n - 1) + fib(n - 2);\r\n}\r\n\r\nfn main() -\u003e int {\r\n    let result: int = fib(10);\r\n    return result;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e7.3 Iteration (While Loop)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn main() -\u003e int {\r\n    let count: int = 0;\r\n    let sum: int = 0;\r\n    while count \u0026#x3C; 10 {\r\n        sum = sum + count;\r\n        count = count + 1;\r\n    }\r\n    return sum;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e7.4 Floating-Point, Escape Sequences \u0026#x26; Format Specifiers\u003c/h3\u003e\n\u003cp\u003eGPX provides built-in \u003ccode\u003eprintf(fmt, ...)\u003c/code\u003e for formatted output across all backends:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003efn main() -\u003e int {\r\n    let pi: float = 3.14159f;\r\n    let e: double = 2.718281828459;\r\n    let flag: bool = true;\r\n    let letter: char = 'G';\r\n    let label: string = \"Release\";\r\n\r\n    printf(\"=== %s %c ===\\n\", label, letter);\r\n    printf(\"Pi (2 decimals): %.2f\\n\", pi);\r\n    printf(\"Euler's e (4 decimals): %.4f\\n\", e);\r\n    printf(\"Boolean flag: %b\\n\", flag);\r\n    printf(\"Hexadecimal: 0x%X, Octal: 0%o\\n\", 255, 64);\r\n    printf(\"Literal Percent: 100%%\\n\");\r\n    return 0;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch4\u003eFormat Specifiers Reference\u003c/h4\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth align=\"left\"\u003eSpecifier\u003c/th\u003e\n\u003cth align=\"left\"\u003eDatatype\u003c/th\u003e\n\u003cth align=\"left\"\u003eExample Input\u003c/th\u003e\n\u003cth align=\"left\"\u003eFormatted Output\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%d\u003c/code\u003e, \u003ccode\u003e%i\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eSigned Integer (\u003ccode\u003ebyte\u003c/code\u003e, \u003ccode\u003eshort\u003c/code\u003e, \u003ccode\u003eint\u003c/code\u003e, \u003ccode\u003elong\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e42\u003c/code\u003e, \u003ccode\u003e-10\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e42\u003c/code\u003e, \u003ccode\u003e-10\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%u\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eUnsigned Integer\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e42\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e42\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%ld\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e64-bit Long Integer\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e922337203685477580\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e922337203685477580\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%f\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eFloating Point (\u003ccode\u003efloat\u003c/code\u003e, \u003ccode\u003edouble\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e3.14159\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e3.141590\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%.Nf\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eFloat with precision $N$\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e3.14159\u003c/code\u003e (with \u003ccode\u003e%.2f\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e3.14\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%lf\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eDouble Precision Float\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e2.71828\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e2.718280\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%g\u003c/code\u003e, \u003ccode\u003e%G\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCompact Floating Point\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e20000.0\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e20000\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%e\u003c/code\u003e, \u003ccode\u003e%E\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eScientific Notation\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e0.0015\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e1.500000e-03\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%c\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eCharacter (\u003ccode\u003echar\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e'X'\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eX\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%s\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eString (\u003ccode\u003estring\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e\"Hello\"\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eHello\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%b\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eBoolean (\u003ccode\u003ebool\u003c/code\u003e)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003etrue\u003c/code\u003e, \u003ccode\u003efalse\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003etrue\u003c/code\u003e, \u003ccode\u003efalse\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%x\u003c/code\u003e, \u003ccode\u003e%X\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eHexadecimal (lower / upper)\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e255\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003eff\u003c/code\u003e, \u003ccode\u003eFF\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%o\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eOctal\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e64\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e100\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%%\u003c/code\u003e\u003c/td\u003e\n\u003ctd align=\"left\"\u003eEscaped Percent Symbol\u003c/td\u003e\n\u003ctd align=\"left\"\u003eN/A\u003c/td\u003e\n\u003ctd align=\"left\"\u003e\u003ccode\u003e%\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003ch3\u003e7.5 Structures, Unions \u0026#x26; Advanced Loops\u003c/h3\u003e\n\u003cp\u003eDemonstrating composite records, memory unions, and all loop constructs (\u003ccode\u003efor\u003c/code\u003e, \u003ccode\u003efor..in\u003c/code\u003e, \u003ccode\u003edo-while\u003c/code\u003e, \u003ccode\u003ewhile\u003c/code\u003e):\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003estruct Vector2D {\r\n    x: int;\r\n    y: int;\r\n}\r\n\r\nunion ValueSlot {\r\n    as_int: int;\r\n    as_float: float;\r\n}\r\n\r\nfn main() -\u003e int {\r\n    // Structures\r\n    let v = Vector2D { x: 10, y: 20 };\r\n    v.x = 42;\r\n    printf(\"Vector: (%d, %d)\\n\", v.x, v.y);\r\n\r\n    // Unions\r\n    let slot: ValueSlot;\r\n    slot.as_int = 100;\r\n    slot.as_float = 3.14159;\r\n    printf(\"Slot float: %.2f\\n\", slot.as_float);\r\n\r\n    // 1. C-Style For Loop\r\n    for (let i = 0; i \u0026#x3C; 3; i = i + 1) {\r\n        printf(\"For loop i = %d\\n\", i);\r\n    }\r\n\r\n    // 2. Range For-Each Loop\r\n    for n in 1..4 {\r\n        printf(\"For-each n = %d\\n\", n);\r\n    }\r\n\r\n    // 3. Do-While Loop\r\n    let k = 0;\r\n    do {\r\n        k = k + 1;\r\n    } while (k \u0026#x3C; 3);\r\n\r\n    // 4. While Loop\r\n    while (k \u003e 0) {\r\n        k = k - 1;\r\n    }\r\n\r\n    return 0;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003chr\u003e\n\u003ch2\u003e9. Systems Programming, Constants, Enums \u0026#x26; Math Library (v0.8.0)\u003c/h2\u003e\n\u003cp\u003eGPX v0.8.0 introduces first-class systems capabilities for low-level flag manipulation, scoped enums, multi-branch control flow, and hardware-accelerated mathematics.\u003c/p\u003e\n\u003ch3\u003e9.1 Bitwise Operators\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003eBinary bitwise: \u003ccode\u003e\u0026#x26;\u003c/code\u003e (AND), \u003ccode\u003e|\u003c/code\u003e (OR), \u003ccode\u003e^\u003c/code\u003e (XOR), \u003ccode\u003e\u0026#x3C;\u0026#x3C;\u003c/code\u003e (left shift), \u003ccode\u003e\u003e\u003e\u003c/code\u003e (right shift)\u003c/li\u003e\n\u003cli\u003eUnary bitwise: \u003ccode\u003e~\u003c/code\u003e (one's complement bitwise NOT)\u003c/li\u003e\n\u003cli\u003eOperands: Works natively on all integer primitives (\u003ccode\u003ebyte\u003c/code\u003e, \u003ccode\u003eshort\u003c/code\u003e, \u003ccode\u003eint\u003c/code\u003e, \u003ccode\u003elong\u003c/code\u003e, \u003ccode\u003echar\u003c/code\u003e) and \u003ccode\u003eenum\u003c/code\u003e types.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e9.2 Compile-Time Constants (\u003ccode\u003econst\u003c/code\u003e)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003econst BUFFER_SIZE: int = 1024;\r\nconst PI: double = 3.141592653589793;\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eConstants are evaluated at compile time and protected against runtime reassignment.\u003c/p\u003e\n\u003ch3\u003e9.3 Enumerations (\u003ccode\u003eenum\u003c/code\u003e)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003eenum ProtocolState {\r\n    Init = 0,\r\n    Handshake,\r\n    Active = 10,\r\n    Terminated = 500\r\n}\r\n\r\nlet s: int = ProtocolState::Active;\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eEnum variants can be accessed via scoped resolution (\u003ccode\u003eEnum::Variant\u003c/code\u003e) or direct identifier resolution.\u003c/p\u003e\n\u003ch3\u003e9.4 Multi-Branch Control Flow (\u003ccode\u003eswitch\u003c/code\u003e)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003eswitch (code) {\r\n    case 100:\r\n        handle_init();\r\n        break;\r\n    case ProtocolState::Active:\r\n        handle_active();\r\n        break;\r\n    default:\r\n        handle_fallback();\r\n        break;\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e9.5 Standard Mathematics Library (\u003ccode\u003e\u0026#x3C;math.gpx\u003e\u003c/code\u003e)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003e#include \u0026#x3C;math.gpx\u003e\r\n\r\nlet hyp: double = sqrt(pow(a, 2.0) + pow(b, 2.0));\r\nlet bounded: double = min(100.0, max(0.0, score));\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eIncludes constants \u003ccode\u003ePI\u003c/code\u003e, \u003ccode\u003eE\u003c/code\u003e, and functions \u003ccode\u003esqrt\u003c/code\u003e, \u003ccode\u003epow\u003c/code\u003e, \u003ccode\u003eabs\u003c/code\u003e, \u003ccode\u003efabs\u003c/code\u003e, \u003ccode\u003efloor\u003c/code\u003e, \u003ccode\u003eceil\u003c/code\u003e, \u003ccode\u003eround\u003c/code\u003e, \u003ccode\u003esin\u003c/code\u003e, \u003ccode\u003ecos\u003c/code\u003e, \u003ccode\u003etan\u003c/code\u003e, \u003ccode\u003elog\u003c/code\u003e, \u003ccode\u003eexp\u003c/code\u003e, \u003ccode\u003emin\u003c/code\u003e, \u003ccode\u003emax\u003c/code\u003e.\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003e10. Beginner-Friendly / Dual-Audience Syntax \u0026#x26; 2D Turtle Graphics (v0.9.0)\u003c/h2\u003e\n\u003cp\u003eGPX v0.9.0 introduces an accessible, beginner-friendly programming experience designed for young learners and educators while retaining bare-metal compilation power.\u003c/p\u003e\n\u003ch3\u003e10.1 Automatic Semicolon Insertion (ASI) \u0026#x26; Scripting\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003eSemicolons are optional. Statements can be terminated by a clean newline.\u003c/li\u003e\n\u003cli\u003eScripting mode allows top-level statements and expressions without requiring a boilerplate \u003ccode\u003efn main() -\u003e int { ... }\u003c/code\u003e.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003e10.2 Logical Keywords \u0026#x26; Parenthesis-Free Control Flow\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003eEnglish logical keywords \u003ccode\u003eand\u003c/code\u003e, \u003ccode\u003eor\u003c/code\u003e, and \u003ccode\u003enot\u003c/code\u003e are supported interchangeably with \u003ccode\u003e\u0026#x26;\u0026#x26;\u003c/code\u003e, \u003ccode\u003e||\u003c/code\u003e, and \u003ccode\u003e!\u003c/code\u003e.\u003c/li\u003e\n\u003cli\u003eParentheses around conditions in \u003ccode\u003eif\u003c/code\u003e, \u003ccode\u003ewhile\u003c/code\u003e, \u003ccode\u003ewhen\u003c/code\u003e, and \u003ccode\u003erepeat\u003c/code\u003e are optional:\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003elet temperature = 25\r\nlet sunny = true\r\n\r\nif temperature \u003e 20 and sunny {\r\n    print(\"Great day to play outside!\")\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e10.3 Beginner \u003ccode\u003erepeat\u003c/code\u003e Loop \u0026#x26; \u003ccode\u003ewhen\u003c/code\u003e Construct\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003erepeat N { ... }\u003c/code\u003e simplifies definite iteration without requiring loop counters:\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003erepeat 5 {\r\n    print(\"Hello from GPX!\")\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003ewhen\u003c/code\u003e offers a friendly alternative to \u003ccode\u003eswitch\u003c/code\u003e:\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003ewhen command {\r\n    case \"start\":\r\n        print(\"Starting engine\")\r\n        break\r\n    default:\r\n        print(\"Unknown command\")\r\n}\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e10.4 Variadic \u003ccode\u003eprint(...)\u003c/code\u003e\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003eSpace-separated output of any number of expressions across all types:\u003c/li\u003e\n\u003c/ul\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003eprint(\"Hero:\", name, \"Level:\", 10, \"Status:\", true)\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e10.5 2D Turtle \u0026#x26; Canvas Graphics Module (\u003ccode\u003e\u0026#x3C;draw.gpx\u003e\u003c/code\u003e)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode class=\"language-gpx\"\u003e#include \u0026#x3C;draw.gpx\u003e\r\n\r\ndraw_init(400, 400)\r\ndraw_clear(255, 255, 255)\r\ndraw_set_pen(255, 140, 0, 2)\r\ndraw_goto(200.0, 200.0)\r\n\r\nrepeat 5 {\r\n    draw_forward(100.0)\r\n    draw_right(144.0)\r\n}\r\n\r\ndraw_render_svg(\"star.svg\")\r\ndraw_render_ppm(\"star.ppm\")\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eFunctions include: \u003ccode\u003edraw_init\u003c/code\u003e, \u003ccode\u003edraw_clear\u003c/code\u003e, \u003ccode\u003edraw_set_pen\u003c/code\u003e, \u003ccode\u003edraw_pen_up\u003c/code\u003e, \u003ccode\u003edraw_pen_down\u003c/code\u003e, \u003ccode\u003edraw_forward\u003c/code\u003e, \u003ccode\u003edraw_backward\u003c/code\u003e, \u003ccode\u003edraw_left\u003c/code\u003e, \u003ccode\u003edraw_right\u003c/code\u003e, \u003ccode\u003edraw_goto\u003c/code\u003e, \u003ccode\u003edraw_get_x\u003c/code\u003e, \u003ccode\u003edraw_get_y\u003c/code\u003e, \u003ccode\u003edraw_get_angle\u003c/code\u003e, \u003ccode\u003edraw_line\u003c/code\u003e, \u003ccode\u003edraw_rect\u003c/code\u003e, \u003ccode\u003edraw_circle\u003c/code\u003e, \u003ccode\u003edraw_render_ppm\u003c/code\u003e, \u003ccode\u003edraw_render_svg\u003c/code\u003e.\u003c/p\u003e\n\u003ch3\u003e10.6 Language Server Protocol (\u003ccode\u003e--lsp\u003c/code\u003e)\u003c/h3\u003e\n\u003cp\u003eThe compiler provides a standard JSON-RPC 2.0 language server via:\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003egpx --lsp\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eProviding real-time diagnostics, autocompletion, and hover documentation to editors.\u003c/p\u003e\n"])</script><script>self.__next_f.push([1,"4:[\"$\",\"article\",null,{\"className\":\"prose-custom\",\"children\":[[\"$\",\"header\",null,{\"className\":\"mb-8 border-b border-[var(--border)] pb-6\",\"children\":[\"$undefined\",[\"$\",\"h1\",null,{\"className\":\"mb-4 font-display text-3xl font-bold text-[var(--text-main)] sm:text-4xl\",\"children\":\"Language Specification\"}],\"$undefined\"]}],[\"$\",\"$Lc\",null,{\"html\":\"$d\",\"headings\":[{\"level\":2,\"text\":\"1. Overview \u0026 Design Goals\",\"slug\":\"1-overview-design-goals\"},{\"level\":3,\"text\":\"Core Goals\",\"slug\":\"core-goals\"},{\"level\":2,\"text\":\"2. Lexical Structure\",\"slug\":\"2-lexical-structure\"},{\"level\":3,\"text\":\"2.1 Source Encoding \u0026 Whitespace\",\"slug\":\"21-source-encoding-whitespace\"},{\"level\":3,\"text\":\"2.2 Comments\",\"slug\":\"22-comments\"},{\"level\":3,\"text\":\"2.3 Keywords\",\"slug\":\"23-keywords\"},{\"level\":3,\"text\":\"2.4 Identifiers\",\"slug\":\"24-identifiers\"},{\"level\":3,\"text\":\"2.5 Literals\",\"slug\":\"25-literals\"},{\"level\":3,\"text\":\"2.6 Escape Sequences\",\"slug\":\"26-escape-sequences\"},{\"level\":3,\"text\":\"2.7 Operators \u0026 Delimiters\",\"slug\":\"27-operators-delimiters\"},{\"level\":2,\"text\":\"3. Type System\",\"slug\":\"3-type-system\"},{\"level\":3,\"text\":\"3.1 Legacy Primitive Types\",\"slug\":\"31-legacy-primitive-types\"},{\"level\":3,\"text\":\"3.2 Type Conversions \u0026 Numeric Promotion\",\"slug\":\"32-type-conversions-numeric-promotion\"},{\"level\":3,\"text\":\"3.3 Compound Types: Structures \u0026 Unions\",\"slug\":\"33-compound-types-structures-unions\"},{\"level\":3,\"text\":\"3.4 Pointers \u0026 Memory Indirection\",\"slug\":\"34-pointers-memory-indirection\"},{\"level\":3,\"text\":\"3.5 Functions, Pass-by-Reference \u0026 Recursion\",\"slug\":\"35-functions-pass-by-reference-recursion\"},{\"level\":3,\"text\":\"3.6 Fixed-Size Arrays \u0026 Indexing\",\"slug\":\"36-fixed-size-arrays-indexing\"},{\"level\":3,\"text\":\"3.7 First-Class Strings \u0026 String Library Header (`\u003cstring.gpx\u003e`)\",\"slug\":\"37-first-class-strings-string-library-header-stringgpx\"},{\"level\":3,\"text\":\"3.8 Dynamic Memory Management \u0026 Memory Library Header (`\u003cmemory.gpx\u003e`)\",\"slug\":\"38-dynamic-memory-management-memory-library-header-memorygpx\"},{\"level\":2,\"text\":\"4. Formal Grammar (EBNF)\",\"slug\":\"4-formal-grammar-ebnf\"},{\"level\":2,\"text\":\"5. Scoping \u0026 Semantic Rules\",\"slug\":\"5-scoping-semantic-rules\"},{\"level\":2,\"text\":\"6. Architecture \u0026 Multi-Backend Code Generation\",\"slug\":\"6-architecture-multi-backend-code-generation\"},{\"level\":3,\"text\":\"6.1 The Intermediate Representation (IR)\",\"slug\":\"61-the-intermediate-representation-ir\"},{\"level\":3,\"text\":\"6.2 Target Backends \u0026 ABI Conventions\",\"slug\":\"62-target-backends-abi-conventions\"},{\"level\":3,\"text\":\"6.3 Memory \u0026 Execution Model\",\"slug\":\"63-memory-execution-model\"},{\"level\":2,\"text\":\"7. Example Programs\",\"slug\":\"7-example-programs\"},{\"level\":3,\"text\":\"7.1 Arithmetic \u0026 Variables\",\"slug\":\"71-arithmetic-variables\"},{\"level\":3,\"text\":\"7.2 Functions \u0026 Recursion (Fibonacci)\",\"slug\":\"72-functions-recursion-fibonacci\"},{\"level\":3,\"text\":\"7.3 Iteration (While Loop)\",\"slug\":\"73-iteration-while-loop\"},{\"level\":3,\"text\":\"7.4 Floating-Point, Escape Sequences \u0026 Format Specifiers\",\"slug\":\"74-floating-point-escape-sequences-format-specifiers\"},{\"level\":3,\"text\":\"7.5 Structures, Unions \u0026 Advanced Loops\",\"slug\":\"75-structures-unions-advanced-loops\"},{\"level\":2,\"text\":\"9. Systems Programming, Constants, Enums \u0026 Math Library (v0.8.0)\",\"slug\":\"9-systems-programming-constants-enums-math-library-v080\"},{\"level\":3,\"text\":\"9.1 Bitwise Operators\",\"slug\":\"91-bitwise-operators\"},{\"level\":3,\"text\":\"9.2 Compile-Time Constants (`const`)\",\"slug\":\"92-compile-time-constants-const\"},{\"level\":3,\"text\":\"9.3 Enumerations (`enum`)\",\"slug\":\"93-enumerations-enum\"},{\"level\":3,\"text\":\"9.4 Multi-Branch Control Flow (`switch`)\",\"slug\":\"94-multi-branch-control-flow-switch\"},{\"level\":3,\"text\":\"9.5 Standard Mathematics Library (`\u003cmath.gpx\u003e`)\",\"slug\":\"95-standard-mathematics-library-mathgpx\"},{\"level\":2,\"text\":\"10. Beginner-Friendly / Dual-Audience Syntax \u0026 2D Turtle Graphics (v0.9.0)\",\"slug\":\"10-beginner-friendly-dual-audience-syntax-2d-turtle-graphics-v090\"},{\"level\":3,\"text\":\"10.1 Automatic Semicolon Insertion (ASI) \u0026 Scripting\",\"slug\":\"101-automatic-semicolon-insertion-asi-scripting\"},{\"level\":3,\"text\":\"10.2 Logical Keywords \u0026 Parenthesis-Free Control Flow\",\"slug\":\"102-logical-keywords-parenthesis-free-control-flow\"},{\"level\":3,\"text\":\"10.3 Beginner `repeat` Loop \u0026 `when` Construct\",\"slug\":\"103-beginner-repeat-loop-when-construct\"},{\"level\":3,\"text\":\"10.4 Variadic `print(...)`\",\"slug\":\"104-variadic-print\"},{\"level\":3,\"text\":\"10.5 2D Turtle \u0026 Canvas Graphics Module (`\u003cdraw.gpx\u003e`)\",\"slug\":\"105-2d-turtle-canvas-graphics-module-drawgpx\"},{\"level\":3,\"text\":\"10.6 Language Server Protocol (`--lsp`)\",\"slug\":\"106-language-server-protocol-lsp\"}]}],[\"$\",\"nav\",null,{\"className\":\"mt-12 flex items-center justify-between border-t border-[var(--border)] pt-8\",\"aria-label\":\"Documentation navigation\",\"children\":[[\"$\",\"$Le\",null,{\"href\":\"/docs/tutorial/\",\"className\":\"group flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]\",\"children\":[[\"$\",\"svg\",null,{\"className\":\"h-4 w-4 transition-transform group-hover:-translate-x-1\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"viewBox\":\"0 0 24 24\",\"children\":[\"$\",\"path\",null,{\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"strokeWidth\":2,\"d\":\"M15 19l-7-7 7-7\"}]}],[\"$\",\"span\",null,{\"children\":\"Previous\"}],[\"$\",\"span\",null,{\"className\":\"text-[var(--text-muted)]\",\"children\":\"Tutorial\"}]]}],[\"$\",\"$Le\",null,{\"href\":\"/docs/stdlib/\",\"className\":\"group flex items-center gap-2 text-right text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]\",\"children\":[[\"$\",\"span\",null,{\"children\":\"Next\"}],[\"$\",\"span\",null,{\"className\":\"text-[var(--text-muted)]\",\"children\":\"Standard Library\"}],[\"$\",\"svg\",null,{\"className\":\"h-4 w-4 transition-transform group-hover:translate-x-1\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"viewBox\":\"0 0 24 24\",\"children\":[\"$\",\"path\",null,{\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\",\"strokeWidth\":2,\"d\":\"M9 5l7 7-7 7\"}]}]]}]]}]]}]\n"])</script><script>self.__next_f.push([1,"9:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1, maximum-scale=5\"}],[\"$\",\"meta\",\"1\",{\"name\":\"theme-color\",\"content\":\"#08080d\"}],[\"$\",\"meta\",\"2\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"3\",{\"children\":\"Language Specification | GPX\"}],[\"$\",\"meta\",\"4\",{\"name\":\"description\",\"content\":\"Learn about Language Specification in GPX\"}],[\"$\",\"link\",\"5\",{\"rel\":\"author\",\"href\":\"https://github.com/nishit0072e\"}],[\"$\",\"meta\",\"6\",{\"name\":\"author\",\"content\":\"Nishit\"}],[\"$\",\"meta\",\"7\",{\"name\":\"keywords\",\"content\":\"GPX,programming language,systems programming,compiler,RISC-V,WebAssembly,TAC IR\"}],[\"$\",\"meta\",\"8\",{\"name\":\"creator\",\"content\":\"Nishit (@nishit0072e)\"}],[\"$\",\"meta\",\"9\",{\"name\":\"publisher\",\"content\":\"GPX Language\"}],[\"$\",\"meta\",\"10\",{\"name\":\"robots\",\"content\":\"index, follow\"}],[\"$\",\"meta\",\"11\",{\"property\":\"og:title\",\"content\":\"Language Specification\"}],[\"$\",\"meta\",\"12\",{\"property\":\"og:description\",\"content\":\"Learn about Language Specification in GPX\"}],[\"$\",\"meta\",\"13\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"14\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:title\",\"content\":\"GPX — Guided Programming eXperience\"}],[\"$\",\"meta\",\"16\",{\"name\":\"twitter:description\",\"content\":\"Open-source, multi-backend systems language with bare-metal speed, transparent TAC IR, and time-travel debugging.\"}],[\"$\",\"link\",\"17\",{\"rel\":\"shortcut icon\",\"href\":\"/icon.svg\"}],[\"$\",\"link\",\"18\",{\"rel\":\"icon\",\"href\":\"/icon.svg\"}]]\n3:null\n"])</script></body></html>

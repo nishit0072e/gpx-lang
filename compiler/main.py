@@ -109,6 +109,28 @@ def main():
             code = PackageManager.build(curr, release="--release" in args)
             sys.exit(code)
         elif sub == "run":
+            package_json = curr / "package.json"
+            if package_json.is_file():
+                try:
+                    import json as _json
+                    meta = _json.loads(package_json.read_text(encoding="utf-8"))
+                except Exception:
+                    meta = {}
+                if meta.get("name") == "gpx-docs":
+                    from compiler.doc_engine import GPXDocEngine
+                    repo_root = Path(__file__).resolve().parent.parent
+                    port = 8080
+                    if "--port" in args:
+                        idx = args.index("--port")
+                        if idx + 1 < len(args):
+                            port = int(args[idx + 1])
+                    sys.exit(GPXDocEngine.serve_react_docs(
+                        repo_root,
+                        project_dir=curr,
+                        port=port,
+                        open_browser="--no-open" not in args,
+                        force="--rebuild" in args,
+                    ))
             code = PackageManager.run(curr, run_args=args)
             sys.exit(code)
         elif sub == "test":
@@ -164,26 +186,35 @@ def main():
             print("Options:")
             print("  (no args)             Display standard library and guide catalog")
             print("  <query>               Search documentation for matching symbols/APIs")
-            print("  --serve [--port N]    Launch zero-dependency local offline web server")
-            print("  --build [-o <dir>]    Generate standalone offline HTML/CSS/JS portal")
+            print("  --serve [--port N]    Serve the React docs offline (builds once, opens browser)")
+            print("  --build [-o <dir>]    Build the static docs site into docs-site/out")
+            print("  --rebuild             Force a rebuild before serving")
+            print("  --no-open             Do not open the browser automatically")
+            print("  --port N              Use a specific port (default: 8080)")
             sys.exit(0)
 
-        if "--serve" in args:
-            port = 8080
-            if "--port" in args:
-                idx = args.index("--port")
-                if idx + 1 < len(args):
-                    port = int(args[idx + 1])
-            GPXDocEngine.serve(docs_dir, port=port)
-            sys.exit(0)
+        port = 8080
+        if "--port" in args:
+            idx = args.index("--port")
+            if idx + 1 < len(args):
+                port = int(args[idx + 1])
+
+        if "--serve" in args or "-s" in args:
+            exit_code = GPXDocEngine.serve_react_docs(
+                repo_root,
+                project_dir=Path.cwd(),
+                port=port,
+                open_browser="--no-open" not in args,
+                force="--rebuild" in args,
+            )
+            sys.exit(exit_code)
         elif "--build" in args:
-            out_d = docs_dir
+            out_d = None
             if "-o" in args:
                 idx = args.index("-o")
                 if idx + 1 < len(args):
                     out_d = Path(args[idx + 1])
-            GPXDocEngine.generate_html_bundle(out_d)
-            sys.exit(0)
+            sys.exit(GPXDocEngine.build_docs_bundle(repo_root, output_dir=out_d))
         else:
             query = args[0] if args and not args[0].startswith("-") else None
             GPXDocEngine.search_terminal(query)

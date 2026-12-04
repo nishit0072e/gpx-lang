@@ -1,0 +1,315 @@
+3:I[4707,[],""]
+5:I[6423,[],""]
+6:I[6822,["972","static/chunks/972-33c9121644c2fd61.js","137","static/chunks/137-4182035b38e72492.js","984","static/chunks/984-bf74515e0f165889.js","62","static/chunks/62-f1283877d9375a3e.js","998","static/chunks/app/docs/layout-c73c69472f8c5e4f.js"],"default",1]
+4:["slug","cli-guide","c"]
+0:["iy3Apf6XyvomOYx_ETgtw",[[["",{"children":["docs",{"children":[["slug","cli-guide","c"],{"children":["__PAGE__?{\"slug\":[\"cli-guide\"]}",{}]}]}]},"$undefined","$undefined",true],["",{"children":["docs",{"children":[["slug","cli-guide","c"],{"children":["__PAGE__",{},[["$L1","$L2",null],null],null]},[null,["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children","docs","children","$4","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","notFoundStyles":"$undefined"}]],null]},[[null,["$","$L6",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children","docs","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","notFoundStyles":"$undefined"}],"params":{}}]],null],null]},[[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/b6924b53eaf815c8.css","precedence":"next","crossOrigin":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(() => {\n  try {\n    const saved = localStorage.getItem('theme');\n    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;\n    const theme = saved || (prefersDark ? 'dark' : 'light');\n    document.documentElement.classList.toggle('light', theme === 'light');\n  } catch (e) {}\n})();"}}]}],["$","body",null,{"className":"min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] antialiased","children":["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":"404"}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],"notFoundStyles":[]}]}]]}]],null],null],["$L7",null]]]]
+8:I[7859,["972","static/chunks/972-33c9121644c2fd61.js","137","static/chunks/137-4182035b38e72492.js","687","static/chunks/app/docs/%5B...slug%5D/page-63862da3aec35eaf.js"],"DocContent"]
+a:I[2972,["972","static/chunks/972-33c9121644c2fd61.js","137","static/chunks/137-4182035b38e72492.js","687","static/chunks/app/docs/%5B...slug%5D/page-63862da3aec35eaf.js"],""]
+9:T3005,<p>This document describes the complete Command Line Interface (CLI) for the GPX compiler, including direct execution, debugging, pipeline inspection, and target code generation.</p>
+<hr>
+<h2>Command Syntax Overview</h2>
+<pre><code class="language-bash">gpx &#x3C;source_file.gpx> [options]
+</code></pre>
+<p>Or using the Python module directly:</p>
+<pre><code class="language-bash">python -m compiler.main &#x3C;source_file.gpx> [options]
+</code></pre>
+<hr>
+<h2>1. Quick Reference Table</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Flag / Command</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Package Manager</strong></td>
+<td align="left"><code>gpx pkg init / new</code></td>
+<td align="left">Initializes project scaffolding with <code>gpx.toml</code>, <code>src/main.gpx</code>, <code>tests/</code></td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx pkg add / remove</code></td>
+<td align="left">Manages project dependencies</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx pkg build / run / test</code></td>
+<td align="left">Project-aware compilation, execution, and test discovery</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx pkg pack</code></td>
+<td align="left">Packages project into a portable <code>.gpxpkg</code> distribution bundle</td>
+</tr>
+<tr>
+<td align="left"><strong>Tooling &#x26; Docs</strong></td>
+<td align="left"><code>gpx doc [symbol]</code></td>
+<td align="left">Interactive terminal standard library reference search</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx doc --serve</code></td>
+<td align="left">Launches local zero-dependency offline web server and browser portal</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx doc --build</code></td>
+<td align="left">Exports self-contained offline documentation site (<code>docs/offline/</code>)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx fmt &#x3C;file></code></td>
+<td align="left">Canonical source code formatting (indentation, operator spacing)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>gpx lint &#x3C;file></code></td>
+<td align="left">Static code diagnostics (unused variables, unreachable code, style)</td>
+</tr>
+<tr>
+<td align="left"><strong>Execution</strong></td>
+<td align="left"><code>--run</code></td>
+<td align="left">Directly executes the program in the internal IR VM without creating any disk files</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--repl</code></td>
+<td align="left">Launches the interactive GPX Read-Eval-Print Loop shell (see <a href="repl-guide.md">repl-guide.md</a>)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--tutorial</code></td>
+<td align="left">Launches the interactive Story &#x26; Adventure Tutorial Mode (<code>gpx tutorial</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Debugging</strong></td>
+<td align="left"><code>--step</code> / <code>--debugger</code></td>
+<td align="left">Launches the Real-Time Memory &#x26; Instruction Step Debugger with time-travel rewind</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--dap</code></td>
+<td align="left">Launches the headless Debug Adapter Protocol (DAP) server for IDEs</td>
+</tr>
+<tr>
+<td align="left"><strong>Inspection</strong></td>
+<td align="left"><code>--inspect</code></td>
+<td align="left">Runs the full pipeline and displays tokens, AST, raw IR, optimized IR, C code, and RISC-V assembly</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--tokens</code></td>
+<td align="left">Prints lexical token stream and exits</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--ast</code></td>
+<td align="left">Prints the parsed Abstract Syntax Tree (AST) hierarchy and exits</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--check</code></td>
+<td align="left">Performs semantic analysis and type checking without compiling</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--ir</code></td>
+<td align="left">Prints the Three-Address Code (TAC) intermediate representation</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--opt</code></td>
+<td align="left">Applies constant folding, algebraic simplifications, and dead-code elimination</td>
+</tr>
+<tr>
+<td align="left"><strong>Code Generation</strong></td>
+<td align="left"><code>-o &#x3C;filename.exe></code></td>
+<td align="left">Compiles directly to a native binary using GCC (<strong>no temporary C files left on disk</strong>)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--save-c</code></td>
+<td align="left">Preserves the intermediate <code>.c</code> source file alongside the <code>.exe</code> binary</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--emit-c</code></td>
+<td align="left">Prints the transpiled C99 code directly to stdout</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>-o &#x3C;filename.c></code></td>
+<td align="left">Saves the transpiled C99 code to a file</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--target riscv</code></td>
+<td align="left">Selects the RISC-V RV32I assembly backend</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--emit-asm</code></td>
+<td align="left">Prints RISC-V assembly directly to stdout</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>-o &#x3C;filename.s></code></td>
+<td align="left">Saves RISC-V assembly to a file</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--target wasm</code></td>
+<td align="left">Compiles to pure W3C binary WebAssembly (<code>.wasm</code>) without external tools</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--target wat</code></td>
+<td align="left">Compiles to WebAssembly Text format (<code>.wat</code>)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--emit-wat</code></td>
+<td align="left">Prints generated WebAssembly Text directly to stdout</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>--emit-wasm</code></td>
+<td align="left">Emits binary WebAssembly (<code>.wasm</code>)</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left"><code>-o &#x3C;filename.wasm></code></td>
+<td align="left">Saves binary WebAssembly module to a file</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Execution Modes</h2>
+<h3>2.1 Direct VM Execution (<code>--run</code>)</h3>
+<p>Executes the code immediately inside the target-agnostic Three-Address Code Virtual Machine. No intermediate files or external compilers (<code>gcc</code>) are required.</p>
+<pre><code class="language-powershell">gpx examples/03_fibonacci.gpx --run
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[Program returned: 6765]
+</code></pre>
+<h3>2.2 Native Binary Compilation (<code>-o &#x3C;name>.exe</code>)</h3>
+<p>Translates GPX to C99 and compiles it into a high-performance native Windows executable (<code>.exe</code>) via <code>gcc</code>.</p>
+<blockquote>
+<p>[!NOTE]
+By default, intermediate C files are automatically cleaned up in memory/temp storage so your directories remain tidy.</p>
+</blockquote>
+<pre><code class="language-powershell"># Compile to native binary
+gpx examples/03_fibonacci.gpx -o fib.exe
+
+# Run the native binary
+.\fib.exe
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-text">[OK] Native binary compiled successfully -> fib.exe
+6765
+</code></pre>
+<h3>2.3 Preserving Generated C Code (<code>--save-c</code> or <code>--emit-c</code>)</h3>
+<p>If you want to view, inspect, or keep the generated C code, use either <code>--save-c</code>, <code>--emit-c</code>, or output to <code>.c</code>:</p>
+<pre><code class="language-powershell"># Option A: Compile binary AND preserve the .c file
+gpx examples/03_fibonacci.gpx -o fib.exe --save-c
+
+# Option B: Print C code to terminal
+gpx examples/03_fibonacci.gpx --emit-c
+
+# Option C: Save only the C source file
+gpx examples/03_fibonacci.gpx -o fib.c
+</code></pre>
+<h3>2.4 WebAssembly (WASM &#x26; WAT) Target</h3>
+<p>GPX features a self-contained, pure-Python WebAssembly binary generator (<code>.wasm</code>) compliant with the W3C WebAssembly Core Specification. Zero external toolchains (<code>wat2wasm</code> or <code>emscripten</code>) are required!</p>
+<pre><code class="language-powershell"># Option A: Print WebAssembly Text Format (.wat) to stdout
+gpx examples/44_webassembly_demo.gpx --emit-wat
+
+# Option B: Compile directly to standalone WebAssembly binary (.wasm)
+gpx examples/44_webassembly_demo.gpx --target wasm -o demo.wasm
+
+# Option C: Execute directly inside Node.js runtime
+gpx examples/44_webassembly_demo.gpx --target wasm --run
+</code></pre>
+<hr>
+<h2>3. Debugging &#x26; Inspection Flags</h2>
+<h3>3.1 Complete Pipeline Inspection (<code>--inspect</code> or <code>--debug</code>)</h3>
+<p>Displays the transformation of your code across every single compiler stage in one consolidated view:</p>
+<pre><code class="language-powershell">gpx examples/01_arithmetic.gpx --inspect
+</code></pre>
+<p><strong>Stages Displayed:</strong></p>
+<ol>
+<li><strong>Stage 1 (Tokens):</strong> Scanned token stream with line &#x26; column locations.</li>
+<li><strong>Stage 2 (AST):</strong> Hierarchical abstract syntax tree showing precedence and expressions.</li>
+<li><strong>Stage 3 (Raw TAC IR):</strong> Linear 3-address code prior to optimization.</li>
+<li><strong>Stage 4 (Optimized TAC IR):</strong> IR after constant folding, algebraic simplification, and DCE.</li>
+<li><strong>Stage 5 (C Code):</strong> Generated C99 source.</li>
+<li><strong>Stage 6 (RISC-V Assembly):</strong> Generated bare-metal RV32I assembly.</li>
+<li><strong>Stage 7 (WebAssembly WAT):</strong> Generated WebAssembly Text format.</li>
+</ol>
+<h3>3.2 Individual Inspection Flags</h3>
+<h4>Inspect Tokens</h4>
+<pre><code class="language-powershell">gpx examples/01_arithmetic.gpx --tokens
+</code></pre>
+<h4>Inspect AST Hierarchy</h4>
+<pre><code class="language-powershell">gpx examples/02_control_flow.gpx --ast
+</code></pre>
+<h4>Run Semantic / Type Checking Only</h4>
+<pre><code class="language-powershell">gpx examples/03_fibonacci.gpx --check
+</code></pre>
+<h4>Inspect Raw vs Optimized IR</h4>
+<pre><code class="language-powershell"># Unoptimized IR
+gpx examples/01_arithmetic.gpx --ir
+
+# Optimized IR (constant folded)
+gpx examples/01_arithmetic.gpx --ir --opt
+</code></pre>
+<hr>
+<h2>4. Multi-File Module System &#x26; Namespaces</h2>
+<p>GPX provides a modern, zero-overhead module system allowing projects to scale across multiple files with complete symbol isolation:</p>
+<h3>Namespaced Imports</h3>
+<pre><code class="language-gpx">import "math_utils.gpx" as math;
+import "geometry.gpx" as geom;
+
+fn main() -> int {
+    let sum = math.add(10, 20);
+    let clamped = math::clamp(150, 0, 100);
+    let v = geom.Vector2D { x: 3.0, y: 4.0 };
+    print(v.length_squared());
+    return 0;
+}
+</code></pre>
+<h3>Selective Named Imports</h3>
+<pre><code class="language-gpx">from "math_utils.gpx" import multiply, abs_val as my_abs;
+import { Point, Vector2D } from "geometry.gpx";
+
+fn main() -> int {
+    let prod = multiply(6, 7);
+    return 0;
+}
+</code></pre>
+<h3>Key Highlights</h3>
+<ul>
+<li><strong>Zero Symbol Collisions:</strong> Top-level functions, structs, and variables are automatically namespaced.</li>
+<li><strong>Circular Import Protection:</strong> Clear diagnostic chain reporting if circular dependencies occur.</li>
+<li><strong>Multi-Backend Parity:</strong> Works seamlessly with direct VM execution (<code>--run</code>), native GCC binary generation (<code>-o</code>), and RISC-V codegen (<code>--target riscv</code>).</li>
+</ul>
+<hr>
+<h2>5. RISC-V Bare-Metal Target</h2>
+<p>GPX has built-in code generation for RISC-V (RV32I/RV32IM) architectures:</p>
+<pre><code class="language-powershell"># Print RISC-V assembly to terminal
+gpx examples/03_fibonacci.gpx --target riscv --emit
+
+# Save assembly to a .s file
+gpx examples/03_fibonacci.gpx --target riscv -o fib.s
+</code></pre>
+<hr>
+<h2>6. Testing &#x26; Verification</h2>
+<p>Run the automated test suite covering lexing, parsing, semantic checking, IR generation, VM execution, optimization, and code generation:</p>
+<pre><code class="language-powershell">python -m unittest discover tests
+</code></pre>
+2:["$","article",null,{"className":"prose-custom","children":[["$","header",null,{"className":"mb-8 border-b border-[var(--border)] pb-6","children":["$undefined",["$","h1",null,{"className":"mb-4 font-display text-3xl font-bold text-[var(--text-main)] sm:text-4xl","children":"CLI & Toolchain Guide"}],"$undefined"]}],["$","$L8",null,{"html":"$9","headings":[{"level":2,"text":"Command Syntax Overview","slug":"command-syntax-overview"},{"level":2,"text":"1. Quick Reference Table","slug":"1-quick-reference-table"},{"level":2,"text":"2. Execution Modes","slug":"2-execution-modes"},{"level":3,"text":"2.1 Direct VM Execution (`--run`)","slug":"21-direct-vm-execution-run"},{"level":3,"text":"2.2 Native Binary Compilation (`-o <name>.exe`)","slug":"22-native-binary-compilation-o-nameexe"},{"level":1,"text":"Compile to native binary","slug":"compile-to-native-binary"},{"level":1,"text":"Run the native binary","slug":"run-the-native-binary"},{"level":3,"text":"2.3 Preserving Generated C Code (`--save-c` or `--emit-c`)","slug":"23-preserving-generated-c-code-save-c-or-emit-c"},{"level":1,"text":"Option A: Compile binary AND preserve the .c file","slug":"option-a-compile-binary-and-preserve-the-c-file"},{"level":1,"text":"Option B: Print C code to terminal","slug":"option-b-print-c-code-to-terminal"},{"level":1,"text":"Option C: Save only the C source file","slug":"option-c-save-only-the-c-source-file"},{"level":3,"text":"2.4 WebAssembly (WASM & WAT) Target","slug":"24-webassembly-wasm-wat-target"},{"level":1,"text":"Option A: Print WebAssembly Text Format (.wat) to stdout","slug":"option-a-print-webassembly-text-format-wat-to-stdout"},{"level":1,"text":"Option B: Compile directly to standalone WebAssembly binary (.wasm)","slug":"option-b-compile-directly-to-standalone-webassembly-binary-wasm"},{"level":1,"text":"Option C: Execute directly inside Node.js runtime","slug":"option-c-execute-directly-inside-nodejs-runtime"},{"level":2,"text":"3. Debugging & Inspection Flags","slug":"3-debugging-inspection-flags"},{"level":3,"text":"3.1 Complete Pipeline Inspection (`--inspect` or `--debug`)","slug":"31-complete-pipeline-inspection-inspect-or-debug"},{"level":3,"text":"3.2 Individual Inspection Flags","slug":"32-individual-inspection-flags"},{"level":1,"text":"Unoptimized IR","slug":"unoptimized-ir"},{"level":1,"text":"Optimized IR (constant folded)","slug":"optimized-ir-constant-folded"},{"level":2,"text":"4. Multi-File Module System & Namespaces","slug":"4-multi-file-module-system-namespaces"},{"level":3,"text":"Namespaced Imports","slug":"namespaced-imports"},{"level":3,"text":"Selective Named Imports","slug":"selective-named-imports"},{"level":3,"text":"Key Highlights","slug":"key-highlights"},{"level":2,"text":"5. RISC-V Bare-Metal Target","slug":"5-risc-v-bare-metal-target"},{"level":1,"text":"Print RISC-V assembly to terminal","slug":"print-risc-v-assembly-to-terminal"},{"level":1,"text":"Save assembly to a .s file","slug":"save-assembly-to-a-s-file"},{"level":2,"text":"6. Testing & Verification","slug":"6-testing-verification"}]}],["$","nav",null,{"className":"mt-12 flex items-center justify-between border-t border-[var(--border)] pt-8","aria-label":"Documentation navigation","children":[["$","$La",null,{"href":"/docs/stdlib/","className":"group flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]","children":[["$","svg",null,{"className":"h-4 w-4 transition-transform group-hover:-translate-x-1","fill":"none","stroke":"currentColor","viewBox":"0 0 24 24","children":["$","path",null,{"strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":2,"d":"M15 19l-7-7 7-7"}]}],["$","span",null,{"children":"Previous"}],["$","span",null,{"className":"text-[var(--text-muted)]","children":"Standard Library"}]]}],["$","$La",null,{"href":"/docs/repl-guide/","className":"group flex items-center gap-2 text-right text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]","children":[["$","span",null,{"children":"Next"}],["$","span",null,{"className":"text-[var(--text-muted)]","children":"REPL & Debugger"}],["$","svg",null,{"className":"h-4 w-4 transition-transform group-hover:translate-x-1","fill":"none","stroke":"currentColor","viewBox":"0 0 24 24","children":["$","path",null,{"strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":2,"d":"M9 5l7 7-7 7"}]}]]}]]}]]}]
+7:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","1",{"name":"theme-color","content":"#08080d"}],["$","meta","2",{"charSet":"utf-8"}],["$","title","3",{"children":"CLI & Toolchain Guide | GPX"}],["$","meta","4",{"name":"description","content":"Learn about CLI & Toolchain Guide in GPX"}],["$","link","5",{"rel":"author","href":"https://github.com/nishit0072e"}],["$","meta","6",{"name":"author","content":"Nishit"}],["$","meta","7",{"name":"keywords","content":"GPX,programming language,systems programming,compiler,RISC-V,WebAssembly,TAC IR"}],["$","meta","8",{"name":"creator","content":"Nishit (@nishit0072e)"}],["$","meta","9",{"name":"publisher","content":"GPX Language"}],["$","meta","10",{"name":"robots","content":"index, follow"}],["$","meta","11",{"property":"og:title","content":"CLI & Toolchain Guide"}],["$","meta","12",{"property":"og:description","content":"Learn about CLI & Toolchain Guide in GPX"}],["$","meta","13",{"property":"og:type","content":"article"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"GPX — Guided Programming eXperience"}],["$","meta","16",{"name":"twitter:description","content":"Open-source, multi-backend systems language with bare-metal speed, transparent TAC IR, and time-travel debugging."}],["$","link","17",{"rel":"shortcut icon","href":"/icon.svg"}],["$","link","18",{"rel":"icon","href":"/icon.svg"}]]
+1:null

@@ -1,0 +1,44 @@
+// ============================================================================
+// GPX Example 50: Turtle Flower
+// Twelve overlapping circular petals grow from the center. Each petal is made
+// with a small turtle loop, so the whole flower is pure turtle geometry.
+//
+// Output:
+//   turtle_flower.svg
+// ============================================================================
+
+#include <draw.gpx>
+
+fn main() -> int {
+    draw_init(600, 600);
+    draw_clear(10, 12, 22);
+
+    draw_set_pen(10, 12, 22, 1);
+    draw_rect(0, 0, 600, 600, 1);
+
+    let colors_r: [int; 6] = [255, 255, 80, 60, 40, 180];
+    let colors_g: [int; 6] = [80, 180, 220, 200, 100, 50];
+    let colors_b: [int; 6] = [80, 0, 80, 100, 255, 255];
+
+    for petal in 0..12 {
+        let idx: int = petal % 6;
+        draw_set_pen(colors_r[idx], colors_g[idx], colors_b[idx], 2);
+
+        draw_pen_up();
+        draw_goto(300.0, 300.0);
+        draw_pen_down();
+        draw_right((petal as double) * 30.0);
+
+        repeat 36 {
+            draw_forward(9.0 + (petal as double) * 1.0);
+            draw_right(10.0);
+        }
+    }
+
+    draw_set_pen(255, 210, 70, 3);
+    draw_circle(300, 300, 32, 1);
+
+    draw_render_svg("turtle_flower.svg");
+    print("Turtle flower exported to turtle_flower.svg");
+    return 0;
+}

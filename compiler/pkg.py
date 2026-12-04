@@ -295,6 +295,102 @@ fn main(): int {
     }
 
     @classmethod
+    def _find_docs_bundle(cls) -> Optional[Path]:
+        """Locate a prebuilt static documentation site to embed in new projects."""
+        repo_root = Path(__file__).resolve().parent.parent
+        candidates = [
+            repo_root / "docs-site" / "out",
+            Path(__file__).resolve().parent / "docs_static",
+        ]
+        for candidate in candidates:
+            if (candidate / "index.html").is_file() and (candidate / "_next").is_dir():
+                return candidate
+        return None
+
+    @classmethod
+    def _bundle_docs(cls, target_dir: Path) -> bool:
+        """Copy the prebuilt docs site and write GettingStarted.txt."""
+        docs_src = cls._find_docs_bundle()
+        if docs_src is None:
+            print("[WARN] Prebuilt documentation not found; skipping docs bundle.")
+            print("       Run `gpx doc --build` in the GPX source checkout first.")
+            return False
+
+        docs_dest = target_dir / "docs"
+        try:
+            shutil.copytree(docs_src, docs_dest, dirs_exist_ok=True)
+        except OSError as exc:
+            print(f"[WARN] Could not copy documentation bundle: {exc}")
+            return False
+
+        guide = target_dir / "GettingStarted.txt"
+        guide.write_text("""GPX OFFLINE DOCUMENTATION
+=========================
+
+This project includes a complete, prebuilt copy of the GPX documentation site
+in the "docs" folder. It is plain static HTML/CSS/JS: nothing is compiled when
+you open it, and Node.js/npm are NOT required to read the docs.
+
+OPEN THE DOCUMENTATION
+----------------------
+From this project folder run:
+
+    gpx doc --serve
+
+The command starts a local server and opens the docs in your browser
+(usually http://127.0.0.1:8080/). The site is served from ./docs exactly as-is,
+so it starts instantly and works fully offline.
+
+Useful options:
+
+    gpx doc --serve --port 8090     Use another port
+    gpx doc --serve --no-open       Do not open the browser automatically
+
+MANUAL SERVER (no gpx command needed)
+-------------------------------------
+    python -m http.server 8080 --directory docs
+
+Then open http://127.0.0.1:8080/ in your browser.
+
+Do NOT open docs/index.html directly with file:// - a local HTTP server is
+required for correct routing and assets.
+
+WHY IT DOES NOT RECOMPILE
+-------------------------
+The React documentation site was compiled once into static files. `gpx new`
+copies that finished build into this project, so every `gpx doc --serve`
+reuses it immediately instead of running npm/Next.js again.
+
+UPDATING OR REGENERATING THE DOCS
+---------------------------------
+Full GPX source checkout only:
+
+    gpx doc --build        Build docs-site/out once
+    gpx doc --serve        Serve the existing build (auto-rebuild if stale)
+    gpx doc --rebuild      Force a rebuild before serving
+
+The docs are generated from docs/*.md, CONTRIBUTING.md, and the React site in
+docs-site/.
+
+WHAT IS INSIDE docs/
+--------------------
+index.html              Landing page
+docs/.../index.html     Reference pages (getting started, spec, stdlib, CLI...)
+_next/                  Compiled CSS, JavaScript, fonts, and the 3D hero
+search-index.json       Offline search index used by the site search (Ctrl+K)
+
+STATIC EXPORT NOTES
+-------------------
+- The site uses trailing slashes, so URLs look like /docs/language-spec/.
+- All fonts are bundled locally; no CDN or internet connection is used.
+- Search (Ctrl+K or /) reads search-index.json from the same server.
+""", encoding="utf-8")
+
+        print(f"[OK] Bundled offline documentation -> {docs_dest}")
+        print(f"[OK] Wrote documentation guide -> {guide.name}")
+        return True
+
+    @classmethod
     def init(cls, target_dir: Path, name: Optional[str] = None, template: str = "cli", use_toml: bool = True) -> GPXProjectManifest:
         target_dir.mkdir(parents=True, exist_ok=True)
         proj_name = name or target_dir.name or "gpx_app"
@@ -351,12 +447,14 @@ A `{template_key}` application built with **GPX (Guided Programming eXperience)*
 - **Build**: `gpx pkg build`
 - **Run**: `gpx pkg run`
 - **Test**: `gpx pkg test`
-- **Docs**: `gpx doc --serve`
+- **Docs**: `gpx doc --serve` (see `GettingStarted.txt`)
 """, encoding="utf-8")
 
         gitignore = target_dir / ".gitignore"
         if not gitignore.exists():
             gitignore.write_text("bin/\ngpx_modules/\n*.exe\n*.bin\n*.wasm\n", encoding="utf-8")
+
+        cls._bundle_docs(target_dir)
 
         print(f"[OK] Initialized GPX {template_key} project '{proj_name}' in {target_dir.resolve()}")
         return manifest
