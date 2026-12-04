@@ -6,10 +6,11 @@
 
 <p align="center">
   <b>Open-Source, Multi-Backend Systems Language with Bare-Metal Speed, Transparent TAC IR &amp; Time-Travel Debugging</b><br>
-  <i>Created by <b><a href="https://github.com/nishit0072e">Nishit (@nishit0072e)</a></b></i>
+  <i>Created by <b><a href="https://github.com/nishit0072e">Nishit (@nishit0072e)</a></b> • Official Site &amp; Docs: <a href="https://gpx-lang.vercel.app/">https://gpx-lang.vercel.app/</a></i>
 </p>
 
 <p align="center">
+  <a href="https://gpx-lang.vercel.app/"><img src="https://img.shields.io/badge/WEBSITE_%26_DOCS-GPX--LANG.VERCEL.APP-00f2fe?logo=vercel&logoColor=white&style=for-the-badge" alt="Live Documentation"></a>
   <a href="https://github.com/nishit0072e/gpx-lang/releases"><img src="https://img.shields.io/github/v/release/nishit0072e/gpx-lang?color=7928ca&label=RELEASE&logo=github&style=for-the-badge" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-10b981.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://github.com/nishit0072e/gpx-lang/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nishit0072e/gpx-lang/ci.yml?branch=master&label=CI%20TESTS&logo=github&style=for-the-badge&color=059669" alt="CI Tests"></a>
@@ -24,6 +25,7 @@
 </p>
 
 <p align="center">
+  <a href="https://gpx-lang.vercel.app/"><img src="https://img.shields.io/badge/🌐_Live_Docs_&_Portal-0ea5e9?style=for-the-badge" alt="Live Website & Docs"></a>
   <a href="https://github.com/nishit0072e/gpx-lang/releases/latest"><img src="https://img.shields.io/badge/⬇%20Download_Latest-0072ff?style=for-the-badge" alt="Download Latest"></a>
   <a href="docs/TUTORIAL.md"><img src="https://img.shields.io/badge/📖_10_Min_Tutorial-7928ca?style=for-the-badge" alt="10 Min Tutorial"></a>
   <a href="https://github.com/nishit0072e/gpx-lang/issues/new"><img src="https://img.shields.io/badge/🐛_Report_Issue-dc2626?style=for-the-badge" alt="Report Issue"></a>
@@ -37,38 +39,38 @@
 <table>
   <tr>
     <td width="50%" valign="top">
+      <h3>🌐 Official Website &amp; Interactive Docs</h3>
+      <p>Browse full interactive documentation, architecture explorer, and stdlib guides online — also bundled offline via <code>gpx doc --serve</code>.</p>
+      <a href="https://gpx-lang.vercel.app/"><img src="https://img.shields.io/badge/Open_Docs_Portal_→-0ea5e9?logo=vercel&logoColor=white&style=for-the-badge" alt="Live Docs Portal"></a>
+    </td>
+    <td width="50%" valign="top">
       <h3>⚡ 60-Second Quickstart</h3>
       <p>Write and execute your first GPX program in the built-in Virtual Machine or compile straight to a native binary.</p>
       <a href="#-60-second-quickstart"><img src="https://img.shields.io/badge/Start_Coding_→-0284c7?style=for-the-badge" alt="Quickstart"></a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>📘 10-Minute Interactive Tutorial</h3>
       <p>Learn GPX variables, loops, OOP structs, operator overloading, standard libraries, and step debugging step-by-step.</p>
       <a href="docs/TUTORIAL.md"><img src="https://img.shields.io/badge/Read_Tutorial_→-7928ca?style=for-the-badge" alt="Read Tutorial"></a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>🛠️ CLI, Tooling &amp; Package Manager</h3>
       <p>Project scaffolding (<code>gpx new</code>), formatter (<code>gpx fmt</code>), static linter (<code>gpx lint</code>), and offline docs (<code>gpx doc --serve</code>).</p>
       <a href="docs/cli-guide.md"><img src="https://img.shields.io/badge/CLI_Reference_→-059669?style=for-the-badge" alt="CLI Guide"></a>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>🔬 Time-Travel Debugger &amp; REPL</h3>
       <p>Inspect tokens, AST, TAC IR, heap memory, and live RISC-V RV32IM register maps before flashing hardware.</p>
       <a href="docs/repl-guide.md"><img src="https://img.shields.io/badge/Debugger_Guide_→-d97706?style=for-the-badge" alt="REPL & Debugger"></a>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>🧩 VS Code &amp; Antigravity Extension</h3>
       <p>Syntax highlighting, code snippets, integrated LSP diagnostics, and native DAP step debugging out of the box.</p>
       <a href="editors/vscode/README.md"><img src="https://img.shields.io/badge/Get_IDE_Plugin_→-2563eb?style=for-the-badge" alt="IDE Extension"></a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📚 Language Spec &amp; Benchmarks</h3>
-      <p>Full EBNF grammar, memory model, LaTeX specification PDF, and direct comparison against C, Rust, Go, and Zig.</p>
-      <a href="docs/language-spec.md"><img src="https://img.shields.io/badge/Explore_Specs_→-db2777?style=for-the-badge" alt="Language Spec"></a>
     </td>
   </tr>
 </table>
@@ -102,7 +104,7 @@ cd my_app && gpx pkg run
 gpx
 ```
 
-> 📖 **New to GPX?** Follow the complete [10-Minute Beginner Tutorial](docs/TUTORIAL.md) or browse the [48+ runnable examples](examples/).
+> 📖 **New to GPX?** Visit the [live interactive documentation site](https://gpx-lang.vercel.app/), follow the [10-Minute Beginner Tutorial](docs/TUTORIAL.md), or browse the [53+ runnable examples](examples/).
 
 ---
 
@@ -276,17 +278,19 @@ gpx-lang/
 │   ├── repl.py & tutorial.py  # Persistent-history REPL & interactive adventure mode
 │   ├── lsp.py & dap.py        # Language Server Protocol & Debug Adapter Protocol
 │   ├── backends/              # Native C, RISC-V RV32IM, and WebAssembly (WASM/WAT)
+│   ├── docs_static/           # Bundled prebuilt offline React docs served by `gpx doc`
 │   └── include/               # Bundled standard library headers for package installs
 ├── docs/
 │   ├── TUTORIAL.md            # Hands-on 10-minute beginner tutorial
-│   ├── offline/index.html     # Standalone offline web documentation portal
+│   ├── offline/index.html     # Standalone single-file offline documentation portal
 │   ├── gpx-specification.tex  # Formal LaTeX language & architecture manual
 │   ├── language-spec.md       # EBNF grammar, type system & memory model
 │   ├── cli-guide.md           # Full CLI flags & toolchain reference
 │   ├── repl-guide.md          # Interactive shell & debugger reference
 │   └── language-comparison.md # Architectural comparison vs C, Rust, Go & Zig
+├── docs-site/                 # Next.js / React interactive documentation & portal source
 ├── editors/vscode/            # Official VS Code & Antigravity extension source + VSIX
-├── examples/                  # 48+ curated programs (syntax, DSA, OOP, audio, WASM)
+├── examples/                  # 53+ curated programs (syntax, DSA, OOP, audio, turtle, WASM)
 ├── include/                   # Standard library headers (io, fs, json, datetime, math, etc.)
 ├── tests/                     # 239 unit & integration tests across compiler subsystems
 ├── CONTRIBUTING.md            # Development setup, style rules & PR guidelines
@@ -299,6 +303,7 @@ gpx-lang/
 
 ## Documentation &amp; Community
 
+* 🌐 [**Official Interactive Docs &amp; Website**](https://gpx-lang.vercel.app/) — Live GPX portal (`https://gpx-lang.vercel.app/`) built with Next.js/React &amp; Three.js.
 * 📖 [**10-Minute Beginner Tutorial**](docs/TUTORIAL.md) — Start from zero and run real GPX programs right away.
 * 📘 [**Formal Language Manual (LaTeX / PDF)**](docs/gpx-specification.tex) — Complete academic and architectural reference.
 * 📐 [**EBNF Grammar &amp; Memory Model**](docs/language-spec.md) — Types, pointers, scoping, and ABI rules.

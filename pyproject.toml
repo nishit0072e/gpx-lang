@@ -12,6 +12,12 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.urls]
+Homepage = "https://gpx-lang.vercel.app/"
+Documentation = "https://gpx-lang.vercel.app/docs/getting-started/"
+Repository = "https://github.com/nishit0072e/gpx-lang"
+Issues = "https://github.com/nishit0072e/gpx-lang/issues"
+
 [project.scripts]
 gpx = "compiler.main:main"
 
