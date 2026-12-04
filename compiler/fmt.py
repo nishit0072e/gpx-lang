@@ -92,7 +92,8 @@ class GPXFormatter:
         # ==, !=, <=, >=, &&, ||, ->, +=, -=, *=, /=
         ops = [r'==', r'!=', r'<=', r'>=', r'&&', r'\|\|', r'\+=', r'-=', r'\*=', r'/=']
         for op in ops:
-            line = re.sub(r'\s*' + op + r'\s*', f' {op.replace("\\", "")} ', line)
+            clean_op = op.replace("\\", "")
+            line = re.sub(r'\s*' + op + r'\s*', f' {clean_op} ', line)
 
         # 3. Arrow -> operator
         line = re.sub(r'\s*->\s*', ' -> ', line)

@@ -95,7 +95,10 @@ class TestAudioSynthesizer(unittest.TestCase):
 
         self.assertIn("440", vm.output_log)
         self.assertIn("262", vm.output_log)
-        self.assertIn("1", vm.output_log)
+        # sound_sfx_* returns 1 when OS audio playback succeeds, 0 on headless CI runners without audio hardware
+        self.assertEqual(len(vm.output_log), 4)
+        self.assertIn(vm.output_log[2], ("0", "1"))
+        self.assertIn(vm.output_log[3], ("0", "1"))
 
     def test_wav_file_export_in_vm(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
